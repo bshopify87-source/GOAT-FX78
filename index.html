@@ -448,6 +448,29 @@ label.corr-add{display:inline-block;}
 .corr-btn.retracement.on{background:rgba(251,191,36,0.18);border-color:#fbbf24;color:#fbbf24;}
 .w-dir.retracement{background:rgba(251,191,36,0.18);border-color:#fbbf24;color:#fbbf24;}
 .j-slot .corr-ctl{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:12px 14px;}
+/* Checklist à côté de l'image du journal */
+.j-main{display:flex;align-items:flex-start;}
+.j-main .img-wrap{flex:1 1 0;min-width:0;}
+.j-chk{display:none;flex:0 0 320px;width:320px;box-sizing:border-box;border-left:1px solid var(--border);background:var(--bg);padding:10px 12px 12px;}
+.j-chk.open{display:block;}
+.j-chk-t{font-family:'Syne',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--violet3);line-height:1.4;}
+.jx-sec{padding:9px 0;border-top:1px solid var(--border);}
+.jx-sec:first-of-type{margin-top:8px;}
+.jx-t{display:flex;align-items:center;gap:7px;font-size:0.7rem;font-weight:700;color:var(--white);line-height:1.35;margin-bottom:7px;}
+.jx-t b{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--violet3);color:var(--violet3);font-size:0.6rem;flex-shrink:0;}
+.jx-opts{display:flex;flex-wrap:wrap;gap:5px;}
+.jx-opts .corr-chip{font-size:0.62rem;padding:6px 9px;}
+.corr-btn.premium.on{background:rgba(248,113,113,0.2);border-color:#f87171;color:#f87171;}
+.corr-btn.discount.on{background:rgba(52,211,153,0.2);border-color:var(--green2);color:var(--green2);}
+.corr-btn.oui.on{background:rgba(168,85,247,0.25);border-color:var(--violet2);color:var(--white);}
+.corr-btn.range.on{background:rgba(251,146,60,0.18);border-color:#fb923c;color:#fb923c;}
+.corr-btn.non.on{background:rgba(148,163,184,0.2);border-color:var(--muted);color:var(--white2);}
+.j-xbtn{margin-left:auto;}
+.j-xbtn.on{background:rgba(168,85,247,0.25);border-color:var(--violet2);color:var(--white);}
+.img-zoom-btn{position:absolute;bottom:6px;right:6px;z-index:10;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.3);color:#fff;font-size:0.8rem;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;}
+.img-wrap img.has-img ~ .img-zoom-btn{display:flex;}
+@media(max-width:760px){.j-main{flex-direction:column;}.j-main .img-wrap{width:100%;flex:none;}.j-chk{flex:none;width:100%;border-left:none;border-top:1px solid var(--border);}}
+
 .j-slot .corr-btn{flex:0 0 auto;padding:6px 18px;}
 .j-slot .corr-foot{margin-left:auto;}
 .j-tfsel{margin-left:auto;background:var(--bg);color:var(--white);border:1px solid var(--border);border-radius:2px;font-family:'Inter',sans-serif;font-size:0.68rem;font-weight:600;letter-spacing:0;text-transform:none;padding:3px 6px;cursor:pointer;}
@@ -1323,7 +1346,9 @@ function lbAttach(imgEl) {
   imgEl._lbh = e => {
     const src = imgEl.src || '';
     if (!src || src === BLANK || src.length < 100) return;
-    e.stopPropagation(); lbOpen(src, imgEl.alt || '');
+    e.stopPropagation();
+    if (imgEl.id.indexOf('img-jimg-') === 0 && typeof jChkFromImg === 'function') { jChkFromImg(imgEl); return; }
+    lbOpen(src, imgEl.alt || '');
   };
   imgEl.addEventListener('click', imgEl._lbh);
 }
@@ -2102,10 +2127,48 @@ function jListHtml(mId, pId) {
 const J_RES = [['win','Gagnant'],['loss','Perdant'],['be','Break-even']];
 const J_TFS = ['M1','M5','M15','M30','H1','H4','D1','W1','1 mois','3 mois','6 mois','12 mois'];
 const J_SLOTS = [
-  {suf: '',     v: 'htf', cls: 'htf', num: '1', label: 'Unité de temps supérieure', tf: 'tf_htf', ck: 'crit', dk: 'dir', sk: 'st'},
-  {suf: '-act', v: 'act', cls: 'act', num: '2', label: 'Unité de temps d\'action', tf: 'tf_act', ck: 'crit_act', dk: 'dir_act', sk: 'st_act'},
-  {suf: '-3',   v: '3',   cls: 'ent', num: '3', label: 'Troisième image', tf: 'tf_3', ck: 'crit_3', dk: 'dir_3', sk: 'st_3'}
+  {suf: '',     v: 'htf', cls: 'htf', num: '1', label: 'Unité de temps supérieure', tf: 'tf_htf', ck: 'crit', dk: 'dir', sk: 'st', xk: 'chk'},
+  {suf: '-act', v: 'act', cls: 'act', num: '2', label: 'Unité de temps d\'action', tf: 'tf_act', ck: 'crit_act', dk: 'dir_act', sk: 'st_act', xk: 'chk_act'},
+  {suf: '-3',   v: '3',   cls: 'ent', num: '3', label: 'Troisième image', tf: 'tf_3', ck: 'crit_3', dk: 'dir_3', sk: 'st_3', xk: 'chk_3'}
 ];
+// ── Critères d'entrée en position : un panneau par image, à droite de l'image ──
+// On clique sur ce qui est présent sur l'image. Enregistré sur Firebase dans chk / chk_act / chk_3 de l'analyse.
+const J_CHK_STRUCT = [['haussier', 'Haussière'], ['baissier', 'Baissière'], ['neutre', 'Neutre'], ['range', 'Range']];
+const J_CHK_FIB = [['premium', 'Premium'], ['discount', 'Discount']];
+const J_CHK_ZONES = [['ob', 'Order Block (OB)'], ['eng', 'Bougie Engulfing'], ['inside', 'Inside Bar'], ['fvg', 'Fair Value Gap (FVG)'], ['poi', 'POI']];
+const J_CHK_LIQ = [['oui', 'Présente'], ['non', 'Absente']];
+// [champ, valeurs possibles] : sert à mettre à jour les boutons
+const J_CHK_FIELDS = [['struct', J_CHK_STRUCT.map(x => x[0])], ['fib', J_CHK_FIB.map(x => x[0])]]
+  .concat(J_CHK_ZONES.map(z => [z[0], ['on']])).concat([['liq', J_CHK_LIQ.map(x => x[0])]]);
+const _jChkOpen = new Set();
+function jChkPanel(id, si) {
+  const s = J_SLOTS[si], b = id + s.suf;
+  const btn = (field, val, label, cls) => '<button type="button" class="' + cls + '" id="jx-' + b + '-' + field + '-' + val + '" onclick="jChkSet(\'' + id + '\',' + si + ',\'' + field + '\',\'' + val + '\')">' + label + '</button>';
+  const sec = (n, t, inner) => '<div class="jx-sec"><div class="jx-t"><b>' + n + '</b>' + t + '</div><div class="jx-opts">' + inner + '</div></div>';
+  return '<div class="j-chk" id="jchk-' + b + '">'
+    + '<div class="j-chk-t">Critères d\'entrée en position</div>'
+    + sec(1, 'Structure de marché propre', J_CHK_STRUCT.map(x => btn('struct', x[0], x[1], 'corr-btn ' + x[0])).join(''))
+    + sec(2, 'Fibonacci : zone du marché', J_CHK_FIB.map(x => btn('fib', x[0], x[1], 'corr-btn ' + x[0])).join(''))
+    + sec(3, 'Zones et configurations d\'intérêt', J_CHK_ZONES.map(x => btn(x[0], 'on', x[1], 'corr-chip')).join(''))
+    + sec(4, 'Liquidité à proximité de la zone d\'intérêt', J_CHK_LIQ.map(x => btn('liq', x[0], x[1], 'corr-btn ' + x[0])).join(''))
+    + '</div>';
+}
+function jChkSet(id, si, field, val) {
+  const xk = J_SLOTS[si].xk, cur = (_J[id] && _J[id][xk]) || {}, c = {}, p = {};
+  c[field] = cur[field] === val ? '' : val; p[xk] = c; jPut(id, p);
+}
+function jChkBtn(id, si) {
+  const b = id + J_SLOTS[si].suf, px = document.getElementById('jchk-' + b);
+  if (_jChkOpen.has(b)) _jChkOpen.delete(b); else _jChkOpen.add(b);
+  if (px) px.classList.toggle('open', _jChkOpen.has(b));
+  const bt = document.getElementById('jxt-' + b); if (bt) bt.classList.toggle('on', _jChkOpen.has(b));
+}
+// Clic sur une image du journal : ouvre / ferme sa checklist (l'agrandissement se fait avec le bouton ⤢ de l'image)
+function jChkFromImg(imgEl) {
+  let k = imgEl.id.slice('img-jimg-'.length), si = 0;
+  if (k.slice(-4) === '-act') { si = 1; k = k.slice(0, -4); } else if (k.slice(-2) === '-3') { si = 2; k = k.slice(0, -2); }
+  jChkBtn(k, si);
+}
 // Une seule image affichée par carte : e.view = 'act' (unité de temps d'action) ou 'htf' (unité de temps supérieure).
 // Les images et informations des autres emplacements restent enregistrées (rien n'est supprimé en changeant de choix).
 function jViewOf(id) {
@@ -2127,16 +2190,19 @@ function jKeys(id) { return J_SLOTS.map(s => 'jimg-' + id + s.suf); }
 function jSlot(id, si) {
   const s = J_SLOTS[si], key = 'jimg-' + id + s.suf;
   return '<div class="j-img ' + s.cls + '" data-v="' + s.v + '"><div class="j-tf">' + (s.v === '3' ? '<span>' + s.label + '</span>' : '') + jViewBtns(id)
-    + '<select class="j-tfsel" id="jtf-' + id + s.suf + '" title="Unité de temps" onchange="jSetTf(\'' + id + '\',\'' + s.tf + '\',this.value)"><option value="">—</option>' + J_TFS.map(t => '<option value="' + t + '">' + t + '</option>').join('') + '</select></div>'
-    + '<div class="img-wrap">'
+    + '<select class="j-tfsel" id="jtf-' + id + s.suf + '" title="Unité de temps" onchange="jSetTf(\'' + id + '\',\'' + s.tf + '\',this.value)"><option value="">—</option>' + J_TFS.map(t => '<option value="' + t + '">' + t + '</option>').join('') + '</select>'
+    + '<button type="button" class="j-vbtn j-xbtn" id="jxt-' + id + s.suf + '" title="Afficher / masquer la checklist (ou clique sur l\'image)" onclick="jChkBtn(\'' + id + '\',' + si + ')">☑ Checklist <span id="jxn-' + id + s.suf + '"></span></button></div>'
+    + '<div class="j-main"><div class="img-wrap">'
     + '<img id="img-' + key + '" src="' + BLANK + '" alt="' + s.label + '" style="min-height:120px;background:var(--surface);">'
     + '<label class="img-upload-label" for="up-' + key + '"><div class="ipi">＋</div><div class="ipt">Image</div>'
     + '<input id="up-' + key + '" type="file" accept="image/*" onchange="uploadImg(\'' + key + '\',this)"></label>'
-    + '<button class="img-delete-btn" id="del-' + key + '" onclick="deleteImg(\'' + key + '\')">✕</button></div>'
+    + '<button class="img-delete-btn" id="del-' + key + '" onclick="deleteImg(\'' + key + '\')">✕</button>'
+    + '<button type="button" class="img-zoom-btn" title="Agrandir l\'image" onclick="var i=document.getElementById(\'img-' + key + '\');lbOpen(i.src,i.alt)">⤢</button></div>'
+    + jChkPanel(id, si) + '</div>'
     + '<div class="corr-ctl j-icrit">'
     + '<div class="j-sec"><div class="j-sec-t">Structure actuelle</div><div class="j-idir">' + J_STRUCT.map(d => '<button class="corr-btn ' + d[0] + '" id="js-' + id + s.suf + '-' + d[0] + '" onclick="jSetStruct(\'' + id + '\',' + si + ',\'' + d[0] + '\')">' + d[1] + '</button>').join('') + '</div></div>'
     + '<div class="j-sec"><div class="j-sec-t">Scénario</div><div class="j-idir">' + J_SCEN.map(d => '<button class="corr-btn ' + d[0] + '" id="jb-' + id + s.suf + '-' + d[0] + '" onclick="jSetDir(\'' + id + '\',' + si + ',\'' + d[0] + '\')">' + d[1] + '</button>').join('') + '</div></div>'
-    + '<div class="j-sec"><div class="j-sec-t">Conditions de réaction</div><div class="j-ichips">' + J_CRIT.map(c => '<button class="corr-chip" id="jk-' + id + s.suf + '-' + c[0] + '" onclick="jToggle(\'' + id + '\',' + si + ',\'' + c[0] + '\')">' + c[1] + '</button>').join('') + '</div></div></div></div>';
+    + '</div></div>';
 }
 function jCard(id) {
   const e = _J[id], r = jRange(e.m);
@@ -2171,7 +2237,14 @@ function jApply(id) {
   J_SLOTS.forEach(sl => { const sel = document.getElementById('jtf-' + id + sl.suf); if (sel) sel.value = e[sl.tf] || ''; });
   J_SLOTS.forEach(sl => J_SCEN.forEach(x => document.getElementById('jb-' + id + sl.suf + '-' + x[0]).classList.toggle('on', e[sl.dk] === x[0])));
   J_SLOTS.forEach(sl => J_STRUCT.forEach(x => document.getElementById('js-' + id + sl.suf + '-' + x[0]).classList.toggle('on', e[sl.sk] === x[0])));
-  J_SLOTS.forEach(sl => { const cr = e[sl.ck] || {}; J_CRIT.forEach(c => document.getElementById('jk-' + id + sl.suf + '-' + c[0]).classList.toggle('on', !!cr[c[0]])); });
+  J_SLOTS.forEach(sl => {
+    const b = id + sl.suf, xv = e[sl.xk] || {};
+    J_CHK_FIELDS.forEach(f => f[1].forEach(v => { const el = document.getElementById('jx-' + b + '-' + f[0] + '-' + v); if (el) el.classList.toggle('on', xv[f[0]] === v); }));
+    const nDone = (xv.struct ? 1 : 0) + (xv.fib ? 1 : 0) + (J_CHK_ZONES.some(z => xv[z[0]] === 'on') ? 1 : 0) + (xv.liq ? 1 : 0);
+    const cnt = document.getElementById('jxn-' + b); if (cnt) cnt.textContent = nDone ? '· ' + nDone + '/4' : '';
+    const px = document.getElementById('jchk-' + b); if (px) px.classList.toggle('open', _jChkOpen.has(b));
+    const bt = document.getElementById('jxt-' + b); if (bt) bt.classList.toggle('on', _jChkOpen.has(b));
+  });
 }
 function jRenderPair(mId, pId) {
   const el = document.getElementById('jl-' + mId + '-' + pId); if (!el) return;
@@ -2182,7 +2255,7 @@ function jRenderPair(mId, pId) {
 }
 function jPut(id, patch) {
   const cur = _J[id] || {}, next = Object.assign({}, cur, patch);
-  J_SLOTS.forEach(sl => { if (patch[sl.ck]) next[sl.ck] = Object.assign({}, cur[sl.ck] || {}, patch[sl.ck]); });
+  J_SLOTS.forEach(sl => { [sl.ck, sl.xk].forEach(k => { if (patch[k]) next[k] = Object.assign({}, cur[k] || {}, patch[k]); }); });
   _J[id] = next; jApply(id); wRefresh();
   const pr = jCol().doc(id).set(patch, {merge: true});
   pr.catch(corrErr('image'));
