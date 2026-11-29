@@ -2137,9 +2137,11 @@ const J_CHK_STRUCT = [['haussier', 'Haussière'], ['baissier', 'Baissière'], ['
 const J_CHK_FIB = [['premium', 'Premium'], ['discount', 'Discount']];
 const J_CHK_ZONES = [['ob', 'Order Block (OB)'], ['eng', 'Bougie Engulfing'], ['inside', 'Inside Bar'], ['fvg', 'Fair Value Gap (FVG)'], ['poi', 'POI']];
 const J_CHK_LIQ = [['oui', 'Présente'], ['non', 'Absente']];
+const J_CHK_CONF = [['wd', 'Weekly → Daily'], ['dh4', 'Daily → H4'], ['h4m', 'H4 → M30 ou M15'], ['h1m', 'H1 → M30 ou M15']];
+const J_CHK_REAL = [['oui', 'Réaligné'], ['non', 'Pas réaligné']];
 // [champ, valeurs possibles] : sert à mettre à jour les boutons
 const J_CHK_FIELDS = [['struct', J_CHK_STRUCT.map(x => x[0])], ['fib', J_CHK_FIB.map(x => x[0])]]
-  .concat(J_CHK_ZONES.map(z => [z[0], ['on']])).concat([['liq', J_CHK_LIQ.map(x => x[0])]]);
+  .concat(J_CHK_ZONES.map(z => [z[0], ['on']])).concat([['liq', J_CHK_LIQ.map(x => x[0])], ['conf', J_CHK_CONF.map(x => x[0])], ['real', J_CHK_REAL.map(x => x[0])]]);
 const _jChkOpen = new Set();
 function jChkPanel(id, si) {
   const s = J_SLOTS[si], b = id + s.suf;
@@ -2151,6 +2153,8 @@ function jChkPanel(id, si) {
     + sec(2, 'Fibonacci : zone du marché', J_CHK_FIB.map(x => btn('fib', x[0], x[1], 'corr-btn ' + x[0])).join(''))
     + sec(3, 'Zones et configurations d\'intérêt', J_CHK_ZONES.map(x => btn(x[0], 'on', x[1], 'corr-chip')).join(''))
     + sec(4, 'Liquidité à proximité de la zone d\'intérêt', J_CHK_LIQ.map(x => btn('liq', x[0], x[1], 'corr-btn ' + x[0])).join(''))
+    + sec(5, 'Confirmation (structure → unité de confirmation)', J_CHK_CONF.map(x => btn('conf', x[0], x[1], 'corr-btn oui')).join(''))
+    + sec(6, 'Réalignement avec le timeframe', J_CHK_REAL.map(x => btn('real', x[0], x[1], 'corr-btn ' + x[0])).join(''))
     + '</div>';
 }
 function jChkSet(id, si, field, val) {
@@ -2240,8 +2244,8 @@ function jApply(id) {
   J_SLOTS.forEach(sl => {
     const b = id + sl.suf, xv = e[sl.xk] || {};
     J_CHK_FIELDS.forEach(f => f[1].forEach(v => { const el = document.getElementById('jx-' + b + '-' + f[0] + '-' + v); if (el) el.classList.toggle('on', xv[f[0]] === v); }));
-    const nDone = (xv.struct ? 1 : 0) + (xv.fib ? 1 : 0) + (J_CHK_ZONES.some(z => xv[z[0]] === 'on') ? 1 : 0) + (xv.liq ? 1 : 0);
-    const cnt = document.getElementById('jxn-' + b); if (cnt) cnt.textContent = nDone ? '· ' + nDone + '/4' : '';
+    const nDone = (xv.struct ? 1 : 0) + (xv.fib ? 1 : 0) + (J_CHK_ZONES.some(z => xv[z[0]] === 'on') ? 1 : 0) + (xv.liq ? 1 : 0) + (xv.conf ? 1 : 0) + (xv.real ? 1 : 0);
+    const cnt = document.getElementById('jxn-' + b); if (cnt) cnt.textContent = nDone ? '· ' + nDone + '/6' : '';
     const px = document.getElementById('jchk-' + b); if (px) px.classList.toggle('open', _jChkOpen.has(b));
     const bt = document.getElementById('jxt-' + b); if (bt) bt.classList.toggle('on', _jChkOpen.has(b));
   });
