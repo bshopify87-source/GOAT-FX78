@@ -82,6 +82,7 @@ body{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;min-
 .pdot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
 .d-usd{background:var(--violet3);box-shadow:0 0 6px var(--violet2);}
 .d-sgd{background:var(--white2);}
+.d-xau{background:#facc15;box-shadow:0 0 6px rgba(250,204,21,0.5);}
 .d-cad{background:var(--green2);box-shadow:0 0 6px rgba(52,211,153,0.5);}
 .d-jpy{background:#f59e0b;box-shadow:0 0 6px rgba(245,158,11,0.5);}
 .d-chf{background:#e11d48;box-shadow:0 0 6px rgba(225,29,72,0.5);}
@@ -827,8 +828,13 @@ const DEVISES = [
     {id:'nzd-chf', label:'NZD/CHF', dot:'d-chf'},
     {id:'nzd-cad', label:'NZD/CAD', dot:'d-cad'},
   ]},
-  {id:'dxy', label:'DXY', pairs:[
-    {id:'dxy', label:'DXY', dot:'d-usd'},
+  {id:'usd', label:'USD', pairs:[
+    {id:'usd-cad', label:'USD/CAD', dot:'d-cad'},
+    {id:'usd-chf', label:'USD/CHF', dot:'d-chf'},
+    {id:'usd-jpy', label:'USD/JPY', dot:'d-jpy'},
+  ]},
+  {id:'xau', label:'GOLD', pairs:[
+    {id:'xau-usd', label:'XAU/USD', dot:'d-xau'},
   ]},
 ];
 
@@ -1105,7 +1111,7 @@ function buildAll() {
 
       const pageHtml = '<div class="page' + (firstPage?' active':'') + '" id="page-' + pid + '">'
         + '<div class="page-header">'
-        + '<div class="ph-eyebrow">Bilan ' + mois.num + ' — ' + (devise.id === 'dxy' ? 'Session ' : 'Paires ') + devise.label + '</div>'
+        + '<div class="ph-eyebrow">Bilan ' + mois.num + ' — ' + (devise.id === 'usd' || devise.id === 'xau' ? 'Session ' : 'Paires ') + devise.label + '</div>'
         + '<div class="ph-title">' + mois.label + '</div>'
         + '<div class="ph-title-year">' + mois.year + '</div>'
         + '<div class="ph-sub">Analyse jour par jour — H1 · M15 · M5</div>'
