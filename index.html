@@ -83,6 +83,10 @@ body{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;min-
 .d-usd{background:var(--violet3);box-shadow:0 0 6px var(--violet2);}
 .d-sgd{background:var(--white2);}
 .d-xau{background:#facc15;box-shadow:0 0 6px rgba(250,204,21,0.5);}
+.d-btc{background:#f7931a;box-shadow:0 0 6px rgba(247,147,26,0.5);}
+.d-eth{background:#818cf8;box-shadow:0 0 6px rgba(129,140,248,0.5);}
+.d-idx{background:#38bdf8;box-shadow:0 0 6px rgba(56,189,248,0.5);}
+.d-oil{background:#a8a29e;box-shadow:0 0 6px rgba(168,162,158,0.5);}
 .d-cad{background:var(--green2);box-shadow:0 0 6px rgba(52,211,153,0.5);}
 .d-jpy{background:#f59e0b;box-shadow:0 0 6px rgba(245,158,11,0.5);}
 .d-chf{background:#e11d48;box-shadow:0 0 6px rgba(225,29,72,0.5);}
@@ -840,8 +844,15 @@ const DEVISES = [
     {id:'usd-chf', label:'USD/CHF', dot:'d-chf'},
     {id:'usd-jpy', label:'USD/JPY', dot:'d-jpy'},
   ]},
-  {id:'xau', label:'GOLD', pairs:[
+  {id:'vol', label:'VOLATILES', pairs:[
     {id:'xau-usd', label:'XAU/USD', dot:'d-xau'},
+    {id:'btc-usd', label:'BTC/USD', dot:'d-btc'},
+    {id:'eth-usd', label:'ETH/USD', dot:'d-eth'},
+    {id:'us30', label:'US30', dot:'d-idx'},
+    {id:'spx500', label:'SPX500', dot:'d-idx'},
+    {id:'nas100', label:'NAS100', dot:'d-idx'},
+    {id:'usoil', label:'USOIL', dot:'d-oil'},
+    {id:'ukoil', label:'UKOIL', dot:'d-oil'},
   ]},
 ];
 
@@ -1118,7 +1129,7 @@ function buildAll() {
 
       const pageHtml = '<div class="page' + (firstPage?' active':'') + '" id="page-' + pid + '">'
         + '<div class="page-header">'
-        + '<div class="ph-eyebrow">Bilan ' + mois.num + ' — ' + (devise.id === 'usd' || devise.id === 'xau' ? 'Session ' : 'Paires ') + devise.label + '</div>'
+        + '<div class="ph-eyebrow">Bilan ' + mois.num + ' — ' + (devise.id === 'vol' ? 'Marchés volatils' : (devise.id === 'usd' ? 'Session ' : 'Paires ') + devise.label) + '</div>'
         + '<div class="ph-title">' + mois.label + '</div>'
         + '<div class="ph-title-year">' + mois.year + '</div>'
         + '<div class="ph-sub">Analyse jour par jour — H1 · M15 · M5</div>'
