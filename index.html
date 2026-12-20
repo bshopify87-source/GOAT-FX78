@@ -2254,7 +2254,7 @@ function jCard(id) {
   const e = _J[id], r = jRange(e.m);
   return '<div class="corr-slot j-slot" id="jc-' + id + '">'
     + '<div class="j-pair">' + J_SLOTS.map((s, si) => jSlot(id, si)).join('') + '</div>'
-    + '<div class="j-notes"><div class="j-notes-title">Notes<span class="note-saved" id="jnsaved-' + id + '"></span></div>'
+    + '<div class="j-notes"><div class="j-notes-title">Notes<button type="button" class="j-vbtn" title="Insérer le modèle Weekly / Daily / H4" onclick="jNoteTemplate(\'' + id + '\')">↺ Modèle</button><span class="note-saved" id="jnsaved-' + id + '"></span></div>'
     + '<textarea class="bilan-input" id="jnote-' + id + '" rows="5" placeholder="Pourquoi prendre un trade ici ? Éléments qui justifient l\'analyse, raisons de la prise de position..." oninput="jNoteInput(\'' + id + '\',this)" onchange="jNoteFlush(\'' + id + '\')"></textarea>'
     + '</div>'
     + '<div class="corr-ctl">'
@@ -2336,6 +2336,13 @@ function jNoteFlush(id) {
     () => { if (_jSeq[id] === n) jSync(id, 'ok'); },
     e => { if (_jSeq[id] === n) jSync(id, 'err', e); });
 }
+// Modèle de notes : pré-rempli dans chaque nouvelle analyse, à modifier librement (bouton « ↺ Modèle » pour l'insérer dans une analyse existante)
+const J_NOTE_TEMPLATE = 'Weekly : Baissier / Haussier ; Fibo : Premium / Discount ; Volume : ✅ ❌ Pas intéressant\n\nDaily : Baissier / Haussier ; Fibo : Premium / Discount ; Volume : ✅ ❌ Pas intéressant\n\nH4 : Baissier / Haussier ; Fibo : Premium / Discount ; Volume : ✅ ❌ Pas intéressant';
+function jNoteTemplate(id) {
+  const ta = document.getElementById('jnote-' + id); if (!ta) return;
+  ta.value = ta.value.trim() ? J_NOTE_TEMPLATE + '\n\n' + ta.value : J_NOTE_TEMPLATE;
+  jNoteInput(id);
+}
 function jNoteInput(id) {
   clearTimeout(_jNoteTimers[id]);
   jSync(id, 'dirty');
@@ -2371,7 +2378,7 @@ function jDel(id) {
 function jAdd(mId, pId) {
   const dEl = document.getElementById('jd-' + mId + '-' + pId), date = dEl && dEl.value;
   if (!date) { corrToast('Renseigne d\'abord la date des images.'); return; }
-  const ref = jCol().doc(), data = {m: mId, pair: pId, date: date, view: 'act', dir: '', crit: {}, ts: Date.now()};
+  const ref = jCol().doc(), data = {m: mId, pair: pId, date: date, view: 'act', dir: '', crit: {}, note: J_NOTE_TEMPLATE, ts: Date.now()};
   _J[ref.id] = data;
   ref.set(data).catch(corrErr('image'));
   jRenderPair(mId, pId);
