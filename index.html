@@ -599,9 +599,10 @@ label.corr-add{display:inline-block;}
     <div class="reset-icon">⚠️</div>
     <h3>Réinitialiser le journal ?</h3>
     <p>Attention, cette action supprimera <strong>définitivement</strong> toutes les données et images du journal — sessions, paires renseignées, checklists, biais, notes de stratégie et captures enregistrées sur Firebase. Le journal reviendra à son état initial. Voulez-vous continuer ?</p>
+    <input id="reset-confirm-input" type="text" placeholder="Tape RESET pour confirmer" oninput="document.getElementById('reset-confirm-btn').disabled = (this.value.trim().toUpperCase() !== 'RESET')" style="width:100%;margin-bottom:14px;padding:10px 12px;border-radius:6px;border:1px solid rgba(201,86,79,0.4);background:rgba(8,8,16,0.7);color:#f8f8ff;font-family:'Inter',sans-serif;font-size:0.84rem;text-align:center;outline:none;">
     <div class="reset-actions">
       <button class="reset-cancel" onclick="resetJournalClose()">Annuler</button>
-      <button class="reset-confirm" id="reset-confirm-btn" onclick="resetJournalConfirm()">Oui, tout supprimer</button>
+      <button class="reset-confirm" id="reset-confirm-btn" disabled onclick="resetJournalConfirm()">Oui, tout supprimer</button>
     </div>
     <div id="reset-status"></div>
   </div>
@@ -1206,7 +1207,9 @@ function openApp() {
 // ══════════════════════════════════════════
 function resetJournalOpen() {
   document.getElementById('reset-status').textContent = '';
-  document.getElementById('reset-confirm-btn').disabled = false;
+  const inp = document.getElementById('reset-confirm-input');
+  if (inp) inp.value = '';
+  document.getElementById('reset-confirm-btn').disabled = true;
   document.getElementById('reset-overlay').classList.add('open');
 }
 function resetJournalClose() {
@@ -2259,7 +2262,11 @@ function jCard(id) {
     + '</div>'
     + '<div class="corr-ctl">'
     + '<button class="j-watch" id="jw-' + id + '" onclick="jWatch(\'' + id + '\')" title="Ajouter ou retirer de la page Trades à surveiller">☆ Trade à surveiller</button>'
-    + '<span class="j-res" id="jr-' + id + '"><span class="corr-reslab">Résultat</span>' + J_RES.map(r => '<button class="j-resbtn ' + r[0] + '" id="jrb-' + id + '-' + r[0] + '" onclick="jSetResult(\'' + id + '\',\'' + r[0] + '\')">' + r[1] + '</button>').join('') + '</span>'
+    + '<span class="j-res" id="jr-' + id + '"><span class="corr-reslab">Résultat</span>' + J_RES.map(r => '<button class="j-resbtn ' + r[0] + '" id="jrb-' + id + '-' + r[0] + '" onclick="jSetResult(\'' + id + '\',\'' + r[0] + '\')">' + r[1] + '</button>').join('')
+    + '<input type="number" step="0.1" id="jrm-' + id + '" placeholder="R (ex: 2.5)" title="Résultat en R-multiple" onchange="jSetR(\'' + id + '\',this.value)" style="width:82px;background:var(--surface);border:1px solid var(--border);color:var(--white);border-radius:3px;padding:4px 7px;font-size:0.68rem;">'
+    + '<select id="jem-' + id + '" title="Discipline / Émotion" onchange="jSetEmo(\'' + id + '\',this.value)" style="background:var(--surface);border:1px solid var(--border);color:var(--white);border-radius:3px;padding:4px 6px;font-size:0.66rem;">'
+    + '<option value="">État…</option><option value="A-Setup">A-Setup</option><option value="Discipline OK">Discipline OK</option><option value="FOMO">FOMO</option><option value="Impatience">Impatience</option><option value="Revenge">Revenge</option><option value="Hors plan">Hors plan</option>'
+    + '</select></span>'
     + '<div class="corr-foot"><input class="corr-date" type="date" id="jdt-' + id + '" min="' + r.min + '" max="' + r.max + '" title="Date des images" onchange="jSetDate(\'' + id + '\',this.value)">'
     + '<button class="corr-rm" onclick="jDel(\'' + id + '\')">Supprimer</button></div>'
     + '</div>'
@@ -2279,7 +2286,12 @@ function jApply(id) {
   const wb = document.getElementById('jw-' + id);
   if (wb) { wb.classList.toggle('on', !!e.watch); wb.textContent = (e.watch ? '★' : '☆') + ' Trade à surveiller'; }
   const rs = document.getElementById('jr-' + id);
-  if (rs) { rs.style.display = e.watch ? 'inline-flex' : 'none'; J_RES.forEach(r => document.getElementById('jrb-' + id + '-' + r[0]).classList.toggle('on', e.result === r[0])); }
+  if (rs) {
+    rs.style.display = e.watch ? 'inline-flex' : 'none';
+    J_RES.forEach(r => document.getElementById('jrb-' + id + '-' + r[0]).classList.toggle('on', e.result === r[0]));
+    const rm = document.getElementById('jrm-' + id); if (rm && document.activeElement !== rm) rm.value = (e.r_mult != null && e.r_mult !== '') ? e.r_mult : '';
+    const em = document.getElementById('jem-' + id); if (em) em.value = e.emo || '';
+  }
   J_SLOTS.forEach(sl => { const sel = document.getElementById('jtf-' + id + sl.suf); if (sel) sel.value = e[sl.tf] || ''; });
   J_SLOTS.forEach(sl => J_SCEN.forEach(x => document.getElementById('jb-' + id + sl.suf + '-' + x[0]).classList.toggle('on', e[sl.dk] === x[0])));
   J_SLOTS.forEach(sl => J_STRUCT.forEach(x => document.getElementById('js-' + id + sl.suf + '-' + x[0]).classList.toggle('on', e[sl.sk] === x[0])));
@@ -2452,7 +2464,9 @@ function wCard(e) {
   }).join('');
   return '<div class="corr-slot w-card" id="wc-' + e.id + '">'
     + '<div class="w-head"><span class="w-pair"><div class="pdot ' + dot + '"></div>' + _wEsc(lab) + '</span>'
-    + '<span class="w-date">' + _wEsc(dt) + '</span>' + (rr ? '<span class="w-res ' + rr[0] + '">' + rr[1] + '</span>' : '') + '</div>'
+    + '<span class="w-date">' + _wEsc(dt) + '</span>' + (rr ? '<span class="w-res ' + rr[0] + '">' + rr[1] + '</span>' : '')
+    + (e.r_mult != null && e.r_mult !== '' ? '<span class="w-chip" style="border-color:var(--teal2);background:rgba(14,165,233,0.18);">' + (Number(e.r_mult) >= 0 ? '+' : '') + Number(e.r_mult).toFixed(1) + 'R</span>' : '')
+    + (e.emo ? '<span class="w-chip">' + _wEsc(e.emo) + '</span>' : '') + '</div>'
     + '<div class="j-pair">' + slots + '</div>'
     + '<div class="w-note"><div class="j-notes-title">Notes</div>' + (note ? '<div class="w-note-text">' + _wEsc(note) + '</div>' : '<div class="w-none">Aucune note</div>') + '</div>'
     + '<div class="w-foot">' + resBtns + '<button class="w-act" onclick="wGoto(\'' + e.id + '\')">Voir dans la session</button>'
@@ -2490,9 +2504,26 @@ const W_COMBOS = [
   ['structure', 'fvg', 'liquidite', 'session']
 ];
 function _wCrits(e) {
-  return ['structure'].concat(J_CRIT.map(c => c[0])).filter(k => J_SLOTS.some(sl => k === 'structure'
-    ? (['haussier', 'baissier', 'retracement'].indexOf(e[sl.sk]) > -1 || (e[sl.ck] && e[sl.ck].structure))
-    : (e[sl.ck] && e[sl.ck][k])));
+  const out = new Set();
+  J_SLOTS.forEach(sl => {
+    const st = e[sl.sk];
+    const xk = e[sl.xk] || {};
+    const ck = e[sl.ck] || {};
+
+    if (['haussier', 'baissier', 'retracement'].includes(st) || xk.struct || ck.structure) {
+      out.add('structure');
+    }
+    if (xk.fib || ck.fib) out.add('fib');
+    if (xk.fib === 'premium' || xk.fib === 'discount' || ck.ote) out.add('ote');
+    if (xk.fvg === 'on' || ck.fvg) out.add('fvg');
+    if (xk.poi === 'on' || xk.ob === 'on' || xk.eng === 'on' || xk.inside === 'on' || ck.zone_poi) {
+      out.add('zone_poi');
+    }
+    if (xk.liq === 'oui' || ck.liquidite) out.add('liquidite');
+    if (xk.conf || ck.confirmation) out.add('confirmation');
+    if (ck.session) out.add('session');
+  });
+  return Array.from(out);
 }
 function _wCl(k) { if (k === 'structure') return 'Structure'; const c = J_CRIT.find(x => x[0] === k); return c ? (k === 'fib' ? 'Fibonacci' : c[1]) : k; }
 function _wAdd(x, res) { x.n++; if (res === 'win') x.w++; else if (res === 'loss') x.l++; else x.b++; }
@@ -2534,7 +2565,15 @@ function wStatsHtml(items) {
   const R = wStats(items);
   let ids = Object.keys(R).sort((a, b) => R[b].tot.n - R[a].tot.n);
   if (_W.pair !== 'all') ids = ids.filter(p => p === _W.pair);
-  let h = '<div class="w-stats"><div class="j-notes-title">Statistiques et recommandations par paire</div>'
+  const _closedR = items.filter(e => e.r_mult != null && e.r_mult !== '' && !isNaN(Number(e.r_mult)));
+  const _sumR = _closedR.reduce((s, e) => s + Number(e.r_mult), 0);
+  const _avgR = _closedR.length ? (_sumR / _closedR.length) : null;
+  let h = '<div class="w-stats"><div class="j-notes-title">Statistiques et recommandations par paire'
+    + (_avgR !== null ? ' <span style="color:var(--teal2);font-size:0.68rem;">· Total: ' + (_sumR >= 0 ? '+' : '') + _sumR.toFixed(1) + 'R (moy. ' + (_avgR >= 0 ? '+' : '') + _avgR.toFixed(2) + 'R)</span>' : '')
+    + '<span style="margin-left:auto;display:inline-flex;gap:6px;">'
+    + '<button type="button" class="j-vbtn" onclick="wExportJSON()">⬇ Export JSON</button>'
+    + '<label class="j-vbtn" style="cursor:pointer;">⬆ Import JSON<input type="file" accept="application/json" style="display:none" onchange="wImportJSON(this)"></label>'
+    + '</span></div>'
     + '<div class="w-stats-sub">Trois combinaisons suivies, calculées sur tes trades surveillés dont le résultat est renseigné (Gagnant / Perdant / Break-even). Les critères d\'une analyse sont regroupés : un trade compte dans une combinaison s\'il les a tous cochés. Recommandation à partir de ' + W_MIN + ' trades gagnants ou perdants par combinaison.</div>';
   if (!ids.length) {
     h += '<div class="w-reco info">' + (Object.keys(R).length ? 'Aucun trade clôturé sur cette paire pour l\'instant.' : 'Renseigne le résultat de tes trades surveillés (boutons « Gagnant / Perdant / Break-even ») pour voir apparaître les statistiques et les recommandations.') + '</div>';
@@ -2545,6 +2584,56 @@ function wStatsHtml(items) {
 }
 let _wT = null;
 function wRefresh() { clearTimeout(_wT); _wT = setTimeout(wRender, 80); }
+function jSetR(id, v) { jPut(id, {r_mult: v === '' ? '' : parseFloat(v)}); }
+function jSetEmo(id, v) { jPut(id, {emo: v || ''}); }
+function wExportJSON() {
+  const payload = {
+    exportedAt: new Date().toISOString(),
+    journal_images: _J,
+    bilan_strat: _stratCache,
+    bilan_bias: _biasCache,
+    bilan_notes: _noteCache,
+    corr_analyses: _corr,
+    corr_sessions: _corrSess,
+    corr_archives: _corrHist
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'codex-journal-backup-' + corrFmt(new Date()) + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  corrToast('Export JSON téléchargé.', true);
+}
+async function wImportJSON(input) {
+  const file = input.files && input.files[0];
+  input.value = '';
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    const writes = [];
+    if (data.journal_images && typeof data.journal_images === 'object') {
+      Object.entries(data.journal_images).forEach(([id, doc]) => {
+        _J[id] = doc;
+        writes.push(jCol().doc(id).set(doc, { merge: true }));
+      });
+    }
+    if (data.corr_analyses && typeof data.corr_analyses === 'object') {
+      Object.entries(data.corr_analyses).forEach(([id, doc]) => {
+        _corr[id] = doc;
+        writes.push(corrCol('corr_analyses').doc(id).set(doc, { merge: true }));
+      });
+    }
+    await Promise.all(writes);
+    wRefresh();
+    if (_corrMonth) corrRender();
+    corrToast('Import JSON terminé (' + writes.length + ' entrées synchronisées).', true);
+  } catch (err) {
+    console.error('wImportJSON error:', err);
+    corrToast('Fichier JSON invalide ou import refusé.');
+  }
+}
 function wSetF(k, v) { _W[k] = v; wRender(); }
 function showWatch() {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
