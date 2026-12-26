@@ -195,11 +195,59 @@ body{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;min-
 .bilan-input{width:100%;min-height:110px;resize:vertical;background:rgba(8,8,16,0.5);border:1px solid var(--border);border-radius:3px;padding:10px 12px;color:var(--white);font-family:'Inter',sans-serif;font-size:0.84rem;line-height:1.6;outline:none;transition:border-color 0.2s;}
 .bilan-input:focus{border-color:rgba(14,165,233,0.5);}
 .bilan-frame .note-saved{display:block;margin-top:6px;}
+/* ── CHECKLIST PRO — NOTES ── */
+.j-notes-chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px;margin-bottom:10px;}
+.jn-chk-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:3px;border:1px solid var(--border);background:var(--surface);color:var(--white2);font-size:0.74rem;line-height:1.35;cursor:pointer;text-align:left;transition:all 0.2s;}
+.jn-chk-item:hover{border-color:rgba(168,85,247,0.5);color:var(--white);}
+.jn-chk-item.on{background:rgba(124,58,237,0.22);border-color:var(--violet2);color:var(--white);}
+.jn-chk-box{width:15px;height:15px;border-radius:2px;border:1px solid var(--violet3);display:inline-flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:800;flex-shrink:0;color:var(--green2);}
+.jn-chk-count{font-family:'Syne',sans-serif;font-size:0.62rem;color:var(--teal2);padding:2px 7px;border-radius:2px;border:1px solid rgba(14,165,233,0.35);background:rgba(14,165,233,0.1);}
+/* ── BOUTONS BINAIRES RAPIDES (BIAIS / FIBO / VOLUME) ── */
+.j-notes-quick{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px;padding:8px 10px;border-radius:3px;border:1px solid var(--border);background:rgba(14,14,26,0.65);}
+.jnq-group{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.jnq-lbl{font-family:'Syne',sans-serif;font-size:0.58rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-right:2px;}
+.jnq-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);font-family:'Inter',sans-serif;font-size:0.66rem;font-weight:600;padding:4px 9px;border-radius:3px;cursor:pointer;transition:all 0.2s;}
+.jnq-btn:hover{color:var(--white2);}
+.jnq-btn.bull.on,.jnq-btn.disc.on,.jnq-btn.ok.on{background:rgba(52,211,153,0.2);border-color:var(--green2);color:var(--green2);}
+.jnq-btn.bear.on,.jnq-btn.prem.on,.jnq-btn.ko.on{background:rgba(248,113,113,0.2);border-color:#f87171;color:#f87171;}
 /* ── SOUS/APRÈS LES IMAGES ── */
 .under-images-block{margin-top:12px;}
 .after-images-block{margin-top:14px;border:1px solid rgba(52,211,153,0.2);border-radius:6px;padding:14px 16px 4px;background:linear-gradient(135deg,rgba(52,211,153,0.05),rgba(52,211,153,0.01));}
 .after-images-block .strategie-bar{margin:0 0 8px;}
 .after-images-block .note-row{margin:0 0 8px;}
+
+/* ── NOTES & CONTEXTE TECHNIQUE (remplace Structure actuelle, Scénario & Notes) ── */
+.nct-wrap{border-top:1px solid var(--border);background:rgba(10,10,20,0.75);padding:16px 18px;}
+.nct-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;}
+.nct-title{font-family:'Syne',sans-serif;font-size:0.78rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--white);display:flex;align-items:center;gap:8px;}
+.nct-title::before{content:'';width:10px;height:10px;border-radius:2px;background:linear-gradient(135deg,var(--violet2),var(--teal2));display:inline-block;}
+.nct-sub{font-size:0.72rem;color:var(--muted);margin-top:2px;}
+.nct-status{font-size:0.68rem;color:var(--green2);white-space:nowrap;display:flex;align-items:center;gap:6px;}
+.nct-group{border:1px solid rgba(124,58,237,0.22);border-radius:6px;background:rgba(16,16,30,0.72);padding:12px 14px;margin-bottom:10px;}
+.nct-gtitle{font-family:'Syne',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:9px;}
+.nct-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:6px 0;border-top:1px solid rgba(255,255,255,0.04);}
+.nct-row:first-of-type{border-top:none;padding-top:0;}
+.nct-tf{min-width:116px;font-size:0.76rem;font-weight:600;color:var(--white2);display:flex;align-items:center;gap:6px;}
+.nct-tf::after{content:'→';color:var(--muted);margin-left:auto;font-size:0.75rem;}
+.nct-btn{background:rgba(255,255,255,0.03);border:1px solid rgba(148,163,184,0.25);color:var(--white2);border-radius:5px;padding:5px 10px;font-family:'Inter',sans-serif;font-size:0.68rem;font-weight:600;cursor:pointer;transition:all 0.15s;display:inline-flex;align-items:center;gap:5px;}
+.nct-btn:hover{border-color:var(--violet2);color:var(--white);}
+.nct-btn.on.up{background:rgba(16,185,129,0.22);border-color:#10b981;color:#6ee7b7;}
+.nct-btn.on.dn{background:rgba(239,68,68,0.22);border-color:#ef4444;color:#fca5a5;}
+.nct-btn.on.ret{background:rgba(124,58,237,0.25);border-color:#a855f7;color:#e9d5ff;}
+.nct-btn.on.bsl,.nct-btn.on.ssl,.nct-btn.on.ok{background:rgba(16,185,129,0.22);border-color:#10b981;color:#6ee7b7;}
+.nct-btn.on.ko{background:rgba(239,68,68,0.22);border-color:#ef4444;color:#fca5a5;}
+.nct-btn.on.prem{background:rgba(245,158,11,0.22);border-color:#f59e0b;color:#fcd34d;}
+.nct-btn.on.disc{background:rgba(14,165,233,0.24);border-color:#38bdf8;color:#7dd3fc;}
+.nct-btn.on.oui{background:rgba(16,185,129,0.28);border-color:#34d399;color:#a7f3d0;}
+.nct-btn.on.non{background:rgba(239,68,68,0.24);border-color:#f87171;color:#fecaca;}
+.nct-gen{border:1px solid rgba(124,58,237,0.3);border-radius:6px;background:rgba(10,10,20,0.85);padding:11px 14px;margin-top:4px;}
+.nct-gen-line{font-size:0.78rem;color:var(--white);line-height:1.55;display:flex;align-items:flex-start;gap:8px;}
+.nct-gen-line::before{content:'📝';font-size:0.85rem;flex-shrink:0;}
+.nct-rem-toggle{margin-top:8px;background:none;border:none;color:var(--muted);font-size:0.72rem;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:5px;}
+.nct-rem-toggle:hover{color:var(--white);}
+.nct-rem-box{display:none;margin-top:8px;}
+.nct-rem-box.open{display:block;}
+
 /* ── TRACKER PANEL ── */
 #tracker-fab{position:fixed;bottom:28px;right:28px;z-index:500;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--violet2));border:none;color:#fff;font-size:1.3rem;cursor:pointer;box-shadow:0 4px 24px rgba(124,58,237,0.5);transition:all 0.3s;display:none;}
 #tracker-fab:hover{transform:scale(1.1);box-shadow:0 6px 32px rgba(124,58,237,0.7);}
@@ -288,7 +336,6 @@ footer span{color:var(--teal2);}
   .pair-selector{padding:0 12px 16px;gap:5px;}
   .pair-btn{padding:6px 11px;font-size:0.65rem;gap:5px;}
   .section{margin-bottom:44px;}
-  /* images : 1 par ligne sur mobile */
   .h4-imgs{grid-template-columns:1fr;}
   .img-wrap{border-right:none;border-bottom:1px solid var(--border);aspect-ratio:16/9;}
   .img-wrap:last-child{border-bottom:none;}
@@ -312,7 +359,6 @@ footer span{color:var(--teal2);}
   #lightbox-img{max-width:97vw;max-height:80vh;}
   #lightbox-close{top:12px;right:14px;font-size:1.6rem;}
 }
-/* ── TRÈS PETIT MOBILE ── */
 @media(max-width:380px){
   .page-tab{padding:2px 7px;font-size:0.58rem;}
   .nav-logo{display:none;}
@@ -421,7 +467,6 @@ label.corr-add{display:inline-block;}
 .j-legacy summary{cursor:pointer;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);}
 .j-legacy summary:hover{color:var(--white);}
 .j-legacy > div{margin-top:20px;}
-/* Sessions : une carte = deux images (unité de temps supérieure + unité de temps d'action) */
 .j-bar button.corr-add{font-family:'Inter',sans-serif;}
 .corr-grid.j-list{grid-template-columns:1fr;gap:20px;}
 .j-pair{display:grid;grid-template-columns:minmax(0,1fr);}
@@ -451,9 +496,7 @@ label.corr-add{display:inline-block;}
 .j-sec-t{font-family:'Syne',sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--violet3);}
 .j-ichips{display:flex;flex-wrap:wrap;gap:6px;}
 .corr-btn.retracement.on{background:rgba(251,191,36,0.18);border-color:#fbbf24;color:#fbbf24;}
-.w-dir.retracement{background:rgba(251,191,36,0.18);border-color:#fbbf24;color:#fbbf24;}
 .j-slot .corr-ctl{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:12px 14px;}
-/* Checklist à côté de l'image du journal */
 .j-main{display:flex;align-items:flex-start;}
 .j-main .img-wrap{flex:1 1 0;min-width:0;}
 .j-chk{display:none;flex:0 0 320px;width:320px;box-sizing:border-box;border-left:1px solid var(--border);background:var(--bg);padding:10px 12px 12px;}
@@ -475,7 +518,6 @@ label.corr-add{display:inline-block;}
 .img-zoom-btn{position:absolute;bottom:6px;right:6px;z-index:10;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.3);color:#fff;font-size:0.8rem;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0;}
 .img-wrap img.has-img ~ .img-zoom-btn{display:flex;}
 @media(max-width:760px){.j-main{flex-direction:column;}.j-main .img-wrap{width:100%;flex:none;}.j-chk{flex:none;width:100%;border-left:none;border-top:1px solid var(--border);}}
-
 .j-slot .corr-btn{flex:0 0 auto;padding:6px 18px;}
 .j-slot .corr-foot{margin-left:auto;}
 .j-tfsel{margin-left:auto;background:var(--bg);color:var(--white);border:1px solid var(--border);border-radius:2px;font-family:'Inter',sans-serif;font-size:0.68rem;font-weight:600;letter-spacing:0;text-transform:none;padding:3px 6px;cursor:pointer;}
@@ -534,7 +576,7 @@ label.corr-add{display:inline-block;}
 .w-table th,.w-table td{padding:6px 8px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap;}
 .w-table th{color:var(--muted);font-size:0.6rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;}
 .j-notes{padding:12px 14px 14px;border-top:1px solid var(--border);background:rgba(8,8,16,0.35);}
-.j-notes-title{font-family:'Syne',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--violet3);margin-bottom:8px;display:flex;align-items:center;gap:10px;}
+.j-notes-title{font-family:'Syne',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--violet3);margin-bottom:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
 .j-notes .bilan-input{min-height:120px;}
 .j-notes .note-saved{margin-left:auto;font-size:0.62rem;letter-spacing:0.04em;text-transform:none;}
 .note-saved.dirty,.note-saved.saving{color:#fbbf24;}
@@ -562,7 +604,7 @@ label.corr-add{display:inline-block;}
   <div class="orb" style="--od:22s;--odl:-8s;--ox:40px;--oy:-30px;width:300px;height:300px;top:40%;left:40%;background:radial-gradient(circle,rgba(56,189,248,0.07),transparent 70%);"></div>
 </div>
 
-<!-- COVER -->
+<!-- COUVERTURE -->
 <div id="cover">
   <div class="c-eyebrow">Codex Trading · Journal Semaine</div>
   <div class="c-title">Journal<br><span>Semaine</span></div>
@@ -577,14 +619,12 @@ label.corr-add{display:inline-block;}
   <button class="open-btn" onclick="openApp()">Ouvrir le Journal</button>
 </div>
 
-<!-- APP — nav + pages injectées par JS -->
+<!-- APPLICATION -->
 <div id="app">
   <nav class="top-nav" id="top-nav"></nav>
 </div>
 
-<!-- CORRÉLATION -->
-
-<!-- LIGHTBOX -->
+<!-- VISIONNEUSE -->
 <div id="lightbox">
   <div id="lightbox-hint">ESC pour fermer</div>
   <button id="lightbox-close" onclick="lbClose()">×</button>
@@ -608,7 +648,7 @@ label.corr-add{display:inline-block;}
   </div>
 </div>
 
-<!-- TRACKER -->
+<!-- SUIVI -->
 <div id="tracker-overlay" onclick="trackerClose()"></div>
 <button id="tracker-fab" onclick="trackerOpen()" title="Suivi de stratégie">📊</button>
 <div id="tracker-panel">
@@ -623,22 +663,11 @@ label.corr-add{display:inline-block;}
 
 <script>
 const BLANK = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz4=';
-
-// ══════════════════════════════════════════
-//  FIREBASE — IMAGES (base64 Firestore)
-//  Même architecture que le Backtest AUD :
-//  le base64 JPEG est stocké directement dans
-//  Firestore (bilan_images). Pas de Storage,
-//  pas de token qui expire, sync instantanée
-//  sur tous les appareils.
-// ══════════════════════════════════════════
 const fbUID = 'codex-user';
 
 function _fbDocImage(key) {
   return fbDB.collection('users').doc(fbUID).collection('bilan_images').doc(key);
 }
-
-// Cache des données reçues avant que les éléments DOM soient créés (lazy pages)
 const _imgUrlCache = {};
 
 function _applyImage(key, url) {
@@ -646,7 +675,7 @@ function _applyImage(key, url) {
   if (key.indexOf('jimg-') === 0 && typeof wRefresh === 'function') wRefresh();
   if (key.indexOf('jimg-') === 0 && typeof jApply === 'function') { const _jid = key.slice(5).split('-')[0]; if (typeof _J !== 'undefined' && _J[_jid] && !_J[_jid].view && document.getElementById('jc-' + _jid)) jApply(_jid); }
   const imgEl = document.getElementById('img-' + key);
-  if (!imgEl) return; // sera appliqué via applyImgCacheToBlock() lors du lazy load
+  if (!imgEl) return;
   if (!url) {
     imgEl.src = BLANK; imgEl.style.minHeight = '110px';
     imgEl.style.background = 'var(--surface)'; imgEl.classList.remove('has-img');
@@ -663,7 +692,6 @@ function _applyImage(key, url) {
   }
 }
 
-// Appelé après lazyLoad pour appliquer les données déjà reçues au bloc rendu
 function applyImgCacheToBlock(block) {
   block.querySelectorAll('[id^="img-"]').forEach(imgEl => {
     const key = imgEl.id.replace('img-', '');
@@ -677,11 +705,8 @@ function _fbListenImages() {
       snapshot.docChanges().forEach(change => {
         const key = change.doc.id;
         const data = change.doc.data();
-        if (change.type === 'removed' || !data.url) {
-          _applyImage(key, null);
-        } else {
-          _applyImage(key, data.url);
-        }
+        if (change.type === 'removed' || !data.url) _applyImage(key, null);
+        else _applyImage(key, data.url);
       });
     }, err => {
       console.error('lecture des images', err);
@@ -689,7 +714,6 @@ function _fbListenImages() {
     });
 }
 
-// Suivi des envois d'images : tant qu'une image n'est pas arrivée sur Firebase, on prévient avant de fermer / actualiser la page
 let _imgPending = 0, _imgPillT = null;
 function _imgPill() {
   let p = document.getElementById('img-pill');
@@ -708,188 +732,50 @@ async function fbSaveImage(key, b64) {
   } catch(e) {
     _imgPending--; _imgPill();
     console.error('fbSaveImage error:', e);
-    _applyImage(key, _imgUrlCache[key] || null); // l'image n'est pas enregistrée : on ne la laisse pas affichée comme si elle l'était
+    _applyImage(key, _imgUrlCache[key] || null);
     if (typeof corrToast === 'function') corrToast('⚠ Image NON enregistrée sur Firebase : ' + (e && e.message ? e.message : e));
     return false;
   }
 }
-
 async function fbRemoveImage(key) {
-  try {
-    await _fbDocImage(key).delete();
-  } catch(e) { console.error('fbRemoveImage error:', e); }
+  try { await _fbDocImage(key).delete(); } catch(e) { console.error('fbRemoveImage error:', e); }
 }
 
-// ══════════════════════════════════════════
-//  CONFIG
-// ══════════════════════════════════════════
 const MOIS = [
-  {id:'jan25', label:'Janvier',   short:'Jan', num:'01', year:2025},
-  {id:'fev25', label:'Février',   short:'Fév', num:'02', year:2025},
-  {id:'mar25', label:'Mars',      short:'Mar', num:'03', year:2025},
-  {id:'avr25', label:'Avril',     short:'Avr', num:'04', year:2025},
-  {id:'mai25', label:'Mai',       short:'Mai', num:'05', year:2025},
-  {id:'jun25', label:'Juin',      short:'Jui', num:'06', year:2025},
-  {id:'jul25', label:'Juillet',   short:'Jul', num:'07', year:2025},
-  {id:'aou25', label:'Août',      short:'Aoû', num:'08', year:2025},
-  {id:'sep25', label:'Septembre', short:'Sep', num:'09', year:2025},
-  {id:'oct25', label:'Octobre',   short:'Oct', num:'10', year:2025},
-  {id:'nov25', label:'Novembre',  short:'Nov', num:'11', year:2025},
-  {id:'dec25', label:'Décembre',  short:'Déc', num:'12', year:2025},
-  {id:'jan', label:'Janvier',   short:'Jan', num:'01', year:2026},
-  {id:'fev', label:'Février',   short:'Fév', num:'02', year:2026},
-  {id:'mar', label:'Mars',      short:'Mar', num:'03', year:2026},
-  {id:'avr', label:'Avril',     short:'Avr', num:'04', year:2026},
-  {id:'mai', label:'Mai',       short:'Mai', num:'05', year:2026},
-  {id:'jun', label:'Juin',      short:'Jui', num:'06', year:2026},
-  {id:'jul', label:'Juillet',   short:'Jul', num:'07', year:2026},
-  {id:'aou', label:'Août',      short:'Aoû', num:'08', year:2026},
-  {id:'sep', label:'Septembre', short:'Sep', num:'09', year:2026},
-  {id:'oct', label:'Octobre',   short:'Oct', num:'10', year:2026},
-  {id:'nov', label:'Novembre',  short:'Nov', num:'11', year:2026},
-  {id:'dec', label:'Décembre',  short:'Déc', num:'12', year:2026},
-  {id:'jan27', label:'Janvier',   short:'Jan', num:'01', year:2027},
-  {id:'fev27', label:'Février',   short:'Fév', num:'02', year:2027},
-  {id:'mar27', label:'Mars',      short:'Mar', num:'03', year:2027},
-  {id:'avr27', label:'Avril',     short:'Avr', num:'04', year:2027},
-  {id:'mai27', label:'Mai',       short:'Mai', num:'05', year:2027},
-  {id:'jun27', label:'Juin',      short:'Jui', num:'06', year:2027},
-  {id:'jul27', label:'Juillet',   short:'Jul', num:'07', year:2027},
-  {id:'aou27', label:'Août',      short:'Aoû', num:'08', year:2027},
-  {id:'sep27', label:'Septembre', short:'Sep', num:'09', year:2027},
-  {id:'oct27', label:'Octobre',   short:'Oct', num:'10', year:2027},
-  {id:'nov27', label:'Novembre',  short:'Nov', num:'11', year:2027},
-  {id:'dec27', label:'Décembre',  short:'Déc', num:'12', year:2027},
-  {id:'jan28', label:'Janvier',   short:'Jan', num:'01', year:2028},
-  {id:'fev28', label:'Février',   short:'Fév', num:'02', year:2028},
-  {id:'mar28', label:'Mars',      short:'Mar', num:'03', year:2028},
-  {id:'avr28', label:'Avril',     short:'Avr', num:'04', year:2028},
-  {id:'mai28', label:'Mai',       short:'Mai', num:'05', year:2028},
-  {id:'jun28', label:'Juin',      short:'Jui', num:'06', year:2028},
-  {id:'jul28', label:'Juillet',   short:'Jul', num:'07', year:2028},
-  {id:'aou28', label:'Août',      short:'Aoû', num:'08', year:2028},
-  {id:'sep28', label:'Septembre', short:'Sep', num:'09', year:2028},
-  {id:'oct28', label:'Octobre',   short:'Oct', num:'10', year:2028},
-  {id:'nov28', label:'Novembre',  short:'Nov', num:'11', year:2028},
-  {id:'dec28', label:'Décembre',  short:'Déc', num:'12', year:2028},
-  {id:'jan29', label:'Janvier',   short:'Jan', num:'01', year:2029},
-  {id:'fev29', label:'Février',   short:'Fév', num:'02', year:2029},
-  {id:'mar29', label:'Mars',      short:'Mar', num:'03', year:2029},
-  {id:'avr29', label:'Avril',     short:'Avr', num:'04', year:2029},
-  {id:'mai29', label:'Mai',       short:'Mai', num:'05', year:2029},
-  {id:'jun29', label:'Juin',      short:'Jui', num:'06', year:2029},
-  {id:'jul29', label:'Juillet',   short:'Jul', num:'07', year:2029},
-  {id:'aou29', label:'Août',      short:'Aoû', num:'08', year:2029},
-  {id:'sep29', label:'Septembre', short:'Sep', num:'09', year:2029},
-  {id:'oct29', label:'Octobre',   short:'Oct', num:'10', year:2029},
-  {id:'nov29', label:'Novembre',  short:'Nov', num:'11', year:2029},
-  {id:'dec29', label:'Décembre',  short:'Déc', num:'12', year:2029},
-  {id:'jan30', label:'Janvier',   short:'Jan', num:'01', year:2030},
-  {id:'fev30', label:'Février',   short:'Fév', num:'02', year:2030},
-  {id:'mar30', label:'Mars',      short:'Mar', num:'03', year:2030},
-  {id:'avr30', label:'Avril',     short:'Avr', num:'04', year:2030},
-  {id:'mai30', label:'Mai',       short:'Mai', num:'05', year:2030},
-  {id:'jun30', label:'Juin',      short:'Jui', num:'06', year:2030},
-  {id:'jul30', label:'Juillet',   short:'Jul', num:'07', year:2030},
-  {id:'aou30', label:'Août',      short:'Aoû', num:'08', year:2030},
-  {id:'sep30', label:'Septembre', short:'Sep', num:'09', year:2030},
-  {id:'oct30', label:'Octobre',   short:'Oct', num:'10', year:2030},
-  {id:'nov30', label:'Novembre',  short:'Nov', num:'11', year:2030},
-  {id:'dec30', label:'Décembre',  short:'Déc', num:'12', year:2030},
+  {id:'jan25', label:'Janvier', short:'Jan', num:'01', year:2025},{id:'fev25', label:'Février', short:'Fév', num:'02', year:2025},{id:'mar25', label:'Mars', short:'Mar', num:'03', year:2025},{id:'avr25', label:'Avril', short:'Avr', num:'04', year:2025},{id:'mai25', label:'Mai', short:'Mai', num:'05', year:2025},{id:'jun25', label:'Juin', short:'Jui', num:'06', year:2025},{id:'jul25', label:'Juillet', short:'Jul', num:'07', year:2025},{id:'aou25', label:'Août', short:'Aoû', num:'08', year:2025},{id:'sep25', label:'Septembre', short:'Sep', num:'09', year:2025},{id:'oct25', label:'Octobre', short:'Oct', num:'10', year:2025},{id:'nov25', label:'Novembre', short:'Nov', num:'11', year:2025},{id:'dec25', label:'Décembre', short:'Déc', num:'12', year:2025},
+  {id:'jan', label:'Janvier', short:'Jan', num:'01', year:2026},{id:'fev', label:'Février', short:'Fév', num:'02', year:2026},{id:'mar', label:'Mars', short:'Mar', num:'03', year:2026},{id:'avr', label:'Avril', short:'Avr', num:'04', year:2026},{id:'mai', label:'Mai', short:'Mai', num:'05', year:2026},{id:'jun', label:'Juin', short:'Jui', num:'06', year:2026},{id:'jul', label:'Juillet', short:'Jul', num:'07', year:2026},{id:'aou', label:'Août', short:'Aoû', num:'08', year:2026},{id:'sep', label:'Septembre', short:'Sep', num:'09', year:2026},{id:'oct', label:'Octobre', short:'Oct', num:'10', year:2026},{id:'nov', label:'Novembre', short:'Nov', num:'11', year:2026},{id:'dec', label:'Décembre', short:'Déc', num:'12', year:2026},
+  {id:'jan27', label:'Janvier', short:'Jan', num:'01', year:2027},{id:'fev27', label:'Février', short:'Fév', num:'02', year:2027},{id:'mar27', label:'Mars', short:'Mar', num:'03', year:2027},{id:'avr27', label:'Avril', short:'Avr', num:'04', year:2027},{id:'mai27', label:'Mai', short:'Mai', num:'05', year:2027},{id:'jun27', label:'Juin', short:'Jui', num:'06', year:2027},{id:'jul27', label:'Juillet', short:'Jul', num:'07', year:2027},{id:'aou27', label:'Août', short:'Aoû', num:'08', year:2027},{id:'sep27', label:'Septembre', short:'Sep', num:'09', year:2027},{id:'oct27', label:'Octobre', short:'Oct', num:'10', year:2027},{id:'nov27', label:'Novembre', short:'Nov', num:'11', year:2027},{id:'dec27', label:'Décembre', short:'Déc', num:'12', year:2027},
+  {id:'jan28', label:'Janvier', short:'Jan', num:'01', year:2028},{id:'fev28', label:'Février', short:'Fév', num:'02', year:2028},{id:'mar28', label:'Mars', short:'Mar', num:'03', year:2028},{id:'avr28', label:'Avril', short:'Avr', num:'04', year:2028},{id:'mai28', label:'Mai', short:'Mai', num:'05', year:2028},{id:'jun28', label:'Juin', short:'Jui', num:'06', year:2028},{id:'jul28', label:'Juillet', short:'Jul', num:'07', year:2028},{id:'aou28', label:'Août', short:'Aoû', num:'08', year:2028},{id:'sep28', label:'Septembre', short:'Sep', num:'09', year:2028},{id:'oct28', label:'Octobre', short:'Oct', num:'10', year:2028},{id:'nov28', label:'Novembre', short:'Nov', num:'11', year:2028},{id:'dec28', label:'Décembre', short:'Déc', num:'12', year:2028},
+  {id:'jan29', label:'Janvier', short:'Jan', num:'01', year:2029},{id:'fev29', label:'Février', short:'Fév', num:'02', year:2029},{id:'mar29', label:'Mars', short:'Mar', num:'03', year:2029},{id:'avr29', label:'Avril', short:'Avr', num:'04', year:2029},{id:'mai29', label:'Mai', short:'Mai', num:'05', year:2029},{id:'jun29', label:'Juin', short:'Jui', num:'06', year:2029},{id:'jul29', label:'Juillet', short:'Jul', num:'07', year:2029},{id:'aou29', label:'Août', short:'Aoû', num:'08', year:2029},{id:'sep29', label:'Septembre', short:'Sep', num:'09', year:2029},{id:'oct29', label:'Octobre', short:'Oct', num:'10', year:2029},{id:'nov29', label:'Novembre', short:'Nov', num:'11', year:2029},{id:'dec29', label:'Décembre', short:'Déc', num:'12', year:2029},
+  {id:'jan30', label:'Janvier', short:'Jan', num:'01', year:2030},{id:'fev30', label:'Février', short:'Fév', num:'02', year:2030},{id:'mar30', label:'Mars', short:'Mar', num:'03', year:2030},{id:'avr30', label:'Avril', short:'Avr', num:'04', year:2030},{id:'mai30', label:'Mai', short:'Mai', num:'05', year:2030},{id:'jun30', label:'Juin', short:'Jui', num:'06', year:2030},{id:'jul30', label:'Juillet', short:'Jul', num:'07', year:2030},{id:'aou30', label:'Août', short:'Aoû', num:'08', year:2030},{id:'sep30', label:'Septembre', short:'Sep', num:'09', year:2030},{id:'oct30', label:'Octobre', short:'Oct', num:'10', year:2030},{id:'nov30', label:'Novembre', short:'Nov', num:'11', year:2030},{id:'dec30', label:'Décembre', short:'Déc', num:'12', year:2030},
 ];
 
 const DEVISES = [
-  {id:'aud', label:'AUD', pairs:[
-    {id:'aud-usd', label:'AUD/USD', dot:'d-usd'},
-    {id:'aud-sgd', label:'AUD/SGD', dot:'d-sgd'},
-    {id:'aud-jpy', label:'AUD/JPY', dot:'d-jpy'},
-    {id:'aud-chf', label:'AUD/CHF', dot:'d-chf'},
-    {id:'aud-cad', label:'AUD/CAD', dot:'d-cad'},
-    {id:'aud-nzd', label:'AUD/NZD', dot:'d-nzd'},
-  ]},
-  {id:'eur', label:'EUR', pairs:[
-    {id:'eur-usd', label:'EUR/USD', dot:'d-usd'},
-    {id:'eur-sgd', label:'EUR/SGD', dot:'d-sgd'},
-    {id:'eur-jpy', label:'EUR/JPY', dot:'d-jpy'},
-    {id:'eur-chf', label:'EUR/CHF', dot:'d-chf'},
-    {id:'eur-cad', label:'EUR/CAD', dot:'d-cad'},
-    {id:'eur-nzd', label:'EUR/NZD', dot:'d-nzd'},
-    {id:'eur-aud', label:'EUR/AUD', dot:'d-aud'},
-    {id:'eur-gbp', label:'EUR/GBP', dot:'d-gbp'},
-  ]},
-  {id:'gbp', label:'GBP', pairs:[
-    {id:'gbp-usd', label:'GBP/USD', dot:'d-usd'},
-    {id:'gbp-sgd', label:'GBP/SGD', dot:'d-sgd'},
-    {id:'gbp-jpy', label:'GBP/JPY', dot:'d-jpy'},
-    {id:'gbp-chf', label:'GBP/CHF', dot:'d-chf'},
-    {id:'gbp-cad', label:'GBP/CAD', dot:'d-cad'},
-    {id:'gbp-nzd', label:'GBP/NZD', dot:'d-nzd'},
-    {id:'gbp-aud', label:'GBP/AUD', dot:'d-aud'},
-  ]},
-  {id:'nzd', label:'NZD', pairs:[
-    {id:'nzd-usd', label:'NZD/USD', dot:'d-usd'},
-    {id:'nzd-sgd', label:'NZD/SGD', dot:'d-sgd'},
-    {id:'nzd-jpy', label:'NZD/JPY', dot:'d-jpy'},
-    {id:'nzd-chf', label:'NZD/CHF', dot:'d-chf'},
-    {id:'nzd-cad', label:'NZD/CAD', dot:'d-cad'},
-  ]},
-  {id:'cad', label:'CAD', pairs:[
-    {id:'cad-jpy', label:'CAD/JPY', dot:'d-jpy'},
-    {id:'cad-chf', label:'CAD/CHF', dot:'d-chf'},
-  ]},
-  {id:'chf', label:'CHF', pairs:[
-    {id:'chf-jpy', label:'CHF/JPY', dot:'d-jpy'},
-  ]},
-  {id:'usd', label:'USD', pairs:[
-    {id:'usd-cad', label:'USD/CAD', dot:'d-cad'},
-    {id:'usd-chf', label:'USD/CHF', dot:'d-chf'},
-    {id:'usd-jpy', label:'USD/JPY', dot:'d-jpy'},
-  ]},
-  {id:'vol', label:'VOLATILES', pairs:[
-    {id:'xau-usd', label:'XAU/USD', dot:'d-xau'},
-    {id:'btc-usd', label:'BTC/USD', dot:'d-btc'},
-    {id:'eth-usd', label:'ETH/USD', dot:'d-eth'},
-    {id:'us30', label:'US30', dot:'d-idx'},
-    {id:'spx500', label:'SPX500', dot:'d-idx'},
-    {id:'nas100', label:'NAS100', dot:'d-idx'},
-    {id:'usoil', label:'USOIL', dot:'d-oil'},
-    {id:'ukoil', label:'UKOIL', dot:'d-oil'},
-  ]},
+  {id:'aud', label:'AUD', pairs:[{id:'aud-usd', label:'AUD/USD', dot:'d-usd'},{id:'aud-sgd', label:'AUD/SGD', dot:'d-sgd'},{id:'aud-jpy', label:'AUD/JPY', dot:'d-jpy'},{id:'aud-chf', label:'AUD/CHF', dot:'d-chf'},{id:'aud-cad', label:'AUD/CAD', dot:'d-cad'},{id:'aud-nzd', label:'AUD/NZD', dot:'d-nzd'}]},
+  {id:'eur', label:'EUR', pairs:[{id:'eur-usd', label:'EUR/USD', dot:'d-usd'},{id:'eur-sgd', label:'EUR/SGD', dot:'d-sgd'},{id:'eur-jpy', label:'EUR/JPY', dot:'d-jpy'},{id:'eur-chf', label:'EUR/CHF', dot:'d-chf'},{id:'eur-cad', label:'EUR/CAD', dot:'d-cad'},{id:'eur-nzd', label:'EUR/NZD', dot:'d-nzd'},{id:'eur-aud', label:'EUR/AUD', dot:'d-aud'},{id:'eur-gbp', label:'EUR/GBP', dot:'d-gbp'}]},
+  {id:'gbp', label:'GBP', pairs:[{id:'gbp-usd', label:'GBP/USD', dot:'d-usd'},{id:'gbp-sgd', label:'GBP/SGD', dot:'d-sgd'},{id:'gbp-jpy', label:'GBP/JPY', dot:'d-jpy'},{id:'gbp-chf', label:'GBP/CHF', dot:'d-chf'},{id:'gbp-cad', label:'GBP/CAD', dot:'d-cad'},{id:'gbp-nzd', label:'GBP/NZD', dot:'d-nzd'},{id:'gbp-aud', label:'GBP/AUD', dot:'d-aud'}]},
+  {id:'nzd', label:'NZD', pairs:[{id:'nzd-usd', label:'NZD/USD', dot:'d-usd'},{id:'nzd-sgd', label:'NZD/SGD', dot:'d-sgd'},{id:'nzd-jpy', label:'NZD/JPY', dot:'d-jpy'},{id:'nzd-chf', label:'NZD/CHF', dot:'d-chf'},{id:'nzd-cad', label:'NZD/CAD', dot:'d-cad'}]},
+  {id:'cad', label:'CAD', pairs:[{id:'cad-jpy', label:'CAD/JPY', dot:'d-jpy'},{id:'cad-chf', label:'CAD/CHF', dot:'d-chf'}]},
+  {id:'chf', label:'CHF', pairs:[{id:'chf-jpy', label:'CHF/JPY', dot:'d-jpy'}]},
+  {id:'usd', label:'USD', pairs:[{id:'usd-cad', label:'USD/CAD', dot:'d-cad'},{id:'usd-chf', label:'USD/CHF', dot:'d-chf'},{id:'usd-jpy', label:'USD/JPY', dot:'d-jpy'}]},
+  {id:'vol', label:'VOLATILES', pairs:[{id:'xau-usd', label:'XAU/USD', dot:'d-xau'},{id:'btc-usd', label:'BTC/USD', dot:'d-btc'},{id:'eth-usd', label:'ETH/USD', dot:'d-eth'},{id:'us30', label:'US30', dot:'d-idx'},{id:'spx500', label:'SPX500', dot:'d-idx'},{id:'nas100', label:'NAS100', dot:'d-idx'},{id:'usoil', label:'USOIL', dot:'d-oil'},{id:'ukoil', label:'UKOIL', dot:'d-oil'}]},
 ];
 
-// ══════════════════════════════════════════
-//  BUILDERS
-// ══════════════════════════════════════════
 const JOURS = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi'];
 const UTS   = ['H1','M15','M5'];
 
-/**
- * Retourne la date exacte d'un jour de trading pour un mois/semaine/jourIdx donnés.
- * sNum : 1..4 (numéro de semaine du journal, pas ISO)
- * jourIdx : 0=Lundi … 4=Vendredi
- * Renvoie un objet { label:'Lundi 19', day:19 } ou null si hors du mois.
- */
 function getExactDate(mois, sNum, jourIdx) {
-  // Premier jour du mois
   const firstDay = new Date(mois.year, parseInt(mois.num, 10) - 1, 1);
-  // 0=dim,1=lun … on cherche le premier lundi
-  const dowFirst = firstDay.getDay(); // 0=Sun
-  // Décalage pour atteindre le premier lundi (0 si déjà lundi)
+  const dowFirst = firstDay.getDay();
   const offsetToMonday = (dowFirst === 0) ? 1 : (dowFirst === 1 ? 0 : 8 - dowFirst);
   const firstMonday = new Date(firstDay);
   firstMonday.setDate(1 + offsetToMonday);
-
-  // La semaine sNum commence ce lundi + (sNum-1)*7 jours
   const weekStart = new Date(firstMonday);
   weekStart.setDate(firstMonday.getDate() + (sNum - 1) * 7);
-
   const targetDate = new Date(weekStart);
   targetDate.setDate(weekStart.getDate() + jourIdx);
-
-  // Vérification : le jour doit être dans le bon mois
   const targetMonth = parseInt(mois.num, 10) - 1;
   if (targetDate.getMonth() !== targetMonth) return null;
-
   return { label: (JOURS[jourIdx] || 'Samedi') + ' ' + targetDate.getDate(), day: targetDate.getDate() };
 }
 
@@ -901,22 +787,15 @@ function dayImgSlots(mId, pId, sNum, jourIdx) {
     const key = mId + '-' + pn + '-s' + sNum + '-' + jour + '-' + ut.toLowerCase();
     h += '<div class="img-col"><div class="img-wrap">'
       + '<img id="img-' + key + '" src="' + BLANK + '" alt="' + ut + '" style="min-height:110px;background:var(--surface);">'
-      + '<label class="img-upload-label" for="up-' + key + '">'
-      + '<div class="ipi">＋</div><div class="ipt">' + ut + '</div>'
-      + '<input id="up-' + key + '" type="file" accept="image/*" onchange="uploadImg(\'' + key + '\',this)">'
-      + '</label>'
+      + '<label class="img-upload-label" for="up-' + key + '"><div class="ipi">＋</div><div class="ipt">' + ut + '</div>'
+      + '<input id="up-' + key + '" type="file" accept="image/*" onchange="uploadImg(\'' + key + '\',this)"></label>'
       + '<button class="img-delete-btn" id="del-' + key + '" onclick="deleteImg(\'' + key + '\')">✕</button>'
-      + '<div class="img-num">' + ut + '</div>'
-      + '</div>'
-      + trendBtns(key)
-      + '</div>';
+      + '<div class="img-num">' + ut + '</div></div>' + trendBtns(key) + '</div>';
   });
   h += '</div>';
   return h;
 }
 
-// Choix de tendance placé directement sous une image (un seul choix : haussière / baissière / neutre)
-// Critères à renseigner sous chaque image (cases à cocher, enregistrées comme les autres choix du journal)
 const IMG_CRIT = [['structure','Structure'],['ote','OTE'],['liquidite','Liquidité'],['poi','POI'],['confirmation','Confirmation'],['session','Session']];
 function critToggle(btn) {
   const key = btn.dataset.biasKey, newVal = _biasCache[key] === 'oui' ? null : 'oui';
@@ -928,132 +807,61 @@ function critToggle(btn) {
 function trendBtns(imgKey) {
   const key = imgKey + '-trend';
   const b = (cls, val, txt) => '<button class="strat-btn ' + cls + '" id="b' + val.charAt(0) + '-' + key + '" data-bias-key="' + key + '" data-bias-val="' + val + '" onclick="biasToggle(this)">' + txt + '</button>';
-  return '<div class="img-trend">'
-    + b('haussier','haussier','▲ Haussière')
-    + b('baissier','baissier','▼ Baissière')
-    + b('neutre','neutre','◆ Neutre')
+  return '<div class="img-trend">' + b('haussier','haussier','▲ Haussière') + b('baissier','baissier','▼ Baissière') + b('neutre','neutre','◆ Neutre')
     + '<div class="img-crit">' + IMG_CRIT.map(c => '<button class="strat-btn crit" id="bc-' + imgKey + '-crit-' + c[0] + '" data-bias-key="' + imgKey + '-crit-' + c[0] + '" data-saved="' + key + '" onclick="critToggle(this)">' + c[1] + '</button>').join('') + '</div>'
-    + '<span class="strat-saved" id="bsaved-' + key + '">Sauvegardé</span>'
-    + '</div>';
-}
-
-function biasRow(label, key, withNeutral) {
-  return '<div class="strategie-bar">'
-    + '<span class="strategie-label">' + label + '</span>'
-    + '<div class="strategie-btns">'
-    + '<button class="strat-btn haussier" id="bh-' + key + '" data-bias-key="' + key + '" data-bias-val="haussier" onclick="biasToggle(this)">▲ Haussier</button>'
-    + '<button class="strat-btn baissier" id="bb-' + key + '" data-bias-key="' + key + '" data-bias-val="baissier" onclick="biasToggle(this)">▼ Baissier</button>'
-    + (withNeutral ? '<button class="strat-btn neutre" id="bn-' + key + '" data-bias-key="' + key + '" data-bias-val="neutre" onclick="biasToggle(this)">◆ Neutre</button>' : '')
-    + '</div>'
-    + '<span class="strat-saved" id="bsaved-' + key + '">Sauvegardé</span>'
-    + '</div>';
-}
-
-function noteRow(label, key) {
-  return '<div class="note-row">'
-    + '<span class="note-label">' + label + '</span>'
-    + '<input type="text" class="note-input" id="note-' + key + '" placeholder="À renseigner" onchange="noteSave(\'' + key + '\', this.value)">'
-    + '<span class="note-saved" id="nsaved-' + key + '">Sauvegardé</span>'
-    + '</div>';
+    + '<span class="strat-saved" id="bsaved-' + key + '">Sauvegardé</span></div>';
 }
 
 function jourBlock(moisObj, mId, pId, pLabel, sNum, jourIdx) {
-  const pn  = pId.replace('-','');
-  const jour = JOURS[jourIdx].toLowerCase();
-  const sk  = mId + '-' + pn + '-s' + sNum + '-' + jour + '-strat';
-  const dateInfo = getExactDate(moisObj, sNum, jourIdx);
-  const jourLabel = dateInfo ? dateInfo.label : JOURS[jourIdx];
-  // metadata encoded as base64 to avoid any HTML attribute quoting issues (critical for Safari/WebKit)
-  const metaObj = {
-    moisLabel: moisObj.label,
-    moisNum: moisObj.num,
-    year: moisObj.year,
-    sNum: sNum,
-    jourLabel: jourLabel,
-    pLabel: pLabel
-  };
+  const pn = pId.replace('-',''), jour = JOURS[jourIdx].toLowerCase();
+  const sk = mId + '-' + pn + '-s' + sNum + '-' + jour + '-strat';
+  const dateInfo = getExactDate(moisObj, sNum, jourIdx), jourLabel = dateInfo ? dateInfo.label : JOURS[jourIdx];
+  const metaObj = { moisLabel: moisObj.label, moisNum: moisObj.num, year: moisObj.year, sNum: sNum, jourLabel: jourLabel, pLabel: pLabel };
   const meta = btoa(unescape(encodeURIComponent(JSON.stringify(metaObj))));
-  return '<div class="jour-block">'
-    + '<div class="jour-header"><span class="jour-badge">' + jourLabel + '</span><div class="semaine-line"></div></div>'
-    + '<div class="h4-block">'
-    + '<div class="h4-header"><span class="h4-badge">H1</span><span class="h4-badge" style="background:rgba(124,58,237,0.15);color:var(--violet3);border-color:rgba(168,85,247,0.35);">M15</span><span class="h4-badge" style="background:rgba(52,211,153,0.1);color:#34d399;border-color:rgba(52,211,153,0.3);">M5</span><span class="h4-name">' + pLabel + ' · S' + sNum + ' · ' + jourLabel + '</span></div>'
-    + dayImgSlots(mId, pId, sNum, jourIdx)
-    + '</div>'
-    + '<div class="strategie-bar">'
-    + '<span class="strategie-label">Respect de la stratégie</span>'
-    + '<div class="strategie-btns">'
+  return '<div class="jour-block"><div class="jour-header"><span class="jour-badge">' + jourLabel + '</span><div class="semaine-line"></div></div>'
+    + '<div class="h4-block"><div class="h4-header"><span class="h4-badge">H1</span><span class="h4-badge" style="background:rgba(124,58,237,0.15);color:var(--violet3);border-color:rgba(168,85,247,0.35);">M15</span><span class="h4-badge" style="background:rgba(52,211,153,0.1);color:#34d399;border-color:rgba(52,211,153,0.3);">M5</span><span class="h4-name">' + pLabel + ' · S' + sNum + ' · ' + jourLabel + '</span></div>'
+    + dayImgSlots(mId, pId, sNum, jourIdx) + '</div>'
+    + '<div class="strategie-bar"><span class="strategie-label">Respect de la stratégie</span><div class="strategie-btns">'
     + '<button class="strat-btn oui" id="soui-' + sk + '" data-strat-key="' + sk + '" data-strat-val="oui" data-meta="' + meta + '" onclick="stratToggle(this)">✓ Oui</button>'
     + '<button class="strat-btn non" id="snon-' + sk + '" data-strat-key="' + sk + '" data-strat-val="non" data-meta="' + meta + '" onclick="stratToggle(this)">✕ Non</button>'
-    + '</div>'
-    + '<span class="strat-saved" id="ssaved-' + sk + '">Sauvegardé</span>'
-    + '</div>'
-    + '</div>';
+    + '</div><span class="strat-saved" id="ssaved-' + sk + '">Sauvegardé</span></div></div>';
 }
 
 function samediBlock(moisObj, mId, pId, sNum) {
-  const pn = pId.replace('-','');
-  const dateInfo = getExactDate(moisObj, sNum, 5);
-  const label = dateInfo ? dateInfo.label : 'Samedi';
+  const pn = pId.replace('-',''), dateInfo = getExactDate(moisObj, sNum, 5), label = dateInfo ? dateInfo.label : 'Samedi';
   const key = mId + '-' + pn + '-s' + sNum + '-samedi-bilan';
-  return '<div class="jour-block samedi-block">'
-    + '<div class="jour-header"><span class="jour-badge">' + label + '</span><div class="semaine-line"></div></div>'
-    + '<div class="bilan-frame">'
-    + '<div class="bilan-title">Bilan</div>'
+  return '<div class="jour-block samedi-block"><div class="jour-header"><span class="jour-badge">' + label + '</span><div class="semaine-line"></div></div>'
+    + '<div class="bilan-frame"><div class="bilan-title">Bilan</div>'
     + '<textarea class="bilan-input" id="note-' + key + '" rows="5" placeholder="Résumé de la semaine en fonction des trades effectués..." onchange="noteSave(\'' + key + '\', this.value)"></textarea>'
-    + '<span class="note-saved" id="nsaved-' + key + '">Sauvegardé</span>'
-    + '</div>'
-    + '</div>';
+    + '<span class="note-saved" id="nsaved-' + key + '">Sauvegardé</span></div></div>';
 }
 
 function semaineBlock(moisObj, mId, pId, pLabel, sNum, secNum) {
   let joursH = '';
   for (let j = 0; j < 5; j++) joursH += jourBlock(moisObj, mId, pId, pLabel, sNum, j);
   joursH += samediBlock(moisObj, mId, pId, sNum);
-  return '<div class="section">'
-    + '<div class="sec-label"><div class="sec-num">0' + secNum + '</div><div class="sec-line"></div></div>'
-    + '<div class="semaine-block">'
-    + '<div class="semaine-header"><span class="semaine-badge">Semaine ' + sNum + '</span><div class="semaine-line"></div></div>'
-    + joursH
-    + '</div></div>';
+  return '<div class="section"><div class="sec-label"><div class="sec-num">0' + secNum + '</div><div class="sec-line"></div></div>'
+    + '<div class="semaine-block"><div class="semaine-header"><span class="semaine-badge">Semaine ' + sNum + '</span><div class="semaine-line"></div></div>' + joursH + '</div></div>';
 }
 
 function contextImgBlock(mId, pId, slots, label, secNum) {
-  const pn = pId.replace('-','');
-  const prefix = mId + '-' + pn + '-ctx-' + label.toLowerCase().replace(/\s/g,'-');
+  const pn = pId.replace('-',''), prefix = mId + '-' + pn + '-ctx-' + label.toLowerCase().replace(/\s/g,'-');
   let imgs = '<div class="h4-imgs" style="grid-template-columns:repeat(' + slots.length + ',1fr);">';
   slots.forEach(ut => {
     const key = prefix + '-' + ut.toLowerCase();
-    imgs += '<div class="img-col"><div class="img-wrap">'
-      + '<img id="img-' + key + '" src="' + BLANK + '" alt="' + ut + '" style="min-height:120px;background:var(--surface);">'
-      + '<label class="img-upload-label" for="up-' + key + '">'
-      + '<div class="ipi">＋</div><div class="ipt">' + ut + '</div>'
-      + '<input id="up-' + key + '" type="file" accept="image/*" onchange="uploadImg(\'' + key + '\',this)">'
-      + '</label>'
-      + '<button class="img-delete-btn" id="del-' + key + '" onclick="deleteImg(\'' + key + '\')">✕</button>'
-      + '<div class="img-num">' + ut + '</div>'
-      + '</div>'
-      + trendBtns(key)
-      + '</div>';
+    imgs += '<div class="img-col"><div class="img-wrap"><img id="img-' + key + '" src="' + BLANK + '" alt="' + ut + '" style="min-height:120px;background:var(--surface);">'
+      + '<label class="img-upload-label" for="up-' + key + '"><div class="ipi">＋</div><div class="ipt">' + ut + '</div>'
+      + '<input id="up-' + key + '" type="file" accept="image/*" onchange="uploadImg(\'' + key + '\',this)"></label>'
+      + '<button class="img-delete-btn" id="del-' + key + '" onclick="deleteImg(\'' + key + '\')">✕</button><div class="img-num">' + ut + '</div></div>' + trendBtns(key) + '</div>';
   });
   imgs += '</div>';
   const badgesH = slots.map((ut,i) => {
-    const colors = [
-      'background:rgba(14,165,233,0.15);color:var(--teal2);border-color:rgba(14,165,233,0.35);',
-      'background:rgba(124,58,237,0.15);color:var(--violet3);border-color:rgba(168,85,247,0.35);',
-      'background:rgba(52,211,153,0.1);color:#34d399;border-color:rgba(52,211,153,0.3);'
-    ];
+    const colors = ['background:rgba(14,165,233,0.15);color:var(--teal2);border-color:rgba(14,165,233,0.35);','background:rgba(124,58,237,0.15);color:var(--violet3);border-color:rgba(168,85,247,0.35);','background:rgba(52,211,153,0.1);color:#34d399;border-color:rgba(52,211,153,0.3);'];
     return '<span class="h4-badge" style="' + (colors[i]||colors[0]) + '">' + ut + '</span>';
   }).join('');
-  return '<div class="section">'
-    + '<div class="sec-label"><div class="sec-num">' + (secNum<10?'0'+secNum:secNum) + '</div><div class="sec-line"></div></div>'
-    + '<div class="ctx-block">'
-    + '<div class="ctx-header"><span class="ctx-badge">' + label + '</span><div class="semaine-line"></div></div>'
-    + '<div class="h4-block">'
-    + '<div class="h4-header">' + badgesH + '</div>'
-    + imgs
-    + '</div>'
-    + '</div>'
-    + '</div>';
+  return '<div class="section"><div class="sec-label"><div class="sec-num">' + (secNum<10?'0'+secNum:secNum) + '</div><div class="sec-line"></div></div>'
+    + '<div class="ctx-block"><div class="ctx-header"><span class="ctx-badge">' + label + '</span><div class="semaine-line"></div></div>'
+    + '<div class="h4-block"><div class="h4-header">' + badgesH + '</div>' + imgs + '</div></div></div>';
 }
 
 function legacyPairContent(moisObj, mId, mLabel, pId, pLabel) {
@@ -1066,95 +874,40 @@ function legacyPairContent(moisObj, mId, mLabel, pId, pLabel) {
   h += semaineBlock(moisObj, mId, pId, pLabel, 4, 6);
   h += semaineBlock(moisObj, mId, pId, pLabel, 5, 7);
   h += contextImgBlock(mId, pId, ['Daily','H4'], 'Bilan fin de mois', 8);
-  h += '<div class="section">'
-    + '<div class="sec-label"><div class="sec-num">09</div><div class="sec-line"></div></div>'
-    + '<div class="sec-title">Synthèse — ' + pLabel + '</div>'
-    + '<div class="synthese-block">'
-    + '<div class="synthese-eyebrow">Bilan du mois</div>'
-    + '<div class="synthese-text">Ce mois reste à documenter semaine par semaine.</div>'
-    + '</div>'
-    + '<div class="hbox" style="margin-top:14px;">📊 <strong>Structure journalière :</strong> Chaque jour (Lundi → Vendredi) contient 3 images (H1, M15, M5) et le suivi du respect de la stratégie.</div>'
-    + '</div>';
+  h += '<div class="section"><div class="sec-label"><div class="sec-num">09</div><div class="sec-line"></div></div><div class="sec-title">Synthèse — ' + pLabel + '</div>'
+    + '<div class="synthese-block"><div class="synthese-eyebrow">Bilan du mois</div><div class="synthese-text">Ce mois reste à documenter semaine par semaine.</div></div>'
+    + '<div class="hbox" style="margin-top:14px;">📊 <strong>Structure journalière :</strong> Chaque jour (Lundi → Vendredi) contient 3 images (H1, M15, M5) et le suivi du respect de la stratégie.</div></div>';
   return h;
 }
 
-// Registry pour le lazy rendering : pageId+pairId -> {mois, paire}
 const _pageRegistry = {};
-
 function buildAll() {
-  const nav = document.getElementById('top-nav');
-  const app = document.getElementById('app');
+  const nav = document.getElementById('top-nav'), app = document.getElementById('app');
   let navH = '<div class="nav-logo"><div class="nav-dot"></div>CODEX</div>';
   navH += '<button class="watch-tab" id="watch-tab" onclick="showWatch()">★ Trades à surveiller <span class="watch-count" id="watch-count" style="display:none">0</span></button><div class="nav-sep"></div>';
-  const _yrs = Array.from(new Set(MOIS.map(m => m.year)));
-  const _nowY = new Date().getFullYear();
-  const defaultYear = _yrs.includes(_nowY) ? _nowY : _yrs[0];
-  const defaultMois = MOIS.find(m => m.year === defaultYear);
+  const _yrs = Array.from(new Set(MOIS.map(m => m.year))), _nowY = new Date().getFullYear();
+  const defaultYear = _yrs.includes(_nowY) ? _nowY : _yrs[0], defaultMois = MOIS.find(m => m.year === defaultYear);
   let firstPage = false;
-  const years = Array.from(new Set(MOIS.map(m => m.year)));
-  navH += '<div class="nav-years">' + years.map(y =>
-    '<button class="year-btn" data-year-btn="' + y + '" onclick="setYear(' + y + ')">' + y + '</button>'
-  ).join('') + '</div><div class="nav-sep"></div>';
-  navH += '<div class="nav-months">' + MOIS.map(m =>
-    '<button class="month-btn" data-year="' + m.year + '" data-mois="' + m.id + '" onclick="setMonth(\'' + m.id + '\')">' + m.short + '</button>'
-  ).join('') + '</div><div class="nav-sep"></div>';
+  navH += '<div class="nav-years">' + _yrs.map(y => '<button class="year-btn" data-year-btn="' + y + '" onclick="setYear(' + y + ')">' + y + '</button>').join('') + '</div><div class="nav-sep"></div>';
+  navH += '<div class="nav-months">' + MOIS.map(m => '<button class="month-btn" data-year="' + m.year + '" data-mois="' + m.id + '" onclick="setMonth(\'' + m.id + '\')">' + m.short + '</button>').join('') + '</div><div class="nav-sep"></div>';
 
-  MOIS.forEach((mois, mi) => {
+  MOIS.forEach(mois => {
     const cpid = mois.id + '-corr';
     navH += '<button class="page-tab" data-year="' + mois.year + '" data-mois="' + mois.id + '" data-devise="corr" data-pid="' + cpid + '" onclick="showPage(\'' + cpid + '\',this)">🔗 Corrélation</button>';
-    app.insertAdjacentHTML('beforeend', '<div class="page" id="page-' + cpid + '" data-corr-month="' + mois.id + '">'
-      + '<div class="page-header"><div class="ph-eyebrow">Corrélation et prise de position</div>'
-      + '<div class="ph-title">' + mois.label + '</div><div class="ph-title-year">' + mois.year + '</div>'
-      + '<div class="ph-sub">Analyses par date — paires corrélées</div></div>'
-      + '<div class="corr-month" id="corrm-' + mois.id + '"></div>'
-      + '<footer>Journal Trading · <span>Corrélation</span> · ' + mois.label + ' ' + mois.year + '</footer></div>');
+    app.insertAdjacentHTML('beforeend', '<div class="page" id="page-' + cpid + '" data-corr-month="' + mois.id + '"><div class="page-header"><div class="ph-eyebrow">Corrélation et prise de position</div><div class="ph-title">' + mois.label + '</div><div class="ph-title-year">' + mois.year + '</div><div class="ph-sub">Analyses par date — paires corrélées</div></div><div class="corr-month" id="corrm-' + mois.id + '"></div><footer>Journal Trading · <span>Corrélation</span> · ' + mois.label + ' ' + mois.year + '</footer></div>');
     DEVISES.forEach((devise, di) => {
       const pid = mois.id + '-' + devise.id;
       firstPage = (mois === defaultMois && di === 0);
-      const activeTab = (firstPage ? ' active' : '');
-      navH += '<button class="page-tab' + activeTab + '" data-year="' + mois.year + '" data-mois="' + mois.id + '" data-devise="' + devise.id + '" data-pid="' + pid + '" onclick="showPage(\'' + pid + '\',this)">'
-        + devise.label + '</button>';
-
-      // Pair buttons
-      const pairBtns = devise.pairs.map((p, idx) =>
-        '<button class="pair-btn' + (idx===0?' active':'') + '" onclick="showPair(\'' + pid + '\',\'' + p.id + '\',this)">'
-        + '<div class="pdot ' + p.dot + '"></div>' + p.label + '</button>'
-      ).join('');
-
-      // Pair block shells (lazy — content injected on demand)
-      const pairBlocks = devise.pairs.map((p, idx) => {
-        const pbId = 'pb-' + pid + '-' + p.id;
-        _pageRegistry[pbId] = { mois, paire: p };
-        return '<div class="pair-block' + (idx===0?' active':'') + '" id="' + pbId + '" data-loaded="0"></div>';
-      }).join('');
-
-      const pageHtml = '<div class="page' + (firstPage?' active':'') + '" id="page-' + pid + '">'
-        + '<div class="page-header">'
-        + '<div class="ph-eyebrow">Bilan ' + mois.num + ' — ' + (devise.id === 'vol' ? 'Marchés volatils' : (devise.id === 'usd' ? 'Session ' : 'Paires ') + devise.label) + '</div>'
-        + '<div class="ph-title">' + mois.label + '</div>'
-        + '<div class="ph-title-year">' + mois.year + '</div>'
-        + '<div class="ph-sub">Analyse jour par jour — H1 · M15 · M5</div>'
-        + '<div class="ph-badge">' + devise.label + ' · ' + mois.label + ' ' + mois.year + '</div>'
-        + '</div>'
-        + '<div class="pair-selector">' + pairBtns + '</div>'
-        + '<div class="page-main" id="main-' + pid + '">' + pairBlocks + '</div>'
-        + '<footer>Journal Trading · <span>' + devise.label + '</span> · ' + mois.label + ' ' + mois.year + ' · H4</footer>'
-        + '</div>';
-
-      app.insertAdjacentHTML('beforeend', pageHtml);
+      navH += '<button class="page-tab' + (firstPage ? ' active' : '') + '" data-year="' + mois.year + '" data-mois="' + mois.id + '" data-devise="' + devise.id + '" data-pid="' + pid + '" onclick="showPage(\'' + pid + '\',this)">' + devise.label + '</button>';
+      const pairBtns = devise.pairs.map((p, idx) => '<button class="pair-btn' + (idx===0?' active':'') + '" onclick="showPair(\'' + pid + '\',\'' + p.id + '\',this)"><div class="pdot ' + p.dot + '"></div>' + p.label + '</button>').join('');
+      const pairBlocks = devise.pairs.map((p, idx) => { const pbId = 'pb-' + pid + '-' + p.id; _pageRegistry[pbId] = { mois, paire: p }; return '<div class="pair-block' + (idx===0?' active':'') + '" id="' + pbId + '" data-loaded="0"></div>'; }).join('');
+      app.insertAdjacentHTML('beforeend', '<div class="page' + (firstPage?' active':'') + '" id="page-' + pid + '"><div class="page-header"><div class="ph-eyebrow">Bilan ' + mois.num + ' — ' + (devise.id === 'vol' ? 'Marchés volatils' : (devise.id === 'usd' ? 'Session ' : 'Paires ') + devise.label) + '</div><div class="ph-title">' + mois.label + '</div><div class="ph-title-year">' + mois.year + '</div><div class="ph-sub">Analyse jour par jour — H1 · M15 · M5</div><div class="ph-badge">' + devise.label + ' · ' + mois.label + ' ' + mois.year + '</div></div><div class="pair-selector">' + pairBtns + '</div><div class="page-main" id="main-' + pid + '">' + pairBlocks + '</div><footer>Journal Trading · <span>' + devise.label + '</span> · ' + mois.label + ' ' + mois.year + ' · H4</footer></div>');
     });
   });
-
-  app.insertAdjacentHTML('beforeend', '<div class="page" id="page-watch">'
-    + '<div class="page-header"><div class="ph-eyebrow">Vue d\'ensemble</div><div class="ph-title">Trades à surveiller</div>'
-    + '<div class="ph-sub">Toutes les analyses marquées « Trade à surveiller », sessions AUD · NZD · EUR · GBP réunies</div></div>'
-    + '<div class="page-main" id="watch-body"></div>'
-    + '<footer>Journal Trading · <span>Trades à surveiller</span></footer></div>');
+  app.insertAdjacentHTML('beforeend', '<div class="page" id="page-watch"><div class="page-header"><div class="ph-eyebrow">Vue d\'ensemble</div><div class="ph-title">Trades à surveiller</div><div class="ph-sub">Toutes les analyses marquées « Trade à surveiller », sessions AUD · NZD · EUR · GBP réunies</div></div><div class="page-main" id="watch-body"></div><footer>Journal Trading · <span>Trades à surveiller</span></footer></div>');
   nav.innerHTML = navH;
   wRefresh();
   syncNav(nav.querySelector('.page-tab.active'));
-
-  // Render la première page visible
   const firstActive = app.querySelector('.page.active .pair-block.active[data-loaded="0"]');
   if (firstActive) lazyLoad(firstActive);
 }
@@ -1162,82 +915,46 @@ function buildAll() {
 function lazyLoad(block) {
   if (!block || block.dataset.loaded === '1') return;
   block.dataset.loaded = '1';
-  const reg = _pageRegistry[block.id];
-  if (!reg) return;
+  const reg = _pageRegistry[block.id]; if (!reg) return;
   const { mois, paire } = reg;
-  // Find the page id from block id: pb-{pid}-{pairId}
-  const parts = block.id.replace('pb-','').split('-');
-  // pid = moisId + '-' + deviseId => first two segments
-  const moisId = parts[0];
-  const deviseId = parts[1];
-  const pid = moisId + '-' + deviseId;
   block.innerHTML = pairContent(mois, mois.id, mois.label, paire.id, paire.label);
-  lbAttachAll();
-  // Appliquer les URLs Firebase déjà reçues (sync instantanée au chargement)
-  applyImgCacheToBlock(block);
-  // Re-apply any cached strat values for this block
-  Object.entries(_stratCache).forEach(([key, {val}]) => {
-    stratApplyUI(key, val);
-  });
-  // Re-apply any cached bias values for this block
-  Object.entries(_biasCache).forEach(([key, val]) => {
-    biasApplyUI(key, val);
-  });
-  // Re-apply any cached note values for this block
-  Object.entries(_noteCache).forEach(([key, val]) => {
-    noteApplyUI(key, val);
-  });
+  lbAttachAll(); applyImgCacheToBlock(block);
+  Object.entries(_stratCache).forEach(([key, {val}]) => stratApplyUI(key, val));
+  Object.entries(_biasCache).forEach(([key, val]) => biasApplyUI(key, val));
+  Object.entries(_noteCache).forEach(([key, val]) => noteApplyUI(key, val));
+  jIds(mois.id, paire.id).forEach(jApply);
 }
 
-// ══════════════════════════════════════════
-//  NAVIGATION
-// ══════════════════════════════════════════
 function openApp() {
   document.getElementById('cover').style.display = 'none';
   document.getElementById('app').classList.add('open');
   document.getElementById('tracker-fab').classList.add('open-app');
   document.getElementById('reset-fab').classList.add('open-app');
-  setTimeout(initSectionObserver, 100);
-  initScrollProgress();
-  initNavDrag();
+  setTimeout(initSectionObserver, 100); initScrollProgress(); initNavDrag();
 }
 
-// ══════════════════════════════════════════
-//  RÉINITIALISATION DU JOURNAL
-// ══════════════════════════════════════════
 function resetJournalOpen() {
   document.getElementById('reset-status').textContent = '';
-  const inp = document.getElementById('reset-confirm-input');
-  if (inp) inp.value = '';
+  const inp = document.getElementById('reset-confirm-input'); if (inp) inp.value = '';
   document.getElementById('reset-confirm-btn').disabled = true;
   document.getElementById('reset-overlay').classList.add('open');
 }
-function resetJournalClose() {
-  document.getElementById('reset-overlay').classList.remove('open');
-}
-
+function resetJournalClose() { document.getElementById('reset-overlay').classList.remove('open'); }
 async function _deleteCollectionAll(colRef) {
-  const snap = await colRef.get();
-  if (snap.empty) return;
+  const snap = await colRef.get(); if (snap.empty) return;
   const docs = snap.docs;
-  const chunkSize = 400;
-  for (let i = 0; i < docs.length; i += chunkSize) {
+  for (let i = 0; i < docs.length; i += 400) {
     const batch = fbDB.batch();
-    docs.slice(i, i + chunkSize).forEach(d => batch.delete(d.ref));
+    docs.slice(i, i + 400).forEach(d => batch.delete(d.ref));
     await batch.commit();
   }
 }
-
 async function resetJournalConfirm() {
-  const btn = document.getElementById('reset-confirm-btn');
-  const statusEl = document.getElementById('reset-status');
-  btn.disabled = true;
-  statusEl.textContent = 'Suppression en cours...';
+  const btn = document.getElementById('reset-confirm-btn'), statusEl = document.getElementById('reset-status');
+  btn.disabled = true; statusEl.textContent = 'Suppression en cours...';
   try {
     const collections = ['bilan_images', 'bilan_strat', 'bilan_bias', 'bilan_notes', 'corr_entries', 'corr_history', 'corr_analyses', 'corr_archives', 'corr_sessions', 'journal_images'];
-    for (const name of collections) {
-      await _deleteCollectionAll(fbDB.collection('users').doc(fbUID).collection(name));
-    }
+    for (const name of collections) await _deleteCollectionAll(fbDB.collection('users').doc(fbUID).collection(name));
     statusEl.textContent = 'Journal réinitialisé — rechargement...';
     setTimeout(() => location.reload(), 900);
   } catch(e) {
@@ -1247,92 +964,57 @@ async function resetJournalConfirm() {
   }
 }
 
-let _currentYear = null;
-let _currentMonth = null;
-let _lastDevise = null;
+let _currentYear = null, _currentMonth = null, _lastDevise = null;
 const _lastMonthByYear = {};
-
-// Synchronise la barre : année active, mois affichés, onglets devises du mois actif
 function syncNav(tab) {
   if (!tab) return;
-  _currentYear = parseInt(tab.dataset.year, 10);
-  _currentMonth = tab.dataset.mois;
-  _lastDevise = tab.dataset.devise;
+  _currentYear = parseInt(tab.dataset.year, 10); _currentMonth = tab.dataset.mois; _lastDevise = tab.dataset.devise;
   _lastMonthByYear[_currentYear] = _currentMonth;
   document.querySelectorAll('.year-btn').forEach(b => b.classList.toggle('active', b.dataset.yearBtn == _currentYear));
-  document.querySelectorAll('.month-btn').forEach(b => {
-    b.classList.toggle('yr-hidden', b.dataset.year != _currentYear);
-    b.classList.toggle('active', b.dataset.mois === _currentMonth);
-  });
+  document.querySelectorAll('.month-btn').forEach(b => { b.classList.toggle('yr-hidden', b.dataset.year != _currentYear); b.classList.toggle('active', b.dataset.mois === _currentMonth); });
   document.querySelectorAll('.page-tab').forEach(t => t.classList.toggle('yr-hidden', t.dataset.mois !== _currentMonth));
 }
-
 function _goToMonth(moisId) {
-  const tabs = Array.from(document.querySelectorAll('.page-tab[data-mois="' + moisId + '"]'));
-  if (!tabs.length) return;
+  const tabs = Array.from(document.querySelectorAll('.page-tab[data-mois="' + moisId + '"]')); if (!tabs.length) return;
   const tab = tabs.find(t => t.dataset.devise === _lastDevise) || tabs[0];
   showPage(tab.dataset.pid, tab);
-  const nav = document.getElementById('top-nav');
-  if (nav) nav.scrollLeft = 0;
-}
-
-function setYear(y) {
-  const first = document.querySelector('.month-btn[data-year="' + y + '"]');
-  const target = _lastMonthByYear[y] || (first && first.dataset.mois);
-  if (target) _goToMonth(target);
-}
-
-function setMonth(moisId) {
-  const t = document.querySelector('.page-tab[data-mois="' + moisId + '"][data-devise="corr"]');
-  if (t) showPage(t.dataset.pid, t); else _goToMonth(moisId);
   const nav = document.getElementById('top-nav'); if (nav) nav.scrollLeft = 0;
 }
-
+function setYear(y) { const first = document.querySelector('.month-btn[data-year="' + y + '"]'); const target = _lastMonthByYear[y] || (first && first.dataset.mois); if (target) _goToMonth(target); }
+function setMonth(moisId) { const t = document.querySelector('.page-tab[data-mois="' + moisId + '"][data-devise="corr"]'); if (t) showPage(t.dataset.pid, t); else _goToMonth(moisId); const nav = document.getElementById('top-nav'); if (nav) nav.scrollLeft = 0; }
 function showPage(id, el) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.page-tab').forEach(t => t.classList.remove('active'));
   const _wt = document.getElementById('watch-tab'); if (_wt) _wt.classList.remove('active');
-  const page = document.getElementById('page-' + id);
-  if (page) page.classList.add('active');
+  const page = document.getElementById('page-' + id); if (page) page.classList.add('active');
   if (el) el.classList.add('active');
   const tabEl = document.querySelector('.page-tab[data-pid="' + id + '"]');
   if (tabEl) { syncNav(tabEl); tabEl.classList.add('active'); }
   window.scrollTo({top:0, behavior:'smooth'});
-  // Lazy load the active pair block of this page
   if (page) {
-    const activeBlock = page.querySelector('.pair-block.active');
-    if (activeBlock) lazyLoad(activeBlock);
+    const activeBlock = page.querySelector('.pair-block.active'); if (activeBlock) lazyLoad(activeBlock);
     if (page.dataset.corrMonth) corrEnter(page.dataset.corrMonth);
   }
   setTimeout(initSectionObserver, 100);
 }
-
 function showPair(pageId, pairId, el) {
-  const page = document.getElementById('page-' + pageId);
-  if (!page) return;
+  const page = document.getElementById('page-' + pageId); if (!page) return;
   page.querySelectorAll('.pair-block').forEach(b => b.classList.remove('active'));
   page.querySelectorAll('.pair-btn').forEach(b => b.classList.remove('active'));
-  const block = document.getElementById('pb-' + pageId + '-' + pairId);
-  if (block) { block.classList.add('active'); lazyLoad(block); }
+  const block = document.getElementById('pb-' + pageId + '-' + pairId); if (block) { block.classList.add('active'); lazyLoad(block); }
   if (el) el.classList.add('active');
-  window.scrollTo({top:0, behavior:'smooth'});
-  setTimeout(initSectionObserver, 100);
+  window.scrollTo({top:0, behavior:'smooth'}); setTimeout(initSectionObserver, 100);
 }
 
-// ══════════════════════════════════════════
-//  IMAGES
-// ══════════════════════════════════════════
 async function compressImage(file, maxW=1400, q=0.82) {
   return new Promise(res => {
     const reader = new FileReader();
     reader.onload = e => {
       const img = new Image();
       img.onload = () => {
-        const c = document.createElement('canvas');
-        let w = img.width, h = img.height;
+        const c = document.createElement('canvas'); let w = img.width, h = img.height;
         if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
-        c.width = w; c.height = h;
-        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
         res(c.toDataURL('image/jpeg', q));
       };
       img.src = e.target.result;
@@ -1340,366 +1022,179 @@ async function compressImage(file, maxW=1400, q=0.82) {
     reader.readAsDataURL(file);
   });
 }
-
 async function uploadImg(key, input) {
   const file = input.files[0]; if (!file) return;
-  let b64 = await compressImage(file);
-  if (b64.length > 900000) b64 = await compressImage(file, 1000, 0.7);
+  let b64 = await compressImage(file); if (b64.length > 900000) b64 = await compressImage(file, 1000, 0.7);
   const imgEl = document.getElementById('img-' + key);
   if (imgEl) {
     imgEl.src = b64; imgEl.style.minHeight = ''; imgEl.style.background = 'transparent';
     imgEl.classList.add('has-img'); setDel(key, true); lbAttach(imgEl);
     const lbl = input.closest('label'); if (lbl) lbl.style.display = 'none';
   }
-  input.value = '';
-  await fbSaveImage(key, b64);
+  input.value = ''; await fbSaveImage(key, b64);
 }
-
 function deleteImg(key) {
   const imgEl = document.getElementById('img-' + key);
-  if (imgEl) {
-    imgEl.src = BLANK; imgEl.style.minHeight = '110px';
-    imgEl.style.background = 'var(--surface)'; imgEl.classList.remove('has-img');
-  }
-  setDel(key, false);
-  const lbl = document.querySelector('[for="up-' + key + '"]');
-  if (lbl) lbl.style.display = '';
+  if (imgEl) { imgEl.src = BLANK; imgEl.style.minHeight = '110px'; imgEl.style.background = 'var(--surface)'; imgEl.classList.remove('has-img'); }
+  setDel(key, false); const lbl = document.querySelector('[for="up-' + key + '"]'); if (lbl) lbl.style.display = '';
   fbRemoveImage(key);
 }
+function setDel(key, show) { const btn = document.getElementById('del-' + key); if (btn) btn.style.display = show ? 'flex' : 'none'; }
 
-function setDel(key, show) {
-  const btn = document.getElementById('del-' + key);
-  if (btn) btn.style.display = show ? 'flex' : 'none';
-}
-
-// ══════════════════════════════════════════
-//  LIGHTBOX
-// ══════════════════════════════════════════
 function lbOpen(src, cap) {
   const lb = document.getElementById('lightbox');
-  document.getElementById('lightbox-img').src = src;
-  document.getElementById('lightbox-caption').textContent = cap || '';
+  document.getElementById('lightbox-img').src = src; document.getElementById('lightbox-caption').textContent = cap || '';
   lb.classList.add('open'); document.body.style.overflow = 'hidden';
 }
-function lbClose() {
-  document.getElementById('lightbox').classList.remove('open');
-  document.body.style.overflow = '';
-}
+function lbClose() { document.getElementById('lightbox').classList.remove('open'); document.body.style.overflow = ''; }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') lbClose(); });
 function lbAttach(imgEl) {
   if (imgEl._lbh) imgEl.removeEventListener('click', imgEl._lbh);
   imgEl._lbh = e => {
-    const src = imgEl.src || '';
-    if (!src || src === BLANK || src.length < 100) return;
+    const src = imgEl.src || ''; if (!src || src === BLANK || src.length < 100) return;
     e.stopPropagation();
     if (imgEl.id.indexOf('img-jimg-') === 0 && typeof jChkFromImg === 'function') { jChkFromImg(imgEl); return; }
     lbOpen(src, imgEl.alt || '');
   };
   imgEl.addEventListener('click', imgEl._lbh);
 }
-function lbAttachAll() {
-  document.querySelectorAll('[id^="img-"]').forEach(lbAttach);
-}
+function lbAttachAll() { document.querySelectorAll('[id^="img-"]').forEach(lbAttach); }
 
-// ══════════════════════════════════════════
-//  FIREBASE — STRATÉGIE
-// ══════════════════════════════════════════
-function _fbDocStrat(key) {
-  return fbDB.collection('users').doc(fbUID).collection('bilan_strat').doc(key);
-}
+function _fbDocStrat(key) { return fbDB.collection('users').doc(fbUID).collection('bilan_strat').doc(key); }
+const _stratCache = {};
 function _fbListenStrat() {
-  fbDB.collection('users').doc(fbUID).collection('bilan_strat')
-    .onSnapshot(snapshot => {
-      snapshot.docChanges().forEach(change => {
-        const key = change.doc.id;
-        const data = change.doc.data();
-        if (change.type === 'removed') {
-          delete _stratCache[key];
-          stratApplyUI(key, null);
-          return;
-        }
-        const val = data.val || null;
-        // Stocker dans le cache avec la meta Firebase (disponible même sans DOM)
-        if (val) {
-          const existingMeta = (_stratCache[key] && _stratCache[key].meta) || {};
-          const fbMeta = data.meta || {};
-          _stratCache[key] = { val, meta: Object.keys(fbMeta).length ? fbMeta : existingMeta };
-        }
-        stratApplyUI(key, val);
-      });
-      trackerRebuild();
+  fbDB.collection('users').doc(fbUID).collection('bilan_strat').onSnapshot(snapshot => {
+    snapshot.docChanges().forEach(change => {
+      const key = change.doc.id, data = change.doc.data();
+      if (change.type === 'removed') { delete _stratCache[key]; stratApplyUI(key, null); return; }
+      const val = data.val || null;
+      if (val) { const existingMeta = (_stratCache[key] && _stratCache[key].meta) || {}, fbMeta = data.meta || {}; _stratCache[key] = { val, meta: Object.keys(fbMeta).length ? fbMeta : existingMeta }; }
+      stratApplyUI(key, val);
     });
+    trackerRebuild();
+  });
 }
 async function stratSaveFirebase(key, val) {
   try {
-    if (val) {
-      // Récupérer la meta depuis le cache (déjà peuplé par stratApplyUI avant cet appel)
-      const meta = (_stratCache[key] && _stratCache[key].meta) || {};
-      await _fbDocStrat(key).set({ val, meta, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
-    } else {
-      await _fbDocStrat(key).delete();
-    }
+    if (val) { const meta = (_stratCache[key] && _stratCache[key].meta) || {}; await _fbDocStrat(key).set({ val, meta, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); }
+    else await _fbDocStrat(key).delete();
   } catch(e) { console.error('stratSave error:', e); }
 }
-
-// In-memory cache of all strat values: key -> {val, meta}
-const _stratCache = {};
-
 function stratApplyUI(key, val) {
-  const btnOui = document.getElementById('soui-' + key);
-  const btnNon = document.getElementById('snon-' + key);
+  const btnOui = document.getElementById('soui-' + key), btnNon = document.getElementById('snon-' + key);
   if (!btnOui || !btnNon) return;
-  btnOui.classList.toggle('active', val === 'oui');
-  btnNon.classList.toggle('active', val === 'non');
-  // update cache
+  btnOui.classList.toggle('active', val === 'oui'); btnNon.classList.toggle('active', val === 'non');
   const meta = btnOui.dataset.meta ? JSON.parse(decodeURIComponent(escape(atob(btnOui.dataset.meta)))) : {};
-  if (val) {
-    _stratCache[key] = { val, meta };
-  } else {
-    delete _stratCache[key];
-  }
+  if (val) _stratCache[key] = { val, meta }; else delete _stratCache[key];
 }
-
 function stratToggle(btn) {
-  const key = btn.dataset.stratKey;
-  const val = btn.dataset.stratVal;
-  const btnOui = document.getElementById('soui-' + key);
-  const btnNon = document.getElementById('snon-' + key);
-  const currentVal = btnOui.classList.contains('active') ? 'oui'
-    : btnNon.classList.contains('active') ? 'non' : null;
+  const key = btn.dataset.stratKey, val = btn.dataset.stratVal;
+  const btnOui = document.getElementById('soui-' + key), btnNon = document.getElementById('snon-' + key);
+  const currentVal = btnOui.classList.contains('active') ? 'oui' : btnNon.classList.contains('active') ? 'non' : null;
   const newVal = currentVal === val ? null : val;
-
-  stratApplyUI(key, newVal);
-  trackerRebuild();
-
-  // show saved indicator
-  const saved = document.getElementById('ssaved-' + key);
-  if (saved) { saved.classList.add('show'); setTimeout(() => saved.classList.remove('show'), 1800); }
-
+  stratApplyUI(key, newVal); trackerRebuild();
+  const saved = document.getElementById('ssaved-' + key); if (saved) { saved.classList.add('show'); setTimeout(() => saved.classList.remove('show'), 1800); }
   stratSaveFirebase(key, newVal);
 }
 
-// ══════════════════════════════════════════
-//  FIREBASE — BIAIS (Haussier / Baissier)
-// ══════════════════════════════════════════
-function _fbDocBias(key) {
-  return fbDB.collection('users').doc(fbUID).collection('bilan_bias').doc(key);
-}
-function _fbListenBias() {
-  fbDB.collection('users').doc(fbUID).collection('bilan_bias')
-    .onSnapshot(snapshot => {
-      snapshot.docChanges().forEach(change => {
-        const key = change.doc.id;
-        if (change.type === 'removed') {
-          delete _biasCache[key];
-          biasApplyUI(key, null);
-          return;
-        }
-        const data = change.doc.data();
-        const val = data.val || null;
-        if (val) _biasCache[key] = val;
-        biasApplyUI(key, val);
-      });
-    });
-}
+function _fbDocBias(key) { return fbDB.collection('users').doc(fbUID).collection('bilan_bias').doc(key); }
 const _biasCache = {};
+function _fbListenBias() {
+  fbDB.collection('users').doc(fbUID).collection('bilan_bias').onSnapshot(snapshot => {
+    snapshot.docChanges().forEach(change => {
+      const key = change.doc.id;
+      if (change.type === 'removed') { delete _biasCache[key]; biasApplyUI(key, null); return; }
+      const val = change.doc.data().val || null;
+      if (val) _biasCache[key] = val; biasApplyUI(key, val);
+    });
+  });
+}
 function biasApplyUI(key, val) {
   const cb = document.getElementById('bc-' + key);
-  if (cb) { cb.classList.toggle('active', val === 'oui'); if (val) { _biasCache[key] = val; } else { delete _biasCache[key]; } return; }
-  const btnH = document.getElementById('bh-' + key);
-  const btnB = document.getElementById('bb-' + key);
+  if (cb) { cb.classList.toggle('active', val === 'oui'); if (val) _biasCache[key] = val; else delete _biasCache[key]; return; }
+  const btnH = document.getElementById('bh-' + key), btnB = document.getElementById('bb-' + key);
   if (!btnH || !btnB) return;
   const btnN = document.getElementById('bn-' + key);
-  btnH.classList.toggle('active', val === 'haussier');
-  btnB.classList.toggle('active', val === 'baissier');
+  btnH.classList.toggle('active', val === 'haussier'); btnB.classList.toggle('active', val === 'baissier');
   if (btnN) btnN.classList.toggle('active', val === 'neutre');
-  if (val) { _biasCache[key] = val; } else { delete _biasCache[key]; }
+  if (val) _biasCache[key] = val; else delete _biasCache[key];
 }
 function biasToggle(btn) {
-  const key = btn.dataset.biasKey;
-  const val = btn.dataset.biasVal;
-  const currentVal = _biasCache[key] || null;
-  const newVal = currentVal === val ? null : val;
-
+  const key = btn.dataset.biasKey, val = btn.dataset.biasVal, currentVal = _biasCache[key] || null, newVal = currentVal === val ? null : val;
   biasApplyUI(key, newVal);
-
-  const saved = document.getElementById('bsaved-' + key);
-  if (saved) { saved.classList.add('show'); setTimeout(() => saved.classList.remove('show'), 1800); }
-
+  const saved = document.getElementById('bsaved-' + key); if (saved) { saved.classList.add('show'); setTimeout(() => saved.classList.remove('show'), 1800); }
   biasSaveFirebase(key, newVal);
 }
 async function biasSaveFirebase(key, val) {
   try {
-    if (val) {
-      await _fbDocBias(key).set({ val, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
-    } else {
-      await _fbDocBias(key).delete();
-    }
+    if (val) await _fbDocBias(key).set({ val, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+    else await _fbDocBias(key).delete();
   } catch(e) { console.error('biasSave error:', e); }
 }
 
-// ══════════════════════════════════════════
-//  FIREBASE — NOTES (Similitude / Jour de cassure)
-// ══════════════════════════════════════════
-function _fbDocNote(key) {
-  return fbDB.collection('users').doc(fbUID).collection('bilan_notes').doc(key);
-}
-function _fbListenNote() {
-  fbDB.collection('users').doc(fbUID).collection('bilan_notes')
-    .onSnapshot(snapshot => {
-      snapshot.docChanges().forEach(change => {
-        const key = change.doc.id;
-        if (change.type === 'removed') {
-          delete _noteCache[key];
-          noteApplyUI(key, '');
-          return;
-        }
-        const data = change.doc.data();
-        const val = data.val || '';
-        _noteCache[key] = val;
-        noteApplyUI(key, val);
-      });
-    });
-}
+function _fbDocNote(key) { return fbDB.collection('users').doc(fbUID).collection('bilan_notes').doc(key); }
 const _noteCache = {};
-function noteApplyUI(key, val) {
-  const inp = document.getElementById('note-' + key);
-  if (inp) inp.value = val || '';
+function _fbListenNote() {
+  fbDB.collection('users').doc(fbUID).collection('bilan_notes').onSnapshot(snapshot => {
+    snapshot.docChanges().forEach(change => {
+      const key = change.doc.id;
+      if (change.type === 'removed') { delete _noteCache[key]; noteApplyUI(key, ''); return; }
+      const val = change.doc.data().val || ''; _noteCache[key] = val; noteApplyUI(key, val);
+    });
+  });
 }
+function noteApplyUI(key, val) { const inp = document.getElementById('note-' + key); if (inp) inp.value = val || ''; }
 async function noteSave(key, val) {
   try {
-    if (val) {
-      await _fbDocNote(key).set({ val, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
-      _noteCache[key] = val;
-    } else {
-      await _fbDocNote(key).delete();
-      delete _noteCache[key];
-    }
-    const saved = document.getElementById('nsaved-' + key);
-    if (saved) { saved.classList.add('show'); setTimeout(() => saved.classList.remove('show'), 1800); }
+    if (val) { await _fbDocNote(key).set({ val, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); _noteCache[key] = val; }
+    else { await _fbDocNote(key).delete(); delete _noteCache[key]; }
+    const saved = document.getElementById('nsaved-' + key); if (saved) { saved.classList.add('show'); setTimeout(() => saved.classList.remove('show'), 1800); }
   } catch(e) { console.error('noteSave error:', e); }
 }
 
-// ══════════════════════════════════════════
-//  TRACKER PANEL
-// ══════════════════════════════════════════
-let _trackerFilter = 'all'; // 'all' | 'oui' | 'non'
-
-function trackerOpen() {
-  document.getElementById('tracker-panel').classList.add('open');
-  document.getElementById('tracker-overlay').classList.add('open');
-  trackerRebuild();
-}
-function trackerClose() {
-  document.getElementById('tracker-panel').classList.remove('open');
-  document.getElementById('tracker-overlay').classList.remove('open');
-}
-
-function trackerSetFilter(f, el) {
-  _trackerFilter = f;
-  document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
-  if (el) el.classList.add('active');
-  trackerRebuild();
-}
-
+let _trackerFilter = 'all';
+function trackerOpen() { document.getElementById('tracker-panel').classList.add('open'); document.getElementById('tracker-overlay').classList.add('open'); trackerRebuild(); }
+function trackerClose() { document.getElementById('tracker-panel').classList.remove('open'); document.getElementById('tracker-overlay').classList.remove('open'); }
+function trackerSetFilter(f, el) { _trackerFilter = f; document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active')); if (el) el.classList.add('active'); trackerRebuild(); }
 function trackerRebuild() {
-  // Build filter buttons
   const filtersEl = document.getElementById('tracker-filters');
   if (filtersEl && !filtersEl.dataset.built) {
     filtersEl.dataset.built = '1';
-    filtersEl.innerHTML =
-      '<button class="tf-btn active" onclick="trackerSetFilter(\'all\',this)">Tous</button>'
-      + '<button class="tf-btn" onclick="trackerSetFilter(\'oui\',this)">✓ Respecté</button>'
-      + '<button class="tf-btn" onclick="trackerSetFilter(\'non\',this)">✕ Non respecté</button>';
+    filtersEl.innerHTML = '<button class="tf-btn active" onclick="trackerSetFilter(\'all\',this)">Tous</button><button class="tf-btn" onclick="trackerSetFilter(\'oui\',this)">✓ Respecté</button><button class="tf-btn" onclick="trackerSetFilter(\'non\',this)">✕ Non respecté</button>';
   }
-
-  const body = document.getElementById('tracker-body');
-  const statsEl = document.getElementById('tracker-stats');
-
-  // Group by day: key = "mois sNum jourLabel" -> [{pLabel, val}]
-  const groups = {};
-  const groupMeta = {};
-
+  const body = document.getElementById('tracker-body'), statsEl = document.getElementById('tracker-stats');
+  const groups = {}, groupMeta = {};
   Object.entries(_stratCache).forEach(([key, {val, meta}]) => {
     if (!meta || !meta.jourLabel) return;
     const groupKey = meta.moisLabel + '|' + meta.sNum + '|' + meta.jourLabel;
     if (!groups[groupKey]) { groups[groupKey] = []; groupMeta[groupKey] = meta; }
     groups[groupKey].push({ pLabel: meta.pLabel, val });
   });
-
-  // Apply filter
-  const filtered = Object.entries(groups).filter(([gk, pairs]) => {
-    if (_trackerFilter === 'all') return true;
-    return pairs.some(p => p.val === _trackerFilter);
-  });
-
-  if (filtered.length === 0) {
-    body.innerHTML = '<div class="tracker-empty">Aucune entrée' + (_trackerFilter !== 'all' ? ' pour ce filtre' : '') + '.<br>Cochez "Oui" ou "Non" dans les jours.</div>';
-    statsEl.innerHTML = '';
-    return;
-  }
-
-  // Sort: mois num, then sNum, then jourIdx
+  const filtered = Object.entries(groups).filter(([gk, pairs]) => _trackerFilter === 'all' ? true : pairs.some(p => p.val === _trackerFilter));
+  if (!filtered.length) { body.innerHTML = '<div class="tracker-empty">Aucune entrée' + (_trackerFilter !== 'all' ? ' pour ce filtre' : '') + '.<br>Cochez "Oui" ou "Non" dans les jours.</div>'; statsEl.innerHTML = ''; return; }
   const jourOrder = ['lundi','mardi','mercredi','jeudi','vendredi'];
-  filtered.sort(([ak, av], [bk, bv]) => {
-    const ma = groupMeta[ak]; const mb = groupMeta[bk];
+  filtered.sort(([ak], [bk]) => {
+    const ma = groupMeta[ak], mb = groupMeta[bk];
     if (ma.moisNum !== mb.moisNum) return ma.moisNum - mb.moisNum;
     if (ma.sNum !== mb.sNum) return ma.sNum - mb.sNum;
-    const ja = jourOrder.indexOf(ma.jourLabel.split(' ')[0].toLowerCase());
-    const jb = jourOrder.indexOf(mb.jourLabel.split(' ')[0].toLowerCase());
-    return ja - jb;
+    return jourOrder.indexOf(ma.jourLabel.split(' ')[0].toLowerCase()) - jourOrder.indexOf(mb.jourLabel.split(' ')[0].toLowerCase());
   });
-
-  let html = '';
-  let totalOui = 0, totalNon = 0, totalNd = 0;
-
+  let html = '', totalOui = 0, totalNon = 0;
   filtered.forEach(([gk, pairs]) => {
-    const meta = groupMeta[gk];
-    const dayOui = pairs.filter(p => p.val === 'oui').length;
-    const dayNon = pairs.filter(p => p.val === 'non').length;
-    const dayTitle = 'Semaine ' + meta.sNum + ' — ' + meta.jourLabel + ' ' + meta.moisLabel;
-    html += '<div class="trk-day">'
-      + '<div class="trk-day-head">'
-      + '<span class="trk-day-title">' + dayTitle + '</span>'
-      + '<span class="trk-day-score">' + dayOui + ' ✓ · ' + dayNon + ' ✕</span>'
-      + '</div>';
-
-    // Show all pairs for this day from DEVISES (to show N/D too) — but only show ones that exist in cache
-    const filtered2 = _trackerFilter === 'all' ? pairs
-      : pairs.filter(p => p.val === _trackerFilter);
-
-    filtered2.forEach(p => {
-      if (p.val === 'oui') totalOui++;
-      else if (p.val === 'non') totalNon++;
-      html += '<div class="trk-pair">'
-        + '<span class="trk-pair-name">' + p.pLabel + '</span>'
-        + (p.val === 'oui' ? '<span class="trk-oui">✓ Oui</span>'
-          : p.val === 'non' ? '<span class="trk-non">✕ Non</span>'
-          : '<span class="trk-nd">—</span>')
-        + '</div>';
+    const meta = groupMeta[gk], dayOui = pairs.filter(p => p.val === 'oui').length, dayNon = pairs.filter(p => p.val === 'non').length;
+    html += '<div class="trk-day"><div class="trk-day-head"><span class="trk-day-title">Semaine ' + meta.sNum + ' — ' + meta.jourLabel + ' ' + meta.moisLabel + '</span><span class="trk-day-score">' + dayOui + ' ✓ · ' + dayNon + ' ✕</span></div>';
+    (_trackerFilter === 'all' ? pairs : pairs.filter(p => p.val === _trackerFilter)).forEach(p => {
+      if (p.val === 'oui') totalOui++; else if (p.val === 'non') totalNon++;
+      html += '<div class="trk-pair"><span class="trk-pair-name">' + p.pLabel + '</span>' + (p.val === 'oui' ? '<span class="trk-oui">✓ Oui</span>' : p.val === 'non' ? '<span class="trk-non">✕ Non</span>' : '<span class="trk-nd">—</span>') + '</div>';
     });
     html += '</div>';
   });
-
   body.innerHTML = html;
-
-  const total = totalOui + totalNon;
-  const pct = total > 0 ? Math.round(totalOui / total * 100) : 0;
-  statsEl.innerHTML = '<div class="ts-item"><div class="ts-val green">' + totalOui + '</div><div class="ts-lbl">Respecté</div></div>'
-    + '<div class="ts-item"><div class="ts-val red">' + totalNon + '</div><div class="ts-lbl">Non respecté</div></div>'
-    + '<div class="ts-item"><div class="ts-val" style="color:var(--violet3)">' + pct + '%</div><div class="ts-lbl">Taux</div></div>';
+  const total = totalOui + totalNon, pct = total > 0 ? Math.round(totalOui / total * 100) : 0;
+  statsEl.innerHTML = '<div class="ts-item"><div class="ts-val green">' + totalOui + '</div><div class="ts-lbl">Respecté</div></div><div class="ts-item"><div class="ts-val red">' + totalNon + '</div><div class="ts-lbl">Non respecté</div></div><div class="ts-item"><div class="ts-val" style="color:var(--violet3)">' + pct + '%</div><div class="ts-lbl">Taux</div></div>';
 }
 
-// ══════════════════════════════════════════
-//  UTILITAIRES
-// ══════════════════════════════════════════
-function initScrollProgress() {
-  window.addEventListener('scroll', () => {
-    const bar = document.getElementById('progressBar');
-    const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
-    if (bar) bar.style.width = Math.min(pct, 100) + '%';
-  });
-}
+function initScrollProgress() { window.addEventListener('scroll', () => { const bar = document.getElementById('progressBar'); const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100; if (bar) bar.style.width = Math.min(pct, 100) + '%'; }); }
 function initNavDrag() {
   const nav = document.getElementById('top-nav'); if (!nav) return;
   let down = false, startX, sl;
@@ -1709,45 +1204,20 @@ function initNavDrag() {
   nav.addEventListener('mousemove', e => { if(!down) return; e.preventDefault(); nav.scrollLeft=sl-(e.pageX-nav.offsetLeft-startX)*1.5; });
 }
 function initSectionObserver() {
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
-  }, {threshold:0});  // 0 = dès qu'un pixel est visible (avec 0.08, une section très haute pleine d'images n'atteignait jamais 8 % → page noire)
+  const obs = new IntersectionObserver(entries => { entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }); }, {threshold:0});
   document.querySelectorAll('.pair-block.active .section').forEach(s => { s.classList.remove('visible'); obs.observe(s); });
-  // Filet de sécurité : quoi qu'il arrive, aucune section ne reste invisible
   setTimeout(() => document.querySelectorAll('.pair-block.active .section').forEach(s => s.classList.add('visible')), 1200);
 }
 
-// ══════════════════════════════════════════
-//  INIT
-// ══════════════════════════════════════════
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Démarrer les listeners Firebase EN PREMIER
-  //    → les données arrivent dans le cache avant ou pendant le build
-  _fbListenImages();
-  _fbListenStrat();
-  _fbListenBias();
-  _fbListenNote();
-  // 2. Construire le DOM
-  buildAll();
-  lbAttachAll();
+  _fbListenImages(); _fbListenStrat(); _fbListenBias(); _fbListenNote();
+  buildAll(); lbAttachAll();
 });
 </script>
+
 <script>
-// ══════════════════════════════════════════
-//  CORRÉLATION ET PRISE DE POSITION — intégrée au calendrier
-//  Onglet « 🔗 Corrélation » de chaque mois : calendrier des jours, analyses illimitées par date
-//  (image + paire + direction + conditions), dashboard sur une fenêtre de dates, historique figé.
-//  Firestore : corr_analyses (une analyse = un doc, champ date), corr_archives ; images dans bilan_images (clé corr-<id>)
-// ══════════════════════════════════════════
 const CORR_PAIRS = ['AUDUSD','AUDSGD','AUDJPY','AUDCAD','AUDCHF','AUDNZD','NZDUSD','NZDSGD','NZDJPY','NZDCAD','NZDCHF','EURUSD','GBPUSD','USDJPY','USDCAD','USDCHF','USDSGD','EURJPY','GBPJPY','XAUUSD'];
-const CORR_CRIT = [
-  ['str','Structures','Similitude des structures mensuel / hebdo / daily (sommets et creux)'],
-  ['ote','OTE','Zones OTE similaires'],
-  ['fvg','FVG','FVG au-dessus ou en dessous des OTE'],
-  ['int','Int./Ext.','Structure interne et externe (sommets et creux)'],
-  ['conf','Confirm.','Conditions d\'entrée respectées'],
-  ['ses','Session','Réaction dans la bonne session']
-];
+const CORR_CRIT = [['str','Structures','Similitude des structures mensuel / hebdo / daily (sommets et creux)'],['ote','OTE','Zones OTE similaires'],['fvg','FVG','FVG au-dessus ou en dessous des OTE'],['int','Int./Ext.','Structure interne et externe (sommets et creux)'],['conf','Confirm.','Conditions d\'entrée respectées'],['ses','Session','Réaction dans la bonne session']];
 const CORR_DIRS = [['achat','Achat'],['vente','Vente'],['neutre','Neutre']];
 const CORR_DL = {achat:'Achat', vente:'Vente', neutre:'Neutre'};
 let _corr = {}, _corrHist = [], _corrTab = 'ana', _corrDate = null, _corrMonth = null, _corrMain = null, _corrWin = 2, _corrStarted = false;
@@ -1758,8 +1228,7 @@ function corrShift(k, n) { const d = corrParse(k); d.setDate(d.getDate() + n); r
 function corrShort(k) { const d = corrParse(k); return String(d.getDate()).padStart(2,'0') + '/' + String(d.getMonth()+1).padStart(2,'0'); }
 function corrLong(k) { return corrParse(k).toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long', year:'numeric'}); }
 function corrToast(msg, ok) {
-  let t = document.getElementById('corr-toast');
-  if (!t) { t = document.createElement('div'); t.id = 'corr-toast'; document.body.appendChild(t); }
+  let t = document.getElementById('corr-toast'); if (!t) { t = document.createElement('div'); t.id = 'corr-toast'; document.body.appendChild(t); }
   t.textContent = msg; t.className = 'show' + (ok ? ' ok' : '');
   clearTimeout(t._h); t._h = setTimeout(() => { t.className = ''; }, 7000);
 }
@@ -1770,20 +1239,15 @@ function corrEnter(mId) {
   _corrMonth = MOIS.find(m => m.id === mId); if (!_corrMonth) return;
   if (!_corrStarted) { _corrStarted = true; corrListen(); }
   const first = corrFmt(new Date(_corrMonth.year, +_corrMonth.num - 1, 1));
-  if (!_corrDate || _corrDate.slice(0,7) !== first.slice(0,7)) {
-    const t = corrFmt(new Date());
-    _corrDate = t.slice(0,7) === first.slice(0,7) ? t : first; _corrMain = null;
-  }
+  if (!_corrDate || _corrDate.slice(0,7) !== first.slice(0,7)) { const t = corrFmt(new Date()); _corrDate = t.slice(0,7) === first.slice(0,7) ? t : first; _corrMain = null; }
   corrRender();
 }
-
 function corrListen() {
   corrCol('corr_analyses').onSnapshot(sn => {
     let redo = false;
     sn.docChanges().forEach(c => {
       if (c.type === 'removed') { delete _corr[c.doc.id]; redo = true; return; }
-      const isNew = !_corr[c.doc.id];
-      _corr[c.doc.id] = c.doc.data();
+      const isNew = !_corr[c.doc.id]; _corr[c.doc.id] = c.doc.data();
       if (_corrTab === 'ana') { if (document.getElementById('cp-' + c.doc.id)) corrApply(c.doc.id); else if (isNew) redo = true; }
     });
     if (redo || _corrTab === 'dash' || _corrTab === 'obs') corrRenderBody();
@@ -1798,16 +1262,12 @@ function corrListen() {
     if (_corrTab === 'hist') corrRenderBody();
   }, corrErr('lecture de l\'historique'));
 }
-
 function corrRender() {
   const root = document.getElementById('corrm-' + _corrMonth.id); if (!root) return;
-  // un seul mois rendu à la fois : évite les id en double (corr-cal, corr-body) entre les pages des mois
   document.querySelectorAll('.corr-month').forEach(el => { if (el !== root) el.innerHTML = ''; });
   const tabs = [['ana','Analyses'],['obs','Observation'],['dash','Dashboard'],['hist','Historique']];
-  root.innerHTML = '<div class="corr-subtabs">'
-    + tabs.map(t => '<button class="corr-tab' + (t[0] === _corrTab ? ' on' : '') + '" onclick="corrSetTab(\'' + t[0] + '\')">' + t[1] + '</button>').join('')
-    + (_corrTab === 'dash' ? '<label class="corr-win">Fenêtre autour de la date ± <select onchange="corrSetWin(this.value)">'
-      + [0,1,2,3,5,7].map(n => '<option value="' + n + '"' + (n === _corrWin ? ' selected' : '') + '>' + n + ' j</option>').join('') + '</select></label>' : '')
+  root.innerHTML = '<div class="corr-subtabs">' + tabs.map(t => '<button class="corr-tab' + (t[0] === _corrTab ? ' on' : '') + '" onclick="corrSetTab(\'' + t[0] + '\')">' + t[1] + '</button>').join('')
+    + (_corrTab === 'dash' ? '<label class="corr-win">Fenêtre autour de la date ± <select onchange="corrSetWin(this.value)">' + [0,1,2,3,5,7].map(n => '<option value="' + n + '"' + (n === _corrWin ? ' selected' : '') + '>' + n + ' j</option>').join('') + '</select></label>' : '')
     + '</div><div class="corr-cal" id="corr-cal"></div><div id="corr-body"></div>';
   corrRenderCal(); corrRenderBody();
 }
@@ -1815,7 +1275,6 @@ function corrSetTab(t) { _corrTab = t; corrRender(); }
 function corrSetWin(v) { _corrWin = +v; corrRenderBody(); }
 function corrSetDate(d) { _corrDate = d; _corrMain = null; corrRenderCal(); corrRenderBody(); }
 function corrPick(id) { _corrMain = id; corrRenderBody(); }
-
 function corrRenderCal() {
   const el = document.getElementById('corr-cal'); if (!el || !_corrMonth) return;
   const y = _corrMonth.year, m = +_corrMonth.num, n = new Date(y, m, 0).getDate();
@@ -1829,7 +1288,6 @@ function corrRenderCal() {
   }
   el.innerHTML = h;
 }
-
 function corrRenderBody() {
   const b = document.getElementById('corr-body'); if (!b) return;
   if (_corrTab === 'ana') { b.innerHTML = corrAnaHtml(); Object.keys(_corr).forEach(corrApply); applyImgCacheToBlock(b); }
@@ -1837,37 +1295,24 @@ function corrRenderBody() {
   else if (_corrTab === 'dash') b.innerHTML = corrDash();
   else b.innerHTML = corrHistHtml();
 }
-
-// ── Analyses (nombre d'images libre) ──
 function corrOnDate(d) { return Object.keys(_corr).filter(id => _corr[id].date === d).sort((a, b) => (_corr[a].ts || 0) - (_corr[b].ts || 0)); }
 function corrAnaHtml() {
   const ids = corrOnDate(_corrDate);
-  return '<datalist id="corr-pairs">' + CORR_PAIRS.map(p => '<option value="' + p + '">').join('') + '</datalist>'
-    + '<div class="corr-datehead">' + corrLong(_corrDate) + '</div>'
+  return '<datalist id="corr-pairs">' + CORR_PAIRS.map(p => '<option value="' + p + '">').join('') + '</datalist><div class="corr-datehead">' + corrLong(_corrDate) + '</div>'
     + (ids.length ? '<div class="corr-grid">' + ids.map(corrSlot).join('') + '</div>' : '<div class="corr-empty">Aucune analyse à cette date.</div>')
     + '<label class="corr-add">＋ Ajouter une image<input type="file" accept="image/*" multiple style="display:none" onchange="corrAddImages(this)"></label>';
 }
 function corrSlot(id) {
   const key = 'corr-' + id;
-  return '<div class="corr-slot"><div class="img-wrap">'
-    + '<img id="img-' + key + '" src="' + BLANK + '" alt="Analyse" style="min-height:120px;background:var(--surface);">'
-    + '<label class="img-upload-label" for="up-' + key + '"><div class="ipi">＋</div><div class="ipt">Image</div>'
-    + '<input id="up-' + key + '" type="file" accept="image/*" onchange="uploadImg(\'' + key + '\',this)"></label>'
-    + '<button class="img-delete-btn" id="del-' + key + '" onclick="deleteImg(\'' + key + '\')">✕</button></div>'
-    + '<div class="corr-ctl">'
-    + '<input class="corr-pair" id="cp-' + id + '" list="corr-pairs" placeholder="Paire (ex : AUDUSD)" autocomplete="off" onchange="corrSetPair(\'' + id + '\',this.value)">'
+  return '<div class="corr-slot"><div class="img-wrap"><img id="img-' + key + '" src="' + BLANK + '" alt="Analyse" style="min-height:120px;background:var(--surface);"><label class="img-upload-label" for="up-' + key + '"><div class="ipi">＋</div><div class="ipt">Image</div><input id="up-' + key + '" type="file" accept="image/*" onchange="uploadImg(\'' + key + '\',this)"></label><button class="img-delete-btn" id="del-' + key + '" onclick="deleteImg(\'' + key + '\')">✕</button></div>'
+    + '<div class="corr-ctl"><input class="corr-pair" id="cp-' + id + '" list="corr-pairs" placeholder="Paire (ex : AUDUSD)" autocomplete="off" onchange="corrSetPair(\'' + id + '\',this.value)">'
     + '<div class="corr-row">' + CORR_DIRS.map(d => '<button class="corr-btn ' + d[0] + '" id="cd-' + id + '-' + d[0] + '" onclick="corrSetDir(\'' + id + '\',\'' + d[0] + '\')">' + d[1] + '</button>').join('') + '</div>'
     + '<div class="corr-row">' + CORR_CRIT.map(c => '<button class="corr-chip" id="cc-' + id + '-' + c[0] + '" title="' + c[2] + '" onclick="corrToggle(\'' + id + '\',\'' + c[0] + '\')">' + c[1] + '</button>').join('') + '</div>'
-    + '<div class="corr-row"><span class="corr-reslab">Résultat final</span>'
-    + '<button class="corr-btn tp" id="cr-' + id + '-tp" title="Le marché a atteint le Take Profit" onclick="corrSetRes(\'' + id + '\',\'tp\')">TP</button>'
-    + '<button class="corr-btn sl" id="cr-' + id + '-sl" title="Le marché a atteint le Stop Loss" onclick="corrSetRes(\'' + id + '\',\'sl\')">SL</button></div>'
-    + '<div class="corr-foot"><input class="corr-date" type="date" id="cdt-' + id + '" title="Date de l\'analyse" onchange="corrSetEntryDate(\'' + id + '\',this.value)">'
-    + '<button class="corr-rm" onclick="corrDelEntry(\'' + id + '\')">Supprimer</button></div>'
-    + '</div></div>';
+    + '<div class="corr-row"><span class="corr-reslab">Résultat final</span><button class="corr-btn tp" id="cr-' + id + '-tp" onclick="corrSetRes(\'' + id + '\',\'tp\')">TP</button><button class="corr-btn sl" id="cr-' + id + '-sl" onclick="corrSetRes(\'' + id + '\',\'sl\')">SL</button></div>'
+    + '<div class="corr-foot"><input class="corr-date" type="date" id="cdt-' + id + '" onchange="corrSetEntryDate(\'' + id + '\',this.value)"><button class="corr-rm" onclick="corrDelEntry(\'' + id + '\')">Supprimer</button></div></div></div>';
 }
 function corrApply(id) {
-  const p = document.getElementById('cp-' + id); if (!p) return;
-  const e = _corr[id] || {};
+  const p = document.getElementById('cp-' + id); if (!p) return; const e = _corr[id] || {};
   if (document.activeElement !== p) p.value = e.pair || '';
   document.getElementById('cdt-' + id).value = e.date || '';
   CORR_DIRS.forEach(d => document.getElementById('cd-' + id + '-' + d[0]).classList.toggle('on', e.dir === d[0]));
@@ -1880,45 +1325,22 @@ function corrPut(id, patch) {
   _corr[id] = next; corrApply(id);
   corrCol('corr_analyses').doc(id).set(patch, {merge: true}).catch(corrErr('analyse'));
 }
-function corrSetEntryDate(id, v) {
-  if (!v) return;
-  corrPut(id, {date: v});
-  _corrDate = v; _corrMain = null;
-  const mo = MOIS.find(m => m.year === +v.slice(0,4) && +m.num === +v.slice(5,7));
-  if (mo && mo.id !== _corrMonth.id) setMonth(mo.id); else corrRender();
-  corrToast('Analyse déplacée au ' + corrShort(v) + ' — affichée à cette date.', true);
-}
-function corrSetPair(id, v) {
-  const p = v.toUpperCase().replace(/[^A-Z0-9]/g, '');
-  document.getElementById('cp-' + id).value = p; corrPut(id, {pair: p});
-}
+function corrSetEntryDate(id, v) { if (!v) return; corrPut(id, {date: v}); _corrDate = v; _corrMain = null; const mo = MOIS.find(m => m.year === +v.slice(0,4) && +m.num === +v.slice(5,7)); if (mo && mo.id !== _corrMonth.id) setMonth(mo.id); else corrRender(); corrToast('Analyse déplacée au ' + corrShort(v) + ' — affichée à cette date.', true); }
+function corrSetPair(id, v) { const p = v.toUpperCase().replace(/[^A-Z0-9]/g, ''); document.getElementById('cp-' + id).value = p; corrPut(id, {pair: p}); }
 function corrSetDir(id, dir) { corrPut(id, {dir: (_corr[id] && _corr[id].dir === dir) ? '' : dir}); }
-function corrToggle(id, k) {
-  const on = !!(_corr[id] && _corr[id].crit && _corr[id].crit[k]), c = {}; c[k] = !on; corrPut(id, {crit: c});
-}
+function corrToggle(id, k) { const on = !!(_corr[id] && _corr[id].crit && _corr[id].crit[k]), c = {}; c[k] = !on; corrPut(id, {crit: c}); }
 function corrSetRes(id, r) { corrPut(id, {res: (_corr[id] && _corr[id].res === r) ? '' : r}); }
-function corrDelEntry(id) {
-  if (!confirm('Supprimer cette analyse et son image ?')) return;
-  deleteImg('corr-' + id); delete _corr[id];
-  corrCol('corr_analyses').doc(id).delete().catch(e => console.error('corrDelEntry error:', e));
-  corrRenderBody(); corrRenderCal();
-}
-
-// ── Dashboard : paires analysées autour de la date choisie ──
+function corrDelEntry(id) { if (!confirm('Supprimer cette analyse et son image ?')) return; deleteImg('corr-' + id); delete _corr[id]; corrCol('corr_analyses').doc(id).delete().catch(e => console.error('corrDelEntry error:', e)); corrRenderBody(); corrRenderCal(); }
 function corrWindow() {
   const a = corrShift(_corrDate, -_corrWin), z = corrShift(_corrDate, _corrWin);
-  return Object.keys(_corr).filter(id => { const e = _corr[id]; return e.pair && e.date >= a && e.date <= z; })
-    .map(id => Object.assign({id: id}, _corr[id])).sort((x, y) => x.date < y.date ? -1 : x.date > y.date ? 1 : (x.ts || 0) - (y.ts || 0));
+  return Object.keys(_corr).filter(id => { const e = _corr[id]; return e.pair && e.date >= a && e.date <= z; }).map(id => Object.assign({id: id}, _corr[id])).sort((x, y) => x.date < y.date ? -1 : x.date > y.date ? 1 : (x.ts || 0) - (y.ts || 0));
 }
 function corrScore(e) { return CORR_CRIT.filter(c => e.crit && e.crit[c[0]]).length; }
 function corrAnalyse(list, m) {
   const rows = list.map(e => {
     let ev;
-    if (e.id === m.id) ev = 'Paire principale';
-    else if (!e.dir) ev = 'Direction manquante';
-    else if (!m.dir) ev = 'À comparer';
-    else if (e.dir === 'neutre' || m.dir === 'neutre') ev = 'Neutre';
-    else ev = e.dir === m.dir ? 'À comparer' : 'Contradiction';
+    if (e.id === m.id) ev = 'Paire principale'; else if (!e.dir) ev = 'Direction manquante'; else if (!m.dir) ev = 'À comparer';
+    else if (e.dir === 'neutre' || m.dir === 'neutre') ev = 'Neutre'; else ev = e.dir === m.dir ? 'À comparer' : 'Contradiction';
     return {id: e.id, date: e.date, pair: e.pair, dir: e.dir || '', ev: ev, res: e.res || '', score: corrScore(e), crit: CORR_CRIT.map(c => !!(e.crit && e.crit[c[0]]))};
   });
   const out = {rows: rows, win: [], names: [], note: ''};
@@ -1927,146 +1349,68 @@ function corrAnalyse(list, m) {
   const cand = rows.map((r, i) => i).filter(i => rows[i].ev === 'Paire principale' || rows[i].ev === 'À comparer');
   const max = Math.max.apply(null, cand.map(i => rows[i].score));
   if (max === 0) { out.note = 'Aucune condition cochée : coche les critères dans l\'onglet Analyses pour départager les paires.'; return out; }
-  out.win = cand.filter(i => rows[i].score === max);
-  out.names = out.win.map(i => rows[i].pair).filter((p, i, a) => a.indexOf(p) === i);
+  out.win = cand.filter(i => rows[i].score === max); out.names = out.win.map(i => rows[i].pair).filter((p, i, a) => a.indexOf(p) === i);
   return out;
 }
-function corrThumb(id, cap) {
-  const u = _imgUrlCache['corr-' + id];
-  return u ? '<img class="corr-thumb" src="' + u + '" alt="' + cap + '" onclick="lbOpen(this.src,\'' + cap + '\')">' : '—';
-}
+function corrThumb(id, cap) { const u = _imgUrlCache['corr-' + id]; return u ? '<img class="corr-thumb" src="' + u + '" alt="' + cap + '" onclick="lbOpen(this.src,\'' + cap + '\')">' : '—'; }
 function corrDash() {
   const list = corrWindow(), day = list.filter(e => e.date === _corrDate);
   let h = '<div class="corr-datehead">' + corrLong(_corrDate) + ' <span style="color:var(--muted);font-weight:400;font-size:0.75rem;">· fenêtre ± ' + _corrWin + ' j</span></div>';
   if (!day.length) return h + '<div class="corr-empty">Aucune paire analysée à cette date.<br>Ajoute-la dans l\'onglet Analyses, ou choisis une autre date.</div>';
   const m = day.find(e => e.id === _corrMain);
-  h += '<div class="corr-sub">Clique sur une paire</div><div class="corr-chips">'
-    + day.map(e => '<button class="corr-pick ' + (e.dir || '') + (m && e.id === m.id ? ' on' : '') + '" onclick="corrPick(\'' + e.id + '\')">' + e.pair + (e.dir ? ' · ' + CORR_DL[e.dir] : '') + '</button>').join('') + '</div>';
+  h += '<div class="corr-sub">Clique sur une paire</div><div class="corr-chips">' + day.map(e => '<button class="corr-pick ' + (e.dir || '') + (m && e.id === m.id ? ' on' : '') + '" onclick="corrPick(\'' + e.id + '\')">' + e.pair + (e.dir ? ' · ' + CORR_DL[e.dir] : '') + '</button>').join('') + '</div>';
   if (!m) return h + '<div class="corr-empty">Sélectionne une paire principale pour lancer l\'analyse.</div>';
   const a = corrAnalyse(list, m);
-  h += '<div class="corr-card"><div class="corr-sub">Paire principale</div>'
-    + '<div class="corr-main">' + m.pair + ' <span class="' + (m.dir || '') + '">' + (m.dir ? CORR_DL[m.dir] : '—') + '</span></div>'
-    + '<div class="corr-scroll"><table class="corr-table"><thead><tr><th>Image</th><th>Date</th><th>Paire</th><th>Direction</th><th>Évaluation</th><th>Résultat</th>'
-    + CORR_CRIT.map(c => '<th title="' + c[2] + '">' + c[1] + '</th>').join('') + '<th>Score</th></tr></thead><tbody>'
-    + a.rows.map((r, i) => '<tr class="' + (a.win.indexOf(i) > -1 ? 'win' : '') + '"><td>' + corrThumb(r.id, r.pair) + '</td><td>' + corrShort(r.date) + '</td><td><b>' + r.pair + '</b></td><td>' + (r.dir ? CORR_DL[r.dir] : '—') + '</td>'
-      + '<td class="' + (r.ev === 'Contradiction' ? 'corr-bad' : '') + '">' + r.ev + '</td>'
-      + '<td class="' + (r.res === 'tp' ? 'corr-ok' : r.res === 'sl' ? 'corr-bad' : '') + '">' + (r.res ? r.res.toUpperCase() : '·') + '</td>'
-      + r.crit.map(x => '<td class="' + (x ? 'corr-ok' : '') + '">' + (x ? '✓' : '·') + '</td>').join('')
-      + '<td>' + r.score + '/' + CORR_CRIT.length + '</td></tr>').join('')
-    + '</tbody></table></div>'
-    + '<div class="corr-best"><div class="corr-sub">Paire présentant les meilleures conditions</div>'
-    + (a.names.length ? '<div class="corr-bestname">' + a.names.join(' · ') + '</div>' + (a.names.length > 1 ? '<div class="corr-note">Égalité sur le nombre de conditions respectées.</div>' : '')
-      : '<div class="corr-note">' + a.note + '</div>') + '</div>'
+  h += '<div class="corr-card"><div class="corr-sub">Paire principale</div><div class="corr-main">' + m.pair + ' <span class="' + (m.dir || '') + '">' + (m.dir ? CORR_DL[m.dir] : '—') + '</span></div>'
+    + '<div class="corr-scroll"><table class="corr-table"><thead><tr><th>Image</th><th>Date</th><th>Paire</th><th>Direction</th><th>Évaluation</th><th>Résultat</th>' + CORR_CRIT.map(c => '<th title="' + c[2] + '">' + c[1] + '</th>').join('') + '<th>Score</th></tr></thead><tbody>'
+    + a.rows.map((r, i) => '<tr class="' + (a.win.indexOf(i) > -1 ? 'win' : '') + '"><td>' + corrThumb(r.id, r.pair) + '</td><td>' + corrShort(r.date) + '</td><td><b>' + r.pair + '</b></td><td>' + (r.dir ? CORR_DL[r.dir] : '—') + '</td><td class="' + (r.ev === 'Contradiction' ? 'corr-bad' : '') + '">' + r.ev + '</td><td class="' + (r.res === 'tp' ? 'corr-ok' : r.res === 'sl' ? 'corr-bad' : '') + '">' + (r.res ? r.res.toUpperCase() : '·') + '</td>' + r.crit.map(x => '<td class="' + (x ? 'corr-ok' : '') + '">' + (x ? '✓' : '·') + '</td>').join('') + '<td>' + r.score + '/' + CORR_CRIT.length + '</td></tr>').join('') + '</tbody></table></div>'
+    + '<div class="corr-best"><div class="corr-sub">Paire présentant les meilleures conditions</div>' + (a.names.length ? '<div class="corr-bestname">' + a.names.join(' · ') + '</div>' + (a.names.length > 1 ? '<div class="corr-note">Égalité sur le nombre de conditions respectées.</div>' : '') : '<div class="corr-note">' + a.note + '</div>') + '</div>'
     + '<button class="corr-save" onclick="corrSaveHist()">Enregistrer dans l\'historique</button></div>';
   return h;
 }
 function corrSaveHist() {
   const list = corrWindow(), m = list.find(e => e.id === _corrMain && e.date === _corrDate); if (!m) return;
   const a = corrAnalyse(list, m);
-  corrCol('corr_archives').add({
-    ts: Date.now(), date: _corrDate, win: _corrWin, main: m.pair, dir: m.dir || '',
-    rows: a.rows.map(r => ({date: r.date, pair: r.pair, dir: r.dir, ev: r.ev, res: r.res, score: r.score})),
-    best: a.names, note: a.note
-  }).then(() => { _corrTab = 'hist'; corrRender(); }).catch(corrErr('historique'));
+  corrCol('corr_archives').add({ ts: Date.now(), date: _corrDate, win: _corrWin, main: m.pair, dir: m.dir || '', rows: a.rows.map(r => ({date: r.date, pair: r.pair, dir: r.dir, ev: r.ev, res: r.res, score: r.score})), best: a.names, note: a.note }).then(() => { _corrTab = 'hist'; corrRender(); }).catch(corrErr('historique'));
 }
-
-// ── Observation : dossiers par paire, suivi et comparaison dans le temps ──
 let _obsOpen = null, _obsSess = null, _corrSess = {};
-function corrByPair() {
-  const g = {};
-  Object.keys(_corr).forEach(id => { const e = _corr[id], k = e.pair || ''; (g[k] = g[k] || []).push(Object.assign({id: id}, e)); });
-  Object.keys(g).forEach(k => g[k].sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.ts || 0) - (b.ts || 0)));
-  return g;
-}
-function corrStats(list) {
-  const n = list.length, sc = list.reduce((s, e) => s + corrScore(e), 0), dirs = {achat: 0, vente: 0, neutre: 0};
-  list.forEach(e => { if (e.dir) dirs[e.dir]++; });
-  return {n: n, tp: list.filter(e => e.res === 'tp').length, sl: list.filter(e => e.res === 'sl').length, avg: n ? sc / n : 0, dirs: dirs, rate: CORR_CRIT.map(c => n ? Math.round(100 * list.filter(e => e.crit && e.crit[c[0]]).length / n) : 0)};
-}
+function corrByPair() { const g = {}; Object.keys(_corr).forEach(id => { const e = _corr[id], k = e.pair || ''; (g[k] = g[k] || []).push(Object.assign({id: id}, e)); }); Object.keys(g).forEach(k => g[k].sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.ts || 0) - (b.ts || 0))); return g; }
+function corrStats(list) { const n = list.length, sc = list.reduce((s, e) => s + corrScore(e), 0), dirs = {achat: 0, vente: 0, neutre: 0}; list.forEach(e => { if (e.dir) dirs[e.dir]++; }); return {n: n, tp: list.filter(e => e.res === 'tp').length, sl: list.filter(e => e.res === 'sl').length, avg: n ? sc / n : 0, dirs: dirs, rate: CORR_CRIT.map(c => n ? Math.round(100 * list.filter(e => e.crit && e.crit[c[0]]).length / n) : 0)}; }
 function corrObsOpen(p) { _obsOpen = (_obsOpen === p) ? null : p; corrRenderBody(); }
-function corrThumbL(id, cap) {
-  const u = _imgUrlCache['corr-' + id];
-  return u ? '<img class="corr-thumb big" loading="lazy" src="' + u + '" alt="' + cap + '" onclick="lbOpen(this.src,\'' + cap + '\')">' : '—';
-}
+function corrThumbL(id, cap) { const u = _imgUrlCache['corr-' + id]; return u ? '<img class="corr-thumb big" loading="lazy" src="' + u + '" alt="' + cap + '" onclick="lbOpen(this.src,\'' + cap + '\')">' : '—'; }
 function corrEsc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function corrObs() {
   const g = corrByPair(), pairs = Object.keys(g).filter(k => k).sort(), none = g[''] || [];
   if (!pairs.length && !none.length) return '<div class="corr-empty">Aucune image enregistrée.<br>Ajoute des images dans l\'onglet Analyses et choisis leur paire.</div>';
-
-  // Sessions de comparaison : groupes indépendants, chacun avec ses propres paires
   const ids = Object.keys(_corrSess).sort((a, b) => (_corrSess[a].ts || 0) - (_corrSess[b].ts || 0));
   let h = '<div class="corr-sub">Sessions de comparaison — chaque session est un groupe indépendant</div><div class="corr-folders">';
-  ids.forEach(id => {
-    const x = _corrSess[id], ps = x.pairs || [];
-    h += '<div class="corr-folder' + (_obsSess === id ? ' on' : '') + '" onclick="corrSessOpen(\'' + id + '\')"><div class="cf-name">📂 ' + corrEsc(x.name) + '</div>'
-      + '<div class="cf-meta">' + (ps.length ? ps.join(' · ') : 'Aucune paire choisie') + '</div></div>';
-  });
+  ids.forEach(id => { const x = _corrSess[id], ps = x.pairs || []; h += '<div class="corr-folder' + (_obsSess === id ? ' on' : '') + '" onclick="corrSessOpen(\'' + id + '\')"><div class="cf-name">📂 ' + corrEsc(x.name) + '</div><div class="cf-meta">' + (ps.length ? ps.join(' · ') : 'Aucune paire choisie') + '</div></div>'; });
   h += '<div class="corr-folder" onclick="corrSessNew()"><div class="cf-name">＋ Nouvelle session</div><div class="cf-meta">Regroupe les paires à comparer ensemble</div></div></div>';
   const cur = _corrSess[_obsSess];
   if (cur) {
     const sel = (cur.pairs || []).filter(p => g[p]);
-    h += '<div class="corr-sessbox"><div class="corr-sessh"><div class="corr-main" style="margin:0;">📂 ' + corrEsc(cur.name) + '</div><div>'
-      + '<button class="corr-rm" onclick="corrSessRename()">Renommer</button> <button class="corr-rm" onclick="corrSessDel()">Supprimer la session</button></div></div>'
-      + '<div class="corr-sub">Paires de cette session — clique pour ajouter ou retirer</div><div class="corr-chips">'
-      + pairs.map(p => '<button class="corr-pick' + ((cur.pairs || []).indexOf(p) > -1 ? ' on' : '') + '" onclick="corrSessToggle(\'' + p + '\')">' + p + ' <small>' + g[p].length + '</small></button>').join('') + '</div>'
-      + (sel.length >= 2 ? corrObsCompare(g, sel) : '<div class="corr-note">Choisis au moins deux paires pour lancer la comparaison de cette session.</div>')
-      + '</div>';
+    h += '<div class="corr-sessbox"><div class="corr-sessh"><div class="corr-main" style="margin:0;">📂 ' + corrEsc(cur.name) + '</div><div><button class="corr-rm" onclick="corrSessRename()">Renommer</button> <button class="corr-rm" onclick="corrSessDel()">Supprimer la session</button></div></div><div class="corr-sub">Paires de cette session — clique pour ajouter ou retirer</div><div class="corr-chips">' + pairs.map(p => '<button class="corr-pick' + ((cur.pairs || []).indexOf(p) > -1 ? ' on' : '') + '" onclick="corrSessToggle(\'' + p + '\')">' + p + ' <small>' + g[p].length + '</small></button>').join('') + '</div>' + (sel.length >= 2 ? corrObsCompare(g, sel) : '<div class="corr-note">Choisis au moins deux paires pour lancer la comparaison de cette session.</div>') + '</div>';
   }
-
-  // Dossiers par paire (classement automatique)
   h += '<div class="corr-sub" style="margin-top:30px;">Dossiers par paire</div><div class="corr-folders">';
-  pairs.forEach(p => {
-    const s = corrStats(g[p]);
-    h += '<div class="corr-folder' + (_obsOpen === p ? ' on' : '') + '" onclick="corrObsOpen(\'' + p + '\')"><div class="cf-name">📁 ' + p + '</div>'
-      + '<div class="cf-meta">' + s.n + ' image' + (s.n > 1 ? 's' : '') + ' · A ' + s.dirs.achat + ' · V ' + s.dirs.vente + ' · N ' + s.dirs.neutre + '</div>'
-      + '<div class="cf-meta">Conditions : ' + s.avg.toFixed(1) + '/' + CORR_CRIT.length + ' en moyenne</div>'
-      + (s.tp + s.sl ? '<div class="cf-meta">Résultats : <span class="corr-ok">' + s.tp + ' TP</span> · <span class="corr-bad">' + s.sl + ' SL</span></div>' : '') + '</div>';
-  });
+  pairs.forEach(p => { const s = corrStats(g[p]); h += '<div class="corr-folder' + (_obsOpen === p ? ' on' : '') + '" onclick="corrObsOpen(\'' + p + '\')"><div class="cf-name">📁 ' + p + '</div><div class="cf-meta">' + s.n + ' image' + (s.n > 1 ? 's' : '') + ' · A ' + s.dirs.achat + ' · V ' + s.dirs.vente + ' · N ' + s.dirs.neutre + '</div><div class="cf-meta">Conditions : ' + s.avg.toFixed(1) + '/' + CORR_CRIT.length + ' en moyenne</div>' + (s.tp + s.sl ? '<div class="cf-meta">Résultats : <span class="corr-ok">' + s.tp + ' TP</span> · <span class="corr-bad">' + s.sl + ' SL</span></div>' : '') + '</div>'; });
   if (none.length) h += '<div class="corr-folder' + (_obsOpen === '' ? ' on' : '') + '" onclick="corrObsOpen(\'\')"><div class="cf-name">📁 Non classées</div><div class="cf-meta">' + none.length + ' image(s) sans paire</div></div>';
   h += '</div>';
   if (_obsOpen !== null && g[_obsOpen]) h += corrObsFolder(g[_obsOpen]);
   return h;
 }
-function corrSessNew() {
-  const name = prompt('Nom de la session (ex : AUD / NZD haussier)');
-  if (!name || !name.trim()) return;
-  const ref = corrCol('corr_sessions').doc(), d = {name: name.trim().slice(0, 60), pairs: [], ts: Date.now()};
-  _corrSess[ref.id] = d; _obsSess = ref.id; corrRenderBody();
-  ref.set(d).catch(corrErr('session'));
-}
+function corrSessNew() { const name = prompt('Nom de la session (ex : AUD / NZD haussier)'); if (!name || !name.trim()) return; const ref = corrCol('corr_sessions').doc(), d = {name: name.trim().slice(0, 60), pairs: [], ts: Date.now()}; _corrSess[ref.id] = d; _obsSess = ref.id; corrRenderBody(); ref.set(d).catch(corrErr('session')); }
 function corrSessOpen(id) { _obsSess = (_obsSess === id) ? null : id; corrRenderBody(); }
-function corrSessToggle(p) {
-  const x = _corrSess[_obsSess]; if (!x) return;
-  const arr = (x.pairs || []).slice(), i = arr.indexOf(p);
-  if (i > -1) arr.splice(i, 1); else arr.push(p);
-  x.pairs = arr; corrRenderBody();
-  corrCol('corr_sessions').doc(_obsSess).set({pairs: arr}, {merge: true}).catch(corrErr('session'));
-}
-function corrSessRename() {
-  const x = _corrSess[_obsSess]; if (!x) return;
-  const name = prompt('Nouveau nom de la session', x.name);
-  if (!name || !name.trim()) return;
-  x.name = name.trim().slice(0, 60); corrRenderBody();
-  corrCol('corr_sessions').doc(_obsSess).set({name: x.name}, {merge: true}).catch(corrErr('session'));
-}
-function corrSessDel() {
-  const x = _corrSess[_obsSess]; if (!x || !confirm('Supprimer la session « ' + x.name + ' » ? Les images et analyses ne sont pas supprimées.')) return;
-  const id = _obsSess; delete _corrSess[id]; _obsSess = null; corrRenderBody();
-  corrCol('corr_sessions').doc(id).delete().catch(corrErr('session'));
-}
+function corrSessToggle(p) { const x = _corrSess[_obsSess]; if (!x) return; const arr = (x.pairs || []).slice(), i = arr.indexOf(p); if (i > -1) arr.splice(i, 1); else arr.push(p); x.pairs = arr; corrRenderBody(); corrCol('corr_sessions').doc(_obsSess).set({pairs: arr}, {merge: true}).catch(corrErr('session')); }
+function corrSessRename() { const x = _corrSess[_obsSess]; if (!x) return; const name = prompt('Nouveau nom de la session', x.name); if (!name || !name.trim()) return; x.name = name.trim().slice(0, 60); corrRenderBody(); corrCol('corr_sessions').doc(_obsSess).set({name: x.name}, {merge: true}).catch(corrErr('session')); }
+function corrSessDel() { const x = _corrSess[_obsSess]; if (!x || !confirm('Supprimer la session « ' + x.name + ' » ? Les images et analyses ne sont pas supprimées.')) return; const id = _obsSess; delete _corrSess[id]; _obsSess = null; corrRenderBody(); corrCol('corr_sessions').doc(id).delete().catch(corrErr('session')); }
 function corrObsFolder(list) {
   return '<div class="corr-sub" style="margin-top:24px;">Dossier ' + (list[0].pair || 'Non classées') + ' — ordre chronologique</div><div class="corr-gallery">'
-    + list.map(e => '<div class="corr-gi">' + corrThumbL(e.id, e.pair || 'image') + '<div class="gi-d">' + corrShort(e.date) + ' · <span class="' + (e.dir === 'achat' ? 'corr-ok' : e.dir === 'vente' ? 'corr-bad' : '') + '">' + (e.dir ? CORR_DL[e.dir] : '—') + '</span>' + (e.res ? ' · <b class="' + (e.res === 'tp' ? 'corr-ok' : 'corr-bad') + '">' + e.res.toUpperCase() + '</b>' : '') + '</div>'
-      + '<div class="gi-c">' + CORR_CRIT.map(c => '<span class="' + (e.crit && e.crit[c[0]] ? 'corr-ok' : '') + '" title="' + c[2] + '">' + (e.crit && e.crit[c[0]] ? '✓' : '·') + '</span>').join(' ') + ' ' + corrScore(e) + '/' + CORR_CRIT.length + '</div></div>').join('') + '</div>';
+    + list.map(e => '<div class="corr-gi">' + corrThumbL(e.id, e.pair || 'image') + '<div class="gi-d">' + corrShort(e.date) + ' · <span class="' + (e.dir === 'achat' ? 'corr-ok' : e.dir === 'vente' ? 'corr-bad' : '') + '">' + (e.dir ? CORR_DL[e.dir] : '—') + '</span>' + (e.res ? ' · <b class="' + (e.res === 'tp' ? 'corr-ok' : 'corr-bad') + '">' + e.res.toUpperCase() + '</b>' : '') + '</div><div class="gi-c">' + CORR_CRIT.map(c => '<span class="' + (e.crit && e.crit[c[0]] ? 'corr-ok' : '') + '" title="' + c[2] + '">' + (e.crit && e.crit[c[0]] ? '✓' : '·') + '</span>').join(' ') + ' ' + corrScore(e) + '/' + CORR_CRIT.length + '</div></div>').join('') + '</div>';
 }
 function corrObsCompare(g, sel) {
-  const st = sel.map(p => Object.assign({pair: p}, corrStats(g[p])));
-  const ranked = st.slice().sort((a, b) => b.avg - a.avg || b.n - a.n), best = ranked[0];
+  const st = sel.map(p => Object.assign({pair: p}, corrStats(g[p]))), ranked = st.slice().sort((a, b) => b.avg - a.avg || b.n - a.n), best = ranked[0];
   const tie = ranked.filter(x => Math.abs(x.avg - best.avg) < 1e-9 && x.n === best.n);
-  let h = '<div class="corr-card" style="margin-top:24px;"><div class="corr-sub">Comparaison — respect des conditions par paire</div><div class="corr-scroll"><table class="corr-table"><thead><tr><th>Paire</th><th>Images</th><th>Score moyen</th>'
-    + CORR_CRIT.map(c => '<th title="' + c[2] + '">' + c[1] + '</th>').join('') + '<th>Directions A/V/N</th><th>TP / SL</th></tr></thead><tbody>'
-    + ranked.map((s, i) => '<tr class="' + (i === 0 && best.avg > 0 ? 'win' : '') + '"><td><b>' + s.pair + '</b></td><td>' + s.n + '</td><td>' + s.avg.toFixed(1) + '/' + CORR_CRIT.length + '</td>'
-      + s.rate.map(r => '<td>' + r + '%</td>').join('') + '<td>' + s.dirs.achat + '/' + s.dirs.vente + '/' + s.dirs.neutre + '</td><td>' + s.tp + ' / ' + s.sl + '</td></tr>').join('') + '</tbody></table></div>';
+  let h = '<div class="corr-card" style="margin-top:24px;"><div class="corr-sub">Comparaison — respect des conditions par paire</div><div class="corr-scroll"><table class="corr-table"><thead><tr><th>Paire</th><th>Images</th><th>Score moyen</th>' + CORR_CRIT.map(c => '<th title="' + c[2] + '">' + c[1] + '</th>').join('') + '<th>Directions A/V/N</th><th>TP / SL</th></tr></thead><tbody>' + ranked.map((s, i) => '<tr class="' + (i === 0 && best.avg > 0 ? 'win' : '') + '"><td><b>' + s.pair + '</b></td><td>' + s.n + '</td><td>' + s.avg.toFixed(1) + '/' + CORR_CRIT.length + '</td>' + s.rate.map(r => '<td>' + r + '%</td>').join('') + '<td>' + s.dirs.achat + '/' + s.dirs.vente + '/' + s.dirs.neutre + '</td><td>' + s.tp + ' / ' + s.sl + '</td></tr>').join('') + '</tbody></table></div>';
   const dates = Array.from(new Set([].concat.apply([], sel.map(p => g[p].map(e => e.date))))).sort();
   let agree = 0, both = 0;
   const rows = dates.map(d => {
@@ -2077,51 +1421,28 @@ function corrObsCompare(g, sel) {
     return '<tr><td>' + corrShort(d) + '</td>' + cells.map(c => '<td>' + (c.length ? c.map(e => (e.dir ? CORR_DL[e.dir] : '—') + ' ' + corrScore(e) + '/' + CORR_CRIT.length + (e.res ? ' · ' + e.res.toUpperCase() : '')).join(' · ') : '·') + '</td>').join('') + '<td>' + tag + '</td></tr>';
   });
   const opp = st.filter(x => x.tp + x.sl > 0).sort((a, b) => (b.tp / (b.tp + b.sl)) - (a.tp / (a.tp + a.sl)) || b.tp - a.tp || b.avg - a.avg), o = opp[0];
-  const oppHtml = '<div class="corr-best"><div class="corr-sub">Meilleure opportunité de trading (résultats TP / SL)</div>'
-    + (o ? '<div class="corr-bestname">' + o.pair + '</div><div class="corr-note">' + o.tp + ' TP · ' + o.sl + ' SL — ' + Math.round(100 * o.tp / (o.tp + o.sl)) + '% de réussite'
-      + (opp.length > 1 ? '. Classement : ' + opp.map(x => x.pair + ' ' + x.tp + '/' + (x.tp + x.sl)).join(' · ') : '') + ((o.tp + o.sl) < 3 ? ' — échantillon encore faible.' : '.') + '</div>'
-      : '<div class="corr-note">Aucun résultat renseigné : indique TP ou SL sous les analyses pour déterminer la meilleure opportunité.</div>') + '</div>';
-  h += '<div class="corr-sub" style="margin-top:20px;">Suivi dans le temps</div><div class="corr-scroll"><table class="corr-table"><thead><tr><th>Date</th>'
-    + sel.map(p => '<th>' + p + '</th>').join('') + '<th>Lecture</th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div>'
-    + oppHtml
-    + '<div class="corr-best" style="margin-top:12px;"><div class="corr-sub">Paire présentant les meilleures réactions et confirmations</div>'
-    + (best.avg > 0 ? '<div class="corr-bestname">' + tie.map(x => x.pair).join(' · ') + '</div><div class="corr-note">' + (tie.length > 1 ? 'Égalité sur le score moyen. ' : '')
-      + 'Score moyen ' + best.avg.toFixed(1) + '/' + CORR_CRIT.length + ' sur ' + best.n + ' image(s)' + (best.n < 3 ? ' — échantillon encore faible.' : '.')
-      + (both ? ' Concordance des directions : ' + agree + '/' + both + ' date(s) commune(s).' : '') + '</div>'
-      : '<div class="corr-note">Aucune condition cochée : coche les critères dans l\'onglet Analyses pour départager les paires.</div>')
-    + '</div></div>';
+  h += '<div class="corr-sub" style="margin-top:20px;">Suivi dans le temps</div><div class="corr-scroll"><table class="corr-table"><thead><tr><th>Date</th>' + sel.map(p => '<th>' + p + '</th>').join('') + '<th>Lecture</th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div>'
+    + '<div class="corr-best"><div class="corr-sub">Meilleure opportunité de trading (résultats TP / SL)</div>' + (o ? '<div class="corr-bestname">' + o.pair + '</div><div class="corr-note">' + o.tp + ' TP · ' + o.sl + ' SL — ' + Math.round(100 * o.tp / (o.tp + o.sl)) + '% de réussite' + (opp.length > 1 ? '. Classement : ' + opp.map(x => x.pair + ' ' + x.tp + '/' + (x.tp + x.sl)).join(' · ') : '') + ((o.tp + o.sl) < 3 ? ' — échantillon encore faible.' : '.') + '</div>' : '<div class="corr-note">Aucun résultat renseigné.</div>') + '</div>'
+    + '<div class="corr-best" style="margin-top:12px;"><div class="corr-sub">Paire présentant les meilleures réactions et confirmations</div>' + (best.avg > 0 ? '<div class="corr-bestname">' + tie.map(x => x.pair).join(' · ') + '</div><div class="corr-note">' + (tie.length > 1 ? 'Égalité sur le score moyen. ' : '') + 'Score moyen ' + best.avg.toFixed(1) + '/' + CORR_CRIT.length + ' sur ' + best.n + ' image(s)' + (both ? ' Concordance des directions : ' + agree + '/' + both + ' date(s) commune(s).' : '') + '</div>' : '<div class="corr-note">Aucune condition cochée.</div>') + '</div></div>';
   return h;
 }
-
-// ── Ajout d'images : un seul bouton, autant d'images que nécessaire ──
 async function corrAddImages(input) {
   const files = Array.from(input.files); input.value = '';
   for (let i = 0; i < files.length; i++) {
     const ref = corrCol('corr_analyses').doc(), key = 'corr-' + ref.id;
     const data = {date: _corrDate, pair: '', dir: '', crit: {}, ts: Date.now() + i};
     _corr[ref.id] = data;
-    let b64 = await compressImage(files[i]);
-    if (b64.length > 900000) b64 = await compressImage(files[i], 1000, 0.7);
-    _imgUrlCache[key] = b64;
-    ref.set(data).catch(corrErr('analyse'));
-    fbSaveImage(key, b64);
-    corrRenderBody(); corrRenderCal();
+    let b64 = await compressImage(files[i]); if (b64.length > 900000) b64 = await compressImage(files[i], 1000, 0.7);
+    _imgUrlCache[key] = b64; ref.set(data).catch(corrErr('analyse')); fbSaveImage(key, b64); corrRenderBody(); corrRenderCal();
   }
 }
-
-// ── Historique (instantanés figés, groupés par mois d'analyse) ──
 function corrHistHtml() {
   if (!_corrHist.length) return '<div class="corr-empty">Aucune analyse enregistrée.<br>Depuis le Dashboard, utilise « Enregistrer dans l\'historique ».</div>';
   let h = '', last = '';
   _corrHist.forEach(x => {
     const mk = x.date.slice(0, 7);
     if (mk !== last) { last = mk; h += '<div class="corr-weekh">' + corrParse(x.date).toLocaleDateString('fr-FR', {month:'long', year:'numeric'}) + '</div>'; }
-    h += '<div class="corr-hist"><button class="corr-del" onclick="corrDelHist(\'' + x.id + '\')">✕</button>'
-      + '<b>' + corrLong(x.date) + '</b> · fenêtre ± ' + x.win + ' j · enregistré le ' + new Date(x.ts).toLocaleString('fr-FR') + '<br>'
-      + 'Paire principale : <b>' + x.main + '</b> (' + (x.dir ? CORR_DL[x.dir] : '—') + ')<br>'
-      + 'Meilleure paire : <b>' + ((x.best && x.best.length) ? x.best.join(' · ') : '—') + '</b>' + (x.note ? ' <span style="color:var(--muted)">— ' + x.note + '</span>' : '') + '<br>'
-      + (x.rows || []).map(r => corrShort(r.date) + ' ' + r.pair + ' ' + (r.dir ? CORR_DL[r.dir] : '—') + ' (' + r.ev + ', ' + r.score + '/' + CORR_CRIT.length + (r.res ? ', ' + r.res.toUpperCase() : '') + ')').join(' · ')
-      + '</div>';
+    h += '<div class="corr-hist"><button class="corr-del" onclick="corrDelHist(\'' + x.id + '\')">✕</button><b>' + corrLong(x.date) + '</b> · fenêtre ± ' + x.win + ' j · enregistré le ' + new Date(x.ts).toLocaleString('fr-FR') + '<br>Paire principale : <b>' + x.main + '</b> (' + (x.dir ? CORR_DL[x.dir] : '—') + ')<br>Meilleure paire : <b>' + ((x.best && x.best.length) ? x.best.join(' · ') : '—') + '</b>' + (x.note ? ' <span style="color:var(--muted)">— ' + x.note + '</span>' : '') + '<br>' + (x.rows || []).map(r => corrShort(r.date) + ' ' + r.pair + ' ' + (r.dir ? CORR_DL[r.dir] : '—') + ' (' + r.ev + ', ' + r.score + '/' + CORR_CRIT.length + (r.res ? ', ' + r.res.toUpperCase() : '') + ')').join(' · ') + '</div>';
   });
   return h;
 }
@@ -2130,32 +1451,65 @@ function corrDelHist(id) { corrCol('corr_archives').doc(id).delete().catch(e => 
 
 <script>
 // ══════════════════════════════════════════
-//  SESSIONS AUD / NZD / EUR / GBP — enregistrement simple des images
-//  Une paire + un mois → bouton « Ajouter une image » + date → carte avec UNE image (au choix : unité de temps d'action ou unité de temps supérieure), Achat/Vente/Neutre et critères.
-//  Firestore : journal_images (un doc par carte) ; images dans bilan_images (clés jimg-<id> = temps supérieur, jimg-<id>-act = temps d'action).
-//  L'ancien journal (colonnes par semaine / jour) reste consultable, replié en bas de chaque paire.
+//  SESSIONS + CHECKLIST PRO — NOTES
 // ══════════════════════════════════════════
-// Conditions de réaction (chaque élément se sélectionne individuellement). L'ancien critère « Structure » est remplacé par la section « Structure actuelle ».
+const J_NOTE_CHECKLIST = [
+  { id: 'macro_mw',  cat: 'Top-Down',  label: 'Vérifier le biais macro 12M et la structure M/W' },
+  { id: 'liq_crt',   cat: 'Top-Down',  label: 'Marquer liquidités (highs/lows) et zones D / 8H / CRT' },
+  { id: 'risk_sl',   cat: 'Exécution', label: 'Confirmer le risque fixe (%) et l’invalidation (SL) avant l’entrée' },
+  { id: 'screens',   cat: 'Exécution', label: 'Capturer le screen AVANT (contexte) et APRÈS (résultat)' },
+  { id: 'plan_emo',  cat: 'Revue',     label: 'Noter la conformité au plan et l’émotion dominante à chaud' },
+  { id: 'mae_mfe',   cat: 'Revue',     label: 'Taguer l’erreur principale en fin de semaine (MAE/MFE)' }
+];
+
+function jNoteChkHtml(id) {
+  return J_NOTE_CHECKLIST.map(it =>
+    '<button type="button" class="jn-chk-item" id="jnchk-' + id + '-' + it.id + '" onclick="jNoteChkToggle(\'' + id + '\',\'' + it.id + '\')">'
+    + '<span class="jn-chk-box" id="jnbox-' + id + '-' + it.id + '"></span>'
+    + '<span>' + it.label + '</span>'
+    + '</button>'
+  ).join('');
+}
+
+function jNoteChkToggle(id, itemId) {
+  const cur = (_J[id] && _J[id].note_chk) || {};
+  const patch = {};
+  patch[itemId] = !cur[itemId];
+  jPut(id, { note_chk: patch });
+}
+
+function jNoteQuickHtml(id) {
+  return '<div class="j-notes-quick">'
+    + '<div class="jnq-group"><span class="jnq-lbl">Biais</span>'
+    + '<button type="button" class="jnq-btn bull" id="jnq-' + id + '-bias-haussier" onclick="jNoteQuickToggle(\'' + id + '\',\'bias\',\'haussier\')">▲ Haussier</button>'
+    + '<button type="button" class="jnq-btn bear" id="jnq-' + id + '-bias-baissier" onclick="jNoteQuickToggle(\'' + id + '\',\'bias\',\'baissier\')">▼ Baissier</button></div>'
+    + '<div class="jnq-group"><span class="jnq-lbl">Fibo</span>'
+    + '<button type="button" class="jnq-btn prem" id="jnq-' + id + '-fibo-premium" onclick="jNoteQuickToggle(\'' + id + '\',\'fibo\',\'premium\')">Premium</button>'
+    + '<button type="button" class="jnq-btn disc" id="jnq-' + id + '-fibo-discount" onclick="jNoteQuickToggle(\'' + id + '\',\'fibo\',\'discount\')">Discount</button></div>'
+    + '<div class="jnq-group"><span class="jnq-lbl">Volume</span>'
+    + '<button type="button" class="jnq-btn ok" id="jnq-' + id + '-vol-ok" onclick="jNoteQuickToggle(\'' + id + '\',\'vol\',\'ok\')">✓ OK</button>'
+    + '<button type="button" class="jnq-btn ko" id="jnq-' + id + '-vol-cross" onclick="jNoteQuickToggle(\'' + id + '\',\'vol\',\'cross\')">✕ Cross</button></div>'
+    + '</div>';
+}
+
+function jNoteQuickToggle(id, field, val) {
+  const cur = (_J[id] && _J[id].note_chk) || {};
+  const patch = {};
+  patch[field] = cur[field] === val ? '' : val;
+  jPut(id, { note_chk: patch });
+}
+
 const J_CRIT = [['ote','OTE'],['fvg','FVG'],['zone_poi','POI'],['fib','Réaction sur Fibonacci (entre 0,5 et 0,8)'],['liquidite','Liquidité'],['session','Session'],['confirmation','Confirmation']];
-// Structure actuelle : un seul choix
 const J_STRUCT = [['haussier','Tendance haussière'],['baissier','Tendance baissière'],['retracement','Retracement'],['neutre','Neutre']];
-// Scénario : Achat / Vente
 const J_SCEN = [['achat','Achat'],['vente','Vente']];
 const J_DIRS = [['achat','Achat'],['vente','Vente'],['neutre','Neutre'],['retracement','Retracement']];
 let _J = {};
 
 function jCol() { return corrCol('journal_images'); }
 function jMonth(mId) { return MOIS.find(m => m.id === mId); }
-function jRange(mId) {
-  const mo = jMonth(mId);
-  return {min: corrFmt(new Date(mo.year, +mo.num - 1, 1)), max: corrFmt(new Date(mo.year, +mo.num, 0))};
-}
-function jIds(mId, pId) {
-  return Object.keys(_J).filter(id => _J[id].m === mId && _J[id].pair === pId)
-    .sort((a, b) => _J[a].date < _J[b].date ? -1 : _J[a].date > _J[b].date ? 1 : (_J[a].ts || 0) - (_J[b].ts || 0));
-}
+function jRange(mId) { const mo = jMonth(mId); return {min: corrFmt(new Date(mo.year, +mo.num - 1, 1)), max: corrFmt(new Date(mo.year, +mo.num, 0))}; }
+function jIds(mId, pId) { return Object.keys(_J).filter(id => _J[id].m === mId && _J[id].pair === pId).sort((a, b) => _J[a].date < _J[b].date ? -1 : _J[a].date > _J[b].date ? 1 : (_J[a].ts || 0) - (_J[b].ts || 0)); }
 
-// Contenu d'une paire dans un mois (remplace les colonnes prédéfinies)
 function pairContent(moisObj, mId, mLabel, pId, pLabel) {
   const r = jRange(mId), t = corrFmt(new Date()), def = t.slice(0, 7) === r.min.slice(0, 7) ? t : r.min;
   return '<div class="section"><div class="sec-title">' + pLabel + ' — ' + mLabel + ' ' + moisObj.year + '</div>'
@@ -2166,9 +1520,9 @@ function pairContent(moisObj, mId, mLabel, pId, pLabel) {
 }
 function jListHtml(mId, pId) {
   const ids = jIds(mId, pId);
-  return ids.length ? ids.map(jCard).join('') : '<div class="corr-empty" style="grid-column:1/-1;">Aucune image pour cette paire ce mois-ci.<br>Choisis une date puis clique sur « Ajouter une image » : une image apparaît, avec le choix de l\'unité de temps d\'action ou de l\'unité de temps supérieure.</div>';
+  return ids.length ? ids.map(jCard).join('') : '<div class="corr-empty" style="grid-column:1/-1;">Aucune image pour cette paire ce mois-ci.<br>Choisis une date puis clique sur « Ajouter une image ».</div>';
 }
-// Trois emplacements par carte, chacun avec ses propres critères (crit / crit_act / crit_3). La clé du 1er garde l'ancien format (jimg-<id>) : les images déjà enregistrées restent visibles.
+
 const J_RES = [['win','Gagnant'],['loss','Perdant'],['be','Break-even']];
 const J_TFS = ['M1','M5','M15','M30','H1','H4','D1','W1','1 mois','3 mois','6 mois','12 mois'];
 const J_SLOTS = [
@@ -2176,90 +1530,126 @@ const J_SLOTS = [
   {suf: '-act', v: 'act', cls: 'act', num: '2', label: 'Unité de temps d\'action', tf: 'tf_act', ck: 'crit_act', dk: 'dir_act', sk: 'st_act', xk: 'chk_act'},
   {suf: '-3',   v: '3',   cls: 'ent', num: '3', label: 'Troisième image', tf: 'tf_3', ck: 'crit_3', dk: 'dir_3', sk: 'st_3', xk: 'chk_3'}
 ];
-// ── Critères d'entrée en position : un panneau par image, à droite de l'image ──
-// On clique sur ce qui est présent sur l'image. Enregistré sur Firebase dans chk / chk_act / chk_3 de l'analyse.
 const J_CHK_STRUCT = [['haussier', 'Haussière'], ['baissier', 'Baissière'], ['neutre', 'Neutre'], ['range', 'Range']];
 const J_CHK_FIB = [['premium', 'Premium'], ['discount', 'Discount']];
 const J_CHK_ZONES = [['ob', 'Order Block (OB)'], ['eng', 'Bougie Engulfing'], ['inside', 'Inside Bar'], ['fvg', 'Fair Value Gap (FVG)'], ['poi', 'POI']];
 const J_CHK_LIQ = [['oui', 'Présente'], ['non', 'Absente']];
 const J_CHK_CONF = [['wd', 'Weekly → Daily'], ['dh4', 'Daily → H4'], ['h4m', 'H4 → M30 ou M15'], ['h1m', 'H1 → M30 ou M15']];
 const J_CHK_REAL = [['oui', 'Réaligné'], ['non', 'Pas réaligné']];
-// [champ, valeurs possibles] : sert à mettre à jour les boutons
 const J_CHK_FIELDS = [['struct', J_CHK_STRUCT.map(x => x[0])], ['fib', J_CHK_FIB.map(x => x[0])]]
   .concat(J_CHK_ZONES.map(z => [z[0], ['on']])).concat([['liq', J_CHK_LIQ.map(x => x[0])], ['conf', J_CHK_CONF.map(x => x[0])], ['real', J_CHK_REAL.map(x => x[0])]]);
 const _jChkOpen = new Set();
+
 function jChkPanel(id, si) {
   const s = J_SLOTS[si], b = id + s.suf;
   const btn = (field, val, label, cls) => '<button type="button" class="' + cls + '" id="jx-' + b + '-' + field + '-' + val + '" onclick="jChkSet(\'' + id + '\',' + si + ',\'' + field + '\',\'' + val + '\')">' + label + '</button>';
   const sec = (n, t, inner) => '<div class="jx-sec"><div class="jx-t"><b>' + n + '</b>' + t + '</div><div class="jx-opts">' + inner + '</div></div>';
-  return '<div class="j-chk" id="jchk-' + b + '">'
-    + '<div class="j-chk-t">Critères d\'entrée en position</div>'
+  return '<div class="j-chk" id="jchk-' + b + '"><div class="j-chk-t">Critères d\'entrée en position</div>'
     + sec(1, 'Structure de marché propre', J_CHK_STRUCT.map(x => btn('struct', x[0], x[1], 'corr-btn ' + x[0])).join(''))
     + sec(2, 'Fibonacci : zone du marché', J_CHK_FIB.map(x => btn('fib', x[0], x[1], 'corr-btn ' + x[0])).join(''))
     + sec(3, 'Zones et configurations d\'intérêt', J_CHK_ZONES.map(x => btn(x[0], 'on', x[1], 'corr-chip')).join(''))
     + sec(4, 'Liquidité à proximité de la zone d\'intérêt', J_CHK_LIQ.map(x => btn('liq', x[0], x[1], 'corr-btn ' + x[0])).join(''))
     + sec(5, 'Confirmation (structure → unité de confirmation)', J_CHK_CONF.map(x => btn('conf', x[0], x[1], 'corr-btn oui')).join(''))
-    + sec(6, 'Réalignement avec le timeframe', J_CHK_REAL.map(x => btn('real', x[0], x[1], 'corr-btn ' + x[0])).join(''))
-    + '</div>';
+    + sec(6, 'Réalignement avec le timeframe', J_CHK_REAL.map(x => btn('real', x[0], x[1], 'corr-btn ' + x[0])).join('')) + '</div>';
 }
-function jChkSet(id, si, field, val) {
-  const xk = J_SLOTS[si].xk, cur = (_J[id] && _J[id][xk]) || {}, c = {}, p = {};
-  c[field] = cur[field] === val ? '' : val; p[xk] = c; jPut(id, p);
-}
-function jChkBtn(id, si) {
-  const b = id + J_SLOTS[si].suf, px = document.getElementById('jchk-' + b);
-  if (_jChkOpen.has(b)) _jChkOpen.delete(b); else _jChkOpen.add(b);
-  if (px) px.classList.toggle('open', _jChkOpen.has(b));
-  const bt = document.getElementById('jxt-' + b); if (bt) bt.classList.toggle('on', _jChkOpen.has(b));
-}
-// Clic sur une image du journal : ouvre / ferme sa checklist (l'agrandissement se fait avec le bouton ⤢ de l'image)
-function jChkFromImg(imgEl) {
-  let k = imgEl.id.slice('img-jimg-'.length), si = 0;
-  if (k.slice(-4) === '-act') { si = 1; k = k.slice(0, -4); } else if (k.slice(-2) === '-3') { si = 2; k = k.slice(0, -2); }
-  jChkBtn(k, si);
-}
-// Une seule image affichée par carte : e.view = 'act' (unité de temps d'action) ou 'htf' (unité de temps supérieure).
-// Les images et informations des autres emplacements restent enregistrées (rien n'est supprimé en changeant de choix).
+function jChkSet(id, si, field, val) { const xk = J_SLOTS[si].xk, cur = (_J[id] && _J[id][xk]) || {}, c = {}, p = {}; c[field] = cur[field] === val ? '' : val; p[xk] = c; jPut(id, p); }
+function jChkBtn(id, si) { const b = id + J_SLOTS[si].suf, px = document.getElementById('jchk-' + b); if (_jChkOpen.has(b)) _jChkOpen.delete(b); else _jChkOpen.add(b); if (px) px.classList.toggle('open', _jChkOpen.has(b)); const bt = document.getElementById('jxt-' + b); if (bt) bt.classList.toggle('on', _jChkOpen.has(b)); }
+function jChkFromImg(imgEl) { let k = imgEl.id.slice('img-jimg-'.length), si = 0; if (k.slice(-4) === '-act') { si = 1; k = k.slice(0, -4); } else if (k.slice(-2) === '-3') { si = 2; k = k.slice(0, -2); } jChkBtn(k, si); }
 function jViewOf(id) {
-  const e = _J[id] || {};
-  if (e.view === 'act' || e.view === 'htf') return e.view;
-  const c = 'jimg-' + id;
-  if (_imgUrlCache[c + '-act']) return 'act';
-  if (_imgUrlCache[c]) return 'htf';
-  if (_imgUrlCache[c + '-3']) return '3';
-  return 'act';
+  const e = _J[id] || {}; if (e.view === 'act' || e.view === 'htf') return e.view;
+  const c = 'jimg-' + id; if (_imgUrlCache[c + '-act']) return 'act'; if (_imgUrlCache[c]) return 'htf'; if (_imgUrlCache[c + '-3']) return '3'; return 'act';
 }
 function jShownSlot(id) { return J_SLOTS.find(s => s.v === jViewOf(id)) || J_SLOTS[1]; }
-function jViewBtns(id) {
-  return '<span class="j-views">' + [['act', 'Unité de temps d\'action'], ['htf', 'Unité de temps supérieure']].map(x =>
-    '<button type="button" class="j-vbtn" data-v="' + x[0] + '" onclick="jSetView(\'' + id + '\',\'' + x[0] + '\')">' + x[1] + '</button>').join('') + '</span>';
-}
+function jViewBtns(id) { return '<span class="j-views">' + [['act', 'Unité de temps d\'action'], ['htf', 'Unité de temps supérieure']].map(x => '<button type="button" class="j-vbtn" data-v="' + x[0] + '" onclick="jSetView(\'' + id + '\',\'' + x[0] + '\')">' + x[1] + '</button>').join('') + '</span>'; }
 function jSetView(id, v) { jPut(id, {view: v}); }
 function jKeys(id) { return J_SLOTS.map(s => 'jimg-' + id + s.suf); }
 function jSlot(id, si) {
   const s = J_SLOTS[si], key = 'jimg-' + id + s.suf;
   return '<div class="j-img ' + s.cls + '" data-v="' + s.v + '"><div class="j-tf">' + (s.v === '3' ? '<span>' + s.label + '</span>' : '') + jViewBtns(id)
     + '<select class="j-tfsel" id="jtf-' + id + s.suf + '" title="Unité de temps" onchange="jSetTf(\'' + id + '\',\'' + s.tf + '\',this.value)"><option value="">—</option>' + J_TFS.map(t => '<option value="' + t + '">' + t + '</option>').join('') + '</select>'
-    + '<button type="button" class="j-vbtn j-xbtn" id="jxt-' + id + s.suf + '" title="Afficher / masquer la checklist (ou clique sur l\'image)" onclick="jChkBtn(\'' + id + '\',' + si + ')">☑ Checklist <span id="jxn-' + id + s.suf + '"></span></button></div>'
-    + '<div class="j-main"><div class="img-wrap">'
-    + '<img id="img-' + key + '" src="' + BLANK + '" alt="' + s.label + '" style="min-height:120px;background:var(--surface);">'
-    + '<label class="img-upload-label" for="up-' + key + '"><div class="ipi">＋</div><div class="ipt">Image</div>'
-    + '<input id="up-' + key + '" type="file" accept="image/*" onchange="uploadImg(\'' + key + '\',this)"></label>'
+    + '<button type="button" class="j-vbtn j-xbtn" id="jxt-' + id + s.suf + '" title="Afficher / masquer la checklist" onclick="jChkBtn(\'' + id + '\',' + si + ')">☑ Checklist <span id="jxn-' + id + s.suf + '"></span></button></div>'
+    + '<div class="j-main"><div class="img-wrap"><img id="img-' + key + '" src="' + BLANK + '" alt="' + s.label + '" style="min-height:120px;background:var(--surface);">'
+    + '<label class="img-upload-label" for="up-' + key + '"><div class="ipi">＋</div><div class="ipt">Image</div><input id="up-' + key + '" type="file" accept="image/*" onchange="uploadImg(\'' + key + '\',this)"></label>'
     + '<button class="img-delete-btn" id="del-' + key + '" onclick="deleteImg(\'' + key + '\')">✕</button>'
     + '<button type="button" class="img-zoom-btn" title="Agrandir l\'image" onclick="var i=document.getElementById(\'img-' + key + '\');lbOpen(i.src,i.alt)">⤢</button></div>'
     + jChkPanel(id, si) + '</div>'
-    + '<div class="corr-ctl j-icrit">'
-    + '<div class="j-sec"><div class="j-sec-t">Structure actuelle</div><div class="j-idir">' + J_STRUCT.map(d => '<button class="corr-btn ' + d[0] + '" id="js-' + id + s.suf + '-' + d[0] + '" onclick="jSetStruct(\'' + id + '\',' + si + ',\'' + d[0] + '\')">' + d[1] + '</button>').join('') + '</div></div>'
-    + '<div class="j-sec"><div class="j-sec-t">Scénario</div><div class="j-idir">' + J_SCEN.map(d => '<button class="corr-btn ' + d[0] + '" id="jb-' + id + s.suf + '-' + d[0] + '" onclick="jSetDir(\'' + id + '\',' + si + ',\'' + d[0] + '\')">' + d[1] + '</button>').join('') + '</div></div>'
-    + '</div></div>';
+    + '<div class="corr-ctl j-icrit"><div class="j-sec"><div class="j-sec-t">Structure actuelle</div><div class="j-idir">' + J_STRUCT.map(d => '<button class="corr-btn ' + d[0] + '" id="js-' + id + s.suf + '-' + d[0] + '" onclick="jSetStruct(\'' + id + '\',' + si + ',\'' + d[0] + '\')">' + d[1] + '</button>').join('') + '</div></div>'
+    + '<div class="j-sec"><div class="j-sec-t">Scénario</div><div class="j-idir">' + J_SCEN.map(d => '<button class="corr-btn ' + d[0] + '" id="jb-' + id + s.suf + '-' + d[0] + '" onclick="jSetDir(\'' + id + '\',' + si + ',\'' + d[0] + '\')">' + d[1] + '</button>').join('') + '</div></div></div></div>';
 }
+
+const NCT_ROWS = [
+  {grp: '12 MOIS / 6 MOIS / 3 MOIS (MACRO)', key: 'm12', label: 'Structure 12M', opts: [['up','▲ Haussière'],['dn','▼ Baissière'],['bsl','✓ Prise BSL'],['ssl','✓ Prise SSL']]},
+  {grp: '12 MOIS / 6 MOIS / 3 MOIS (MACRO)', key: 'm6',  label: 'Structure 6M',  opts: [['up','▲ Haussière'],['dn','▼ Baissière'],['bsl','✓ Prise BSL'],['ssl','✓ Prise SSL']]},
+  {grp: '12 MOIS / 6 MOIS / 3 MOIS (MACRO)', key: 'm3',  label: 'Structure 3M',  opts: [['up','▲ Haussière'],['dn','▼ Baissière'],['bsl','✓ Prise BSL'],['ssl','✓ Prise SSL']]},
+  {grp: 'MONTHLY / WEEKLY (HTF)', key: 'mn', label: 'Monthly', opts: [['up','▲ Haussière'],['dn','▼ Baissière'],['bsl','✓ Prise BSL'],['ssl','✓ Prise SSL']]},
+  {grp: 'MONTHLY / WEEKLY (HTF)', key: 'wk', label: 'Weekly',  opts: [['up','▲ Haussière'],['dn','▼ Baissière'],['ret','↻ Retracement'],['prem','◆ Premium'],['disc','◆ Discount'],['vol_ok','Volume: ✓ Intéressant'],['vol_ko','✕ Pas intéressant']]},
+  {grp: 'DAILY / H4 (CONTEXTE)', key: 'd1', label: 'Daily', opts: [['up','▲ Haussière'],['dn','▼ Baissière'],['ret','↻ Retracement'],['prem','◆ Premium'],['disc','◆ Discount'],['vol_ok','Volume: ✓ Intéressant'],['vol_ko','✕ Pas intéressant'],['gamma','▣ Profil / Gamma']]},
+  {grp: 'DAILY / H4 (CONTEXTE)', key: 'h4', label: 'H4',    opts: [['up','▲ Haussière'],['dn','▼ Baissière'],['ret','↻ Retracement'],['prem','◆ Premium'],['disc','◆ Discount']]},
+  {grp: 'H1 / CONFIRMATION (EXÉCUTION)', key: 'h1',   label: 'H1',           opts: [['up','▲ Haussière'],['dn','▼ Baissière'],['ret','↻ Retracement'],['prem','◆ Premium'],['disc','◆ Discount']]},
+  {grp: 'H1 / CONFIRMATION (EXÉCUTION)', key: 'conf', label: 'Confirmation', opts: [['oui','✓ OUI'],['non','✕ NON']]}
+];
+
+function nctSummaryText(nct) {
+  nct = nct || {};
+  const parts = [];
+  const add = (k, lbl) => {
+    const v = nct[k] || {};
+    const sel = Object.keys(v).filter(x => v[x]);
+    if (!sel.length) return;
+    const labels = sel.map(x => {
+      const row = NCT_ROWS.find(r => r.key === k);
+      const opt = row && row.opts.find(o => o[0] === x);
+      return opt ? opt[1].replace(/^[▲▼↻◆✓✕▣]\s*/, '') : x;
+    });
+    parts.push(lbl + ' ' + labels.join(', '));
+  };
+  add('m12', '12M'); add('m6', '6M'); add('m3', '3M');
+  add('mn', 'Monthly'); add('wk', 'Weekly'); add('d1', 'Daily'); add('h4', 'H4'); add('h1', 'H1');
+  if (nct.conf && nct.conf.oui) parts.push('Confirmation OUI');
+  if (nct.conf && nct.conf.non) parts.push('Confirmation NON');
+  return parts.length ? parts.join(' · ') : 'Cochez les critères ci-dessus pour générer la note.';
+}
+
+function nctPanelHtml(id) {
+  const groups = [];
+  NCT_ROWS.forEach(r => {
+    let g = groups.find(x => x.name === r.grp);
+    if (!g) { g = {name: r.grp, rows: []}; groups.push(g); }
+    g.rows.push(r);
+  });
+  return '<div class="nct-wrap" id="nct-' + id + '">'
+    + '<div class="nct-head"><div><div class="nct-title">Notes &amp; Contexte Technique</div>'
+    + '<div class="nct-sub">Cochez les critères correspondants pour structurer la note de trade</div></div>'
+    + '<div class="nct-status"><span class="note-saved" id="jnsaved-' + id + '"></span><span>◎ Sauvegardé</span></div></div>'
+    + groups.map(g => '<div class="nct-group"><div class="nct-gtitle">' + g.name + '</div>'
+      + g.rows.map(r => '<div class="nct-row"><span class="nct-tf">' + r.label + '</span>'
+        + r.opts.map(o => '<button type="button" class="nct-btn ' + o[0] + '" id="nctb-' + id + '-' + r.key + '-' + o[0] + '" onclick="nctToggle(\'' + id + '\',\'' + r.key + '\',\'' + o[0] + '\')">' + o[1] + '</button>').join('')
+        + '</div>').join('') + '</div>').join('')
+    + '<div class="nct-gen"><div class="nct-gen-line"><span><b>Note générée :</b> <span id="nctgen-' + id + '"></span></span></div>'
+    + '<button type="button" class="nct-rem-toggle" onclick="nctToggleRem(\'' + id + '\')">＋ Ajouter des remarques libres...</button>'
+    + '<div class="nct-rem-box" id="nctrem-' + id + '">'
+    + '<textarea class="bilan-input" id="jnote-' + id + '" rows="4" placeholder="Remarques libres, invalidation, contexte complémentaire..." oninput="jNoteInput(\'' + id + '\',this)" onchange="jNoteFlush(\'' + id + '\')"></textarea>'
+    + '</div></div></div>';
+}
+
+function nctToggle(id, rowKey, optKey) {
+  const cur = (_J[id] && _J[id].nct) || {};
+  const row = Object.assign({}, cur[rowKey] || {});
+  row[optKey] = !row[optKey];
+  const nextNct = Object.assign({}, cur, {[rowKey]: row});
+  jPut(id, {nct: nextNct});
+}
+
+function nctToggleRem(id) {
+  const box = document.getElementById('nctrem-' + id);
+  if (box) box.classList.toggle('open');
+}
+
 function jCard(id) {
   const e = _J[id], r = jRange(e.m);
   return '<div class="corr-slot j-slot" id="jc-' + id + '">'
     + '<div class="j-pair">' + J_SLOTS.map((s, si) => jSlot(id, si)).join('') + '</div>'
-    + '<div class="j-notes"><div class="j-notes-title">Notes<button type="button" class="j-vbtn" title="Insérer le modèle Weekly / Daily / H4" onclick="jNoteTemplate(\'' + id + '\')">↺ Modèle</button><span class="note-saved" id="jnsaved-' + id + '"></span></div>'
-    + '<textarea class="bilan-input" id="jnote-' + id + '" rows="5" placeholder="Pourquoi prendre un trade ici ? Éléments qui justifient l\'analyse, raisons de la prise de position..." oninput="jNoteInput(\'' + id + '\',this)" onchange="jNoteFlush(\'' + id + '\')"></textarea>'
-    + '</div>'
+    + nctPanelHtml(id)
     + '<div class="corr-ctl">'
     + '<button class="j-watch" id="jw-' + id + '" onclick="jWatch(\'' + id + '\')" title="Ajouter ou retirer de la page Trades à surveiller">☆ Trade à surveiller</button>'
     + '<span class="j-res" id="jr-' + id + '"><span class="corr-reslab">Résultat</span>' + J_RES.map(r => '<button class="j-resbtn ' + r[0] + '" id="jrb-' + id + '-' + r[0] + '" onclick="jSetResult(\'' + id + '\',\'' + r[0] + '\')">' + r[1] + '</button>').join('')
@@ -2282,7 +1672,38 @@ function jApply(id) {
   }
   const nt = document.getElementById('jnote-' + id);
   if (nt && document.activeElement !== nt) nt.value = e.note || '';
+  const nct = e.nct || {};
+  NCT_ROWS.forEach(r => {
+    const rv = nct[r.key] || {};
+    r.opts.forEach(o => {
+      const btn = document.getElementById('nctb-' + id + '-' + r.key + '-' + o[0]);
+      if (btn) btn.classList.toggle('on', !!rv[o[0]]);
+    });
+  });
+  const genEl = document.getElementById('nctgen-' + id);
+  if (genEl) genEl.textContent = nctSummaryText(nct);
   jSyncShow(id);
+
+  // Sync Checklist Pro + boutons binaires rapides
+  const nchk = e.note_chk || {};
+  let nchkDone = 0;
+  J_NOTE_CHECKLIST.forEach(it => {
+    const on = !!nchk[it.id];
+    if (on) nchkDone++;
+    const btn = document.getElementById('jnchk-' + id + '-' + it.id);
+    const box = document.getElementById('jnbox-' + id + '-' + it.id);
+    if (btn) btn.classList.toggle('on', on);
+    if (box) box.textContent = on ? '✓' : '';
+  });
+  const cntEl = document.getElementById('jnchk-cnt-' + id);
+  if (cntEl) cntEl.textContent = nchkDone + '/' + J_NOTE_CHECKLIST.length;
+  [['bias',['haussier','baissier']],['fibo',['premium','discount']],['vol',['ok','cross']]].forEach(([f, vals]) => {
+    vals.forEach(val => {
+      const b = document.getElementById('jnq-' + id + '-' + f + '-' + val);
+      if (b) b.classList.toggle('on', nchk[f] === val);
+    });
+  });
+
   const wb = document.getElementById('jw-' + id);
   if (wb) { wb.classList.toggle('on', !!e.watch); wb.textContent = (e.watch ? '★' : '☆') + ' Trade à surveiller'; }
   const rs = document.getElementById('jr-' + id);
@@ -2297,13 +1718,14 @@ function jApply(id) {
   J_SLOTS.forEach(sl => J_STRUCT.forEach(x => document.getElementById('js-' + id + sl.suf + '-' + x[0]).classList.toggle('on', e[sl.sk] === x[0])));
   J_SLOTS.forEach(sl => {
     const b = id + sl.suf, xv = e[sl.xk] || {};
-    J_CHK_FIELDS.forEach(f => f[1].forEach(v => { const el = document.getElementById('jx-' + b + '-' + f[0] + '-' + v); if (el) el.classList.toggle('on', xv[f[0]] === v); }));
+    J_CHK_FIELDS.forEach(f => f[1].forEach(val => { const el = document.getElementById('jx-' + b + '-' + f[0] + '-' + val); if (el) el.classList.toggle('on', xv[f[0]] === val); }));
     const nDone = (xv.struct ? 1 : 0) + (xv.fib ? 1 : 0) + (J_CHK_ZONES.some(z => xv[z[0]] === 'on') ? 1 : 0) + (xv.liq ? 1 : 0) + (xv.conf ? 1 : 0) + (xv.real ? 1 : 0);
     const cnt = document.getElementById('jxn-' + b); if (cnt) cnt.textContent = nDone ? '· ' + nDone + '/6' : '';
     const px = document.getElementById('jchk-' + b); if (px) px.classList.toggle('open', _jChkOpen.has(b));
     const bt = document.getElementById('jxt-' + b); if (bt) bt.classList.toggle('on', _jChkOpen.has(b));
   });
 }
+
 function jRenderPair(mId, pId) {
   const el = document.getElementById('jl-' + mId + '-' + pId); if (!el) return;
   Object.keys(_jNoteTimers).forEach(jNoteFlush);
@@ -2314,27 +1736,24 @@ function jRenderPair(mId, pId) {
 function jPut(id, patch) {
   const cur = _J[id] || {}, next = Object.assign({}, cur, patch);
   J_SLOTS.forEach(sl => { [sl.ck, sl.xk].forEach(k => { if (patch[k]) next[k] = Object.assign({}, cur[k] || {}, patch[k]); }); });
+  if (patch.note_chk) next.note_chk = Object.assign({}, cur.note_chk || {}, patch.note_chk);
   _J[id] = next; jApply(id); wRefresh();
   const pr = jCol().doc(id).set(patch, {merge: true});
   pr.catch(corrErr('image'));
   return pr;
 }
-const _jNoteTimers = {}, _jSt = {}, _jSeq = {}, _jSyncT = {};
-const _jUnsynced = new Set();
+
+const _jNoteTimers = {}, _jSt = {}, _jSeq = {}, _jSyncT = {}, _jUnsynced = new Set();
 let _syncPending = false, _pillT = null;
 function jSyncShow(id) {
   const el = document.getElementById('jnsaved-' + id); if (!el) return;
-  const x = _jSt[id];
-  if (!x) { el.textContent = ''; el.className = 'note-saved'; return; }
-  const T = {dirty: 'Modification pas encore envoyée…', saving: 'Envoi vers Firebase…',
-    wait: '⚠ En attente de Firebase — pas encore synchronisé', ok: '✓ Enregistré sur Firebase',
-    err: '⚠ Refusé par Firebase : ' + (x.err && x.err.message ? x.err.message : x.err)};
+  const x = _jSt[id]; if (!x) { el.textContent = ''; el.className = 'note-saved'; return; }
+  const T = {dirty: 'Modification pas encore envoyée…', saving: 'Envoi vers Firebase…', wait: '⚠ En attente de Firebase — pas encore synchronisé', ok: '✓ Enregistré sur Firebase', err: '⚠ Refusé par Firebase : ' + (x.err && x.err.message ? x.err.message : x.err)};
   el.textContent = T[x.st]; el.className = 'note-saved show ' + x.st;
 }
 function jSync(id, st, err) {
   clearTimeout(_jSyncT[id]);
-  if (!st) { delete _jSt[id]; _jUnsynced.delete(id); }
-  else { _jSt[id] = {st: st, err: err}; if (st === 'ok') _jUnsynced.delete(id); else _jUnsynced.add(id); }
+  if (!st) { delete _jSt[id]; _jUnsynced.delete(id); } else { _jSt[id] = {st: st, err: err}; if (st === 'ok') _jUnsynced.delete(id); else _jUnsynced.add(id); }
   jSyncShow(id);
   if (st === 'saving') _jSyncT[id] = setTimeout(() => jSync(id, 'wait'), 4000);
 }
@@ -2342,60 +1761,35 @@ function jNoteFlush(id) {
   clearTimeout(_jNoteTimers[id]); delete _jNoteTimers[id];
   const ta = document.getElementById('jnote-' + id); if (!ta || !_J[id]) return;
   if ((_J[id].note || '') === ta.value) { const x = _jSt[id]; if (x && x.st === 'dirty') jSync(id, null); return; }
-  const n = _jSeq[id] = (_jSeq[id] || 0) + 1;
-  jSync(id, 'saving');
-  jPut(id, {note: ta.value}).then(
-    () => { if (_jSeq[id] === n) jSync(id, 'ok'); },
-    e => { if (_jSeq[id] === n) jSync(id, 'err', e); });
+  const n = _jSeq[id] = (_jSeq[id] || 0) + 1; jSync(id, 'saving');
+  jPut(id, {note: ta.value}).then(() => { if (_jSeq[id] === n) jSync(id, 'ok'); }, e => { if (_jSeq[id] === n) jSync(id, 'err', e); });
 }
-// Modèle de notes : pré-rempli dans chaque nouvelle analyse, à modifier librement (bouton « ↺ Modèle » pour l'insérer dans une analyse existante)
 const J_NOTE_TEMPLATE = 'Weekly : Baissier / Haussier ; Fibo : Premium / Discount ; Volume : ✅ ❌ Pas intéressant\n\nDaily : Baissier / Haussier ; Fibo : Premium / Discount ; Volume : ✅ ❌ Pas intéressant\n\nH4 : Baissier / Haussier ; Fibo : Premium / Discount ; Volume : ✅ ❌ Pas intéressant';
-function jNoteTemplate(id) {
-  const ta = document.getElementById('jnote-' + id); if (!ta) return;
-  ta.value = ta.value.trim() ? J_NOTE_TEMPLATE + '\n\n' + ta.value : J_NOTE_TEMPLATE;
-  jNoteInput(id);
-}
-function jNoteInput(id) {
-  clearTimeout(_jNoteTimers[id]);
-  jSync(id, 'dirty');
-  _jNoteTimers[id] = setTimeout(() => jNoteFlush(id), 800);
-}
+function jNoteTemplate(id) { const ta = document.getElementById('jnote-' + id); if (!ta) return; ta.value = ta.value.trim() ? J_NOTE_TEMPLATE + '\n\n' + ta.value : J_NOTE_TEMPLATE; jNoteInput(id); }
+function jNoteInput(id) { clearTimeout(_jNoteTimers[id]); jSync(id, 'dirty'); _jNoteTimers[id] = setTimeout(() => jNoteFlush(id), 800); }
 function jSyncPill(pending) {
-  _syncPending = pending;
-  let p = document.getElementById('sync-pill');
-  if (!p) { p = document.createElement('div'); p.id = 'sync-pill'; document.body.appendChild(p); }
-  clearTimeout(_pillT);
-  if (!pending) { p.className = ''; return; }
+  _syncPending = pending; let p = document.getElementById('sync-pill'); if (!p) { p = document.createElement('div'); p.id = 'sync-pill'; document.body.appendChild(p); }
+  clearTimeout(_pillT); if (!pending) { p.className = ''; return; }
   p.textContent = '⏳ Synchronisation avec Firebase…'; p.className = 'show';
   _pillT = setTimeout(() => { p.textContent = '⚠ Des modifications ne sont pas encore arrivées sur Firebase (connexion coupée ?)'; p.className = 'show warn'; }, 6000);
 }
-window.addEventListener('beforeunload', e => {
-  Object.keys(_jNoteTimers).forEach(jNoteFlush);
-  if (_jUnsynced.size || _syncPending || _imgPending) { e.preventDefault(); e.returnValue = ''; }
-});
+window.addEventListener('beforeunload', e => { Object.keys(_jNoteTimers).forEach(jNoteFlush); if (_jUnsynced.size || _syncPending || _imgPending) { e.preventDefault(); e.returnValue = ''; } });
 document.addEventListener('visibilitychange', () => { if (document.hidden) Object.keys(_jNoteTimers).forEach(jNoteFlush); });
 function jSetStruct(id, si, v) { const k = J_SLOTS[si].sk, p = {}; p[k] = (_J[id] && _J[id][k] === v) ? '' : v; jPut(id, p); }
 function jSetDir(id, si, dir) { const k = J_SLOTS[si].dk, p = {}; p[k] = (_J[id] && _J[id][k] === dir) ? '' : dir; jPut(id, p); }
 function jToggle(id, si, k) { const ck = J_SLOTS[si].ck, on = !!(_J[id] && _J[id][ck] && _J[id][ck][k]), c = {}, p = {}; c[k] = !on; p[ck] = c; jPut(id, p); }
-function jSetDate(id, v) {
-  if (!v) return;
-  jPut(id, {date: v}); jRenderPair(_J[id].m, _J[id].pair);
-}
+function jSetDate(id, v) { if (!v) return; jPut(id, {date: v}); jRenderPair(_J[id].m, _J[id].pair); }
 function jDel(id) {
   if (!confirm('Supprimer cette analyse (image, informations et notes) ?')) return;
   const e = _J[id]; jKeys(id).forEach(k => deleteImg(k)); delete _J[id]; delete _jSt[id]; _jUnsynced.delete(id); wRefresh();
-  jCol().doc(id).delete().catch(corrErr('image'));
-  if (e) jRenderPair(e.m, e.pair);
+  jCol().doc(id).delete().catch(corrErr('image')); if (e) jRenderPair(e.m, e.pair);
 }
 function jAdd(mId, pId) {
   const dEl = document.getElementById('jd-' + mId + '-' + pId), date = dEl && dEl.value;
   if (!date) { corrToast('Renseigne d\'abord la date des images.'); return; }
-  const ref = jCol().doc(), data = {m: mId, pair: pId, date: date, view: 'act', dir: '', crit: {}, note: J_NOTE_TEMPLATE, ts: Date.now()};
-  _J[ref.id] = data;
-  ref.set(data).catch(corrErr('image'));
-  jRenderPair(mId, pId);
-  const card = document.getElementById('jc-' + ref.id);
-  if (card) card.scrollIntoView({behavior: 'smooth', block: 'center'});
+  const ref = jCol().doc(), data = {m: mId, pair: pId, date: date, view: 'act', dir: '', crit: {}, note_chk: {}, note: J_NOTE_TEMPLATE, ts: Date.now()};
+  _J[ref.id] = data; ref.set(data).catch(corrErr('image')); jRenderPair(mId, pId);
+  const card = document.getElementById('jc-' + ref.id); if (card) card.scrollIntoView({behavior: 'smooth', block: 'center'});
 }
 function jListen() {
   jCol().onSnapshot({includeMetadataChanges: true}, sn => {
@@ -2420,75 +1814,61 @@ document.addEventListener('DOMContentLoaded', jListen);
 const _W = {period: 'all', pair: 'all', tf: 'all'};
 const W_PERIODS = [['all', 'Tout'], ['week', 'Cette semaine'], ['lastweek', 'Semaine dernière'], ['month', 'Ce mois']];
 function _wEsc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c])); }
-function _wPair(pId) {
-  for (const d of DEVISES) { const p = d.pairs.find(x => x.id === pId); if (p) return {dev: d, pair: p}; }
-  return null;
-}
+function _wPair(pId) { for (const d of DEVISES) { const p = d.pairs.find(x => x.id === pId); if (p) return {dev: d, pair: p}; } return null; }
 function _wRange(per) {
-  const n = new Date(), mon = new Date(n.getFullYear(), n.getMonth(), n.getDate() - ((n.getDay() + 6) % 7));
-  const add = (d, k) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + k);
+  const n = new Date(), mon = new Date(n.getFullYear(), n.getMonth(), n.getDate() - ((n.getDay() + 6) % 7)), add = (d, k) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + k);
   if (per === 'week') return [corrFmt(mon), corrFmt(add(mon, 6))];
   if (per === 'lastweek') return [corrFmt(add(mon, -7)), corrFmt(add(mon, -1))];
   if (per === 'month') return [corrFmt(new Date(n.getFullYear(), n.getMonth(), 1)), corrFmt(new Date(n.getFullYear(), n.getMonth() + 1, 0))];
   return null;
 }
-function _wItems() {
-  return Object.keys(_J).filter(id => _J[id] && _J[id].watch).map(id => Object.assign({id: id}, _J[id]))
-    .sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.ts || 0) - (a.ts || 0));
-}
+function _wItems() { return Object.keys(_J).filter(id => _J[id] && _J[id].watch).map(id => Object.assign({id: id}, _J[id])).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.ts || 0) - (a.ts || 0)); }
 function _wTf(e) { return e[jShownSlot(e.id).tf]; }
-function _wFilter(items) {
-  const rg = _wRange(_W.period);
-  return items.filter(e => (!rg || ((e.date || '') >= rg[0] && (e.date || '') <= rg[1]))
-    && (_W.pair === 'all' || e.pair === _W.pair)
-    && (_W.tf === 'all' || _wTf(e) === _W.tf));
-}
-function _wRow(label, key, opts) {
-  return '<div class="w-frow"><span class="corr-reslab">' + label + '</span>'
-    + opts.map(o => '<button class="w-fbtn' + (_W[key] === o[0] ? ' on' : '') + '" onclick="wSetF(\'' + key + '\',\'' + o[0] + '\')">' + _wEsc(o[1]) + '</button>').join('') + '</div>';
-}
+function _wFilter(items) { const rg = _wRange(_W.period); return items.filter(e => (!rg || ((e.date || '') >= rg[0] && (e.date || '') <= rg[1])) && (_W.pair === 'all' || e.pair === _W.pair) && (_W.tf === 'all' || _wTf(e) === _W.tf)); }
+function _wRow(label, key, opts) { return '<div class="w-frow"><span class="corr-reslab">' + label + '</span>' + opts.map(o => '<button class="w-fbtn' + (_W[key] === o[0] ? ' on' : '') + '" onclick="wSetF(\'' + key + '\',\'' + o[0] + '\')">' + _wEsc(o[1]) + '</button>').join('') + '</div>'; }
+
 function wCard(e) {
   const pp = _wPair(e.pair), lab = pp ? pp.pair.label : e.pair, dot = pp ? pp.pair.dot : '';
   const dt = e.date ? new Date(e.date + 'T00:00:00').toLocaleDateString('fr-FR', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}) : '';
-  const note = (e.note || '').trim();
-  const rr = J_RES.find(x => x[0] === e.result);
+  const note = (e.note || '').trim(), nctSum = e.nct ? nctSummaryText(e.nct) : '', rr = J_RES.find(x => x[0] === e.result);
   const resBtns = '<div class="j-res" style="display:inline-flex;margin-right:auto"><span class="corr-reslab">Résultat</span>' + J_RES.map(r => '<button class="j-resbtn ' + r[0] + (e.result === r[0] ? ' on' : '') + '" onclick="jSetResult(\'' + e.id + '\',\'' + r[0] + '\')">' + r[1] + '</button>').join('') + '</div>';
   const slots = [jShownSlot(e.id)].map(s => {
-    const key = 'jimg-' + e.id + s.suf, tf = e[s.tf], cr = e[s.ck] || {};
-    const dr = J_DIRS.find(x => x[0] === e[s.dk]);
-    const stc = J_STRUCT.find(x => x[0] === e[s.sk]);
+    const key = 'jimg-' + e.id + s.suf, tf = e[s.tf], cr = e[s.ck] || {}, dr = J_DIRS.find(x => x[0] === e[s.dk]), stc = J_STRUCT.find(x => x[0] === e[s.sk]);
     const chips = (stc ? '<span class="w-dir ' + stc[0] + '">' + stc[1] + '</span>' : '') + (dr ? '<span class="w-dir ' + dr[0] + '">' + dr[1] + '</span>' : '') + J_CRIT.filter(c => cr[c[0]]).map(c => '<span class="w-chip">' + c[1] + '</span>').join('') || '<span class="w-none">Aucun critère</span>';
-    return '<div class="j-img ' + s.cls + '"><div class="j-tf">' + s.label + (tf ? '<span class="w-tf">' + tf + '</span>' : '') + '</div>'
-      + '<div class="img-wrap">' + (_imgUrlCache[key] ? '<img class="has-img" data-wk="' + key + '" alt="' + s.label + '">' : '<div class="w-noimg">Pas d\'image</div>') + '</div>'
-      + '<div class="w-crit">' + chips + '</div></div>';
+    return '<div class="j-img ' + s.cls + '"><div class="j-tf">' + s.label + (tf ? '<span class="w-tf">' + tf + '</span>' : '') + '</div><div class="img-wrap">' + (_imgUrlCache[key] ? '<img class="has-img" data-wk="' + key + '" alt="' + s.label + '">' : '<div class="w-noimg">Pas d\'image</div>') + '</div><div class="w-crit">' + chips + '</div></div>';
   }).join('');
+
+  // Rappel des points cochés et boutons rapides dans Trades à surveiller
+  const nchk = e.note_chk || {};
+  const quickBadges = [];
+  if (nchk.bias) quickBadges.push('Biais : ' + (nchk.bias === 'haussier' ? '▲ Haussier' : '▼ Baissier'));
+  if (nchk.fibo) quickBadges.push('Fibo : ' + (nchk.fibo === 'premium' ? 'Premium' : 'Discount'));
+  if (nchk.vol) quickBadges.push('Volume : ' + (nchk.vol === 'ok' ? '✓ OK' : '✕ Cross'));
+  const checkedLabels = J_NOTE_CHECKLIST.filter(it => nchk[it.id]).map(it => '✓ ' + it.label);
+  const allChk = quickBadges.concat(checkedLabels);
+  const chkChips = allChk.length ? '<div class="w-crit" style="padding:0 0 10px;border:none;">' + allChk.map(l => '<span class="w-chip">' + _wEsc(l) + '</span>').join('') + '</div>' : '';
+
   return '<div class="corr-slot w-card" id="wc-' + e.id + '">'
-    + '<div class="w-head"><span class="w-pair"><div class="pdot ' + dot + '"></div>' + _wEsc(lab) + '</span>'
-    + '<span class="w-date">' + _wEsc(dt) + '</span>' + (rr ? '<span class="w-res ' + rr[0] + '">' + rr[1] + '</span>' : '')
-    + (e.r_mult != null && e.r_mult !== '' ? '<span class="w-chip" style="border-color:var(--teal2);background:rgba(14,165,233,0.18);">' + (Number(e.r_mult) >= 0 ? '+' : '') + Number(e.r_mult).toFixed(1) + 'R</span>' : '')
-    + (e.emo ? '<span class="w-chip">' + _wEsc(e.emo) + '</span>' : '') + '</div>'
+    + '<div class="w-head"><span class="w-pair"><div class="pdot ' + dot + '"></div>' + _wEsc(lab) + '</span><span class="w-date">' + _wEsc(dt) + '</span>' + (rr ? '<span class="w-res ' + rr[0] + '">' + rr[1] + '</span>' : '')
+    + (e.r_mult != null && e.r_mult !== '' ? '<span class="w-chip" style="border-color:var(--teal2);background:rgba(14,165,233,0.18);">' + (Number(e.r_mult) >= 0 ? '+' : '') + Number(e.r_mult).toFixed(1) + 'R</span>' : '') + (e.emo ? '<span class="w-chip">' + _wEsc(e.emo) + '</span>' : '') + '</div>'
     + '<div class="j-pair">' + slots + '</div>'
-    + '<div class="w-note"><div class="j-notes-title">Notes</div>' + (note ? '<div class="w-note-text">' + _wEsc(note) + '</div>' : '<div class="w-none">Aucune note</div>') + '</div>'
-    + '<div class="w-foot">' + resBtns + '<button class="w-act" onclick="wGoto(\'' + e.id + '\')">Voir dans la session</button>'
-    + '<button class="w-act rm" onclick="wUnwatch(\'' + e.id + '\')">Retirer de la surveillance</button></div></div>';
+    + '<div class="w-note"><div class="j-notes-title">Notes</div>' + chkChips + (note ? '<div class="w-note-text">' + _wEsc(note) + '</div>' : '<div class="w-none">Aucune note</div>') + '</div>'
+    + '<div class="w-foot">' + resBtns + '<button class="w-act" onclick="wGoto(\'' + e.id + '\')">Voir dans la session</button><button class="w-act rm" onclick="wUnwatch(\'' + e.id + '\')">Retirer de la surveillance</button></div></div>';
 }
+
 function wRender() {
   const all = _wItems(), cnt = document.getElementById('watch-count');
   if (cnt) { cnt.textContent = all.length; cnt.style.display = all.length ? '' : 'none'; }
   const page = document.getElementById('page-watch'), box = document.getElementById('watch-body');
   if (!page || !box || !page.classList.contains('active')) return;
-  const pairs = Array.from(new Set(all.map(e => e.pair)));
-  const tfs = J_TFS.filter(t => all.some(e => _wTf(e) === t));
+  const pairs = Array.from(new Set(all.map(e => e.pair))), tfs = J_TFS.filter(t => all.some(e => _wTf(e) === t));
   if (_W.pair !== 'all' && pairs.indexOf(_W.pair) < 0) _W.pair = 'all';
   if (_W.tf !== 'all' && tfs.indexOf(_W.tf) < 0) _W.tf = 'all';
   let h;
-  if (!all.length) {
-    h = '<div class="corr-empty">Aucun trade à surveiller pour l\'instant.<br>Dans une session, clique sur « ☆ Trade à surveiller » sur une analyse pour l\'ajouter ici.</div>';
-  } else {
+  if (!all.length) h = '<div class="corr-empty">Aucun trade à surveiller pour l\'instant.<br>Dans une session, clique sur « ☆ Trade à surveiller » sur une analyse pour l\'ajouter ici.</div>';
+  else {
     const list = _wFilter(all);
-    h = wStatsHtml(all) + '<div class="w-filters">' + _wRow('Période', 'period', W_PERIODS)
-      + _wRow('Paire', 'pair', [['all', 'Toutes']].concat(pairs.map(p => { const x = _wPair(p); return [p, x ? x.pair.label : p]; })))
-      + (tfs.length ? _wRow('Unité de temps', 'tf', [['all', 'Toutes']].concat(tfs.map(t => [t, t]))) : '') + '</div>'
+    h = wStatsHtml(all) + '<div class="w-filters">' + _wRow('Période', 'period', W_PERIODS) + _wRow('Paire', 'pair', [['all', 'Toutes']].concat(pairs.map(p => { const x = _wPair(p); return [p, x ? x.pair.label : p]; }))) + (tfs.length ? _wRow('Unité de temps', 'tf', [['all', 'Toutes']].concat(tfs.map(t => [t, t]))) : '') + '</div>'
       + '<div class="w-total">' + list.length + ' trade' + (list.length > 1 ? 's' : '') + (list.length !== all.length ? ' sur ' + all.length : '') + ' à surveiller</div>'
       + (list.length ? '<div class="w-list">' + list.map(wCard).join('') + '</div>' : '<div class="corr-empty">Aucun trade ne correspond à ces filtres.</div>');
   }
@@ -2496,33 +1876,26 @@ function wRender() {
   box.querySelectorAll('img[data-wk]').forEach(i => { i.src = _imgUrlCache[i.dataset.wk]; lbAttach(i); });
 }
 
-// ── Statistiques par paire : trois combinaisons suivies (trades surveillés dont le résultat est renseigné) ──
-const W_MIN = 3;
-const W_COMBOS = [
-  ['structure', 'zone_poi', 'liquidite', 'session'],
-  ['structure', 'ote', 'liquidite', 'session'],
-  ['structure', 'fvg', 'liquidite', 'session']
-];
+const W_MIN = 3, W_COMBOS = [['structure', 'zone_poi', 'liquidite', 'session'],['structure', 'ote', 'liquidite', 'session'],['structure', 'fvg', 'liquidite', 'session']];
 function _wCrits(e) {
   const out = new Set();
   J_SLOTS.forEach(sl => {
-    const st = e[sl.sk];
-    const xk = e[sl.xk] || {};
-    const ck = e[sl.ck] || {};
-
-    if (['haussier', 'baissier', 'retracement'].includes(st) || xk.struct || ck.structure) {
-      out.add('structure');
-    }
+    const st = e[sl.sk], xk = e[sl.xk] || {}, ck = e[sl.ck] || {};
+    if (['haussier', 'baissier', 'retracement'].includes(st) || xk.struct || ck.structure) out.add('structure');
     if (xk.fib || ck.fib) out.add('fib');
     if (xk.fib === 'premium' || xk.fib === 'discount' || ck.ote) out.add('ote');
     if (xk.fvg === 'on' || ck.fvg) out.add('fvg');
-    if (xk.poi === 'on' || xk.ob === 'on' || xk.eng === 'on' || xk.inside === 'on' || ck.zone_poi) {
-      out.add('zone_poi');
-    }
+    if (xk.poi === 'on' || xk.ob === 'on' || xk.eng === 'on' || xk.inside === 'on' || ck.zone_poi) out.add('zone_poi');
     if (xk.liq === 'oui' || ck.liquidite) out.add('liquidite');
     if (xk.conf || ck.confirmation) out.add('confirmation');
     if (ck.session) out.add('session');
   });
+  const nct = e.nct || {};
+  if (['m12','m6','m3','mn','wk','d1','h4','h1'].some(k => nct[k] && (nct[k].up || nct[k].dn || nct[k].ret))) out.add('structure');
+  if (['wk','d1','h4','h1'].some(k => nct[k] && (nct[k].prem || nct[k].disc))) { out.add('fib'); out.add('ote'); }
+  if (['m12','m6','m3','mn'].some(k => nct[k] && (nct[k].bsl || nct[k].ssl))) out.add('liquidite');
+  if (nct.d1 && nct.d1.gamma) out.add('zone_poi');
+  if (nct.conf && nct.conf.oui) out.add('confirmation');
   return Array.from(out);
 }
 function _wCl(k) { if (k === 'structure') return 'Structure'; const c = J_CRIT.find(x => x[0] === k); return c ? (k === 'fib' ? 'Fibonacci' : c[1]) : k; }
@@ -2537,8 +1910,7 @@ function wStats(items) {
   items.forEach(e => {
     if (e.result !== 'win' && e.result !== 'loss' && e.result !== 'be') return;
     const P = R[e.pair] || (R[e.pair] = {pair: e.pair, tot: {n: 0, w: 0, l: 0, b: 0}, combos: W_COMBOS.map(k => ({keys: k, n: 0, w: 0, l: 0, b: 0}))});
-    _wAdd(P.tot, e.result);
-    const ks = _wCrits(e);
+    _wAdd(P.tot, e.result); const ks = _wCrits(e);
     P.combos.forEach(c => { if (c.keys.every(k => ks.indexOf(k) > -1)) _wAdd(c, e.result); });
   });
   Object.keys(R).forEach(id => { _wFin(R[id].tot); R[id].combos.forEach(_wFin); });
@@ -2546,40 +1918,25 @@ function wStats(items) {
 }
 function _wLine(cls, html) { return '<div class="w-reco ' + cls + '">' + html + '</div>'; }
 function _wPairStat(P, lab) {
-  const t = P.tot, base = t.rate;
-  const elig = P.combos.filter(c => c.dec >= W_MIN).sort(_wCmp);
-  const best = elig.find(c => base == null || c.rate > base);
-  const bad = elig.slice().reverse().find(c => c !== best && c.rate < 0.5 && c.rate < base);
+  const t = P.tot, base = t.rate, elig = P.combos.filter(c => c.dec >= W_MIN).sort(_wCmp);
+  const best = elig.find(c => base == null || c.rate > base), bad = elig.slice().reverse().find(c => c !== best && c.rate < 0.5 && c.rate < base);
   const desc = c => '<b>' + _wEsc(_wName(c.keys)) + '</b> — ' + _wPct(c.rate) + ' de réussite sur ' + c.dec + ' trade' + (c.dec > 1 ? 's' : '') + ' <span class="w-rel">fiabilité ' + _wRel(c.dec) + '</span>';
   let lines;
   if (!elig.length) lines = _wLine('info', 'Pas encore assez de trades pour recommander une combinaison sur cette paire (minimum ' + W_MIN + ' trades gagnants ou perdants par combinaison).');
-  else lines = (best ? _wLine('ok', '✅ À privilégier sur ' + _wEsc(lab) + ' : ' + desc(best)) : _wLine('info', 'Aucune des trois combinaisons ne se démarque encore au-dessus de ta moyenne sur cette paire (' + _wPct(base) + ').'))
-    + (bad ? _wLine('bad', '⚠ À revoir : ' + desc(bad)) : '');
+  else lines = (best ? _wLine('ok', '✅ À privilégier sur ' + _wEsc(lab) + ' : ' + desc(best)) : _wLine('info', 'Aucune des trois combinaisons ne se démarque encore au-dessus de ta moyenne sur cette paire (' + _wPct(base) + ').')) + (bad ? _wLine('bad', '⚠ À revoir : ' + desc(bad)) : '');
   const rows = P.combos.map((c, i) => '<tr><td>' + (i + 1) + '. ' + _wEsc(_wName(c.keys)) + '</td><td>' + c.n + '</td><td>' + c.w + '</td><td>' + c.l + '</td><td>' + c.b + '</td><td>' + (c.rate == null ? '—' : _wPct(c.rate)) + '</td><td>' + (c.dec >= W_MIN ? _wRel(c.dec) : c.dec ? 'à confirmer' : '—') + '</td></tr>').join('');
-  return '<div class="w-pstat"><div class="w-pstat-head"><span class="w-pair"><div class="pdot ' + (P.dot || '') + '"></div>' + _wEsc(lab) + '</span>'
-    + '<span class="w-pstat-nums">' + t.n + ' trade' + (t.n > 1 ? 's' : '') + ' clôturé' + (t.n > 1 ? 's' : '') + ' · ' + (base == null ? '—' : _wPct(base) + ' de réussite') + ' · ' + t.w + ' G / ' + t.l + ' P / ' + t.b + ' BE</span></div>'
-    + lines
-    + '<div style="overflow-x:auto"><table class="w-table"><tr><th>Combinaison</th><th>Trades</th><th>G</th><th>P</th><th>BE</th><th>Réussite</th><th>Fiabilité</th></tr>' + rows + '</table></div></div>';
+  return '<div class="w-pstat"><div class="w-pstat-head"><span class="w-pair"><div class="pdot ' + (P.dot || '') + '"></div>' + _wEsc(lab) + '</span><span class="w-pstat-nums">' + t.n + ' trade' + (t.n > 1 ? 's' : '') + ' clôturé' + (t.n > 1 ? 's' : '') + ' · ' + (base == null ? '—' : _wPct(base) + ' de réussite') + ' · ' + t.w + ' G / ' + t.l + ' P / ' + t.b + ' BE</span></div>' + lines + '<div style="overflow-x:auto"><table class="w-table"><tr><th>Combinaison</th><th>Trades</th><th>G</th><th>P</th><th>BE</th><th>Réussite</th><th>Fiabilité</th></tr>' + rows + '</table></div></div>';
 }
 function wStatsHtml(items) {
-  const R = wStats(items);
-  let ids = Object.keys(R).sort((a, b) => R[b].tot.n - R[a].tot.n);
-  if (_W.pair !== 'all') ids = ids.filter(p => p === _W.pair);
+  const R = wStats(items); let ids = Object.keys(R).sort((a, b) => R[b].tot.n - R[a].tot.n); if (_W.pair !== 'all') ids = ids.filter(p => p === _W.pair);
   const _closedR = items.filter(e => e.r_mult != null && e.r_mult !== '' && !isNaN(Number(e.r_mult)));
-  const _sumR = _closedR.reduce((s, e) => s + Number(e.r_mult), 0);
-  const _avgR = _closedR.length ? (_sumR / _closedR.length) : null;
+  const _sumR = _closedR.reduce((s, e) => s + Number(e.r_mult), 0), _avgR = _closedR.length ? (_sumR / _closedR.length) : null;
   let h = '<div class="w-stats"><div class="j-notes-title">Statistiques et recommandations par paire'
     + (_avgR !== null ? ' <span style="color:var(--teal2);font-size:0.68rem;">· Total: ' + (_sumR >= 0 ? '+' : '') + _sumR.toFixed(1) + 'R (moy. ' + (_avgR >= 0 ? '+' : '') + _avgR.toFixed(2) + 'R)</span>' : '')
-    + '<span style="margin-left:auto;display:inline-flex;gap:6px;">'
-    + '<button type="button" class="j-vbtn" onclick="wExportJSON()">⬇ Export JSON</button>'
-    + '<label class="j-vbtn" style="cursor:pointer;">⬆ Import JSON<input type="file" accept="application/json" style="display:none" onchange="wImportJSON(this)"></label>'
-    + '</span></div>'
-    + '<div class="w-stats-sub">Trois combinaisons suivies, calculées sur tes trades surveillés dont le résultat est renseigné (Gagnant / Perdant / Break-even). Les critères d\'une analyse sont regroupés : un trade compte dans une combinaison s\'il les a tous cochés. Recommandation à partir de ' + W_MIN + ' trades gagnants ou perdants par combinaison.</div>';
-  if (!ids.length) {
-    h += '<div class="w-reco info">' + (Object.keys(R).length ? 'Aucun trade clôturé sur cette paire pour l\'instant.' : 'Renseigne le résultat de tes trades surveillés (boutons « Gagnant / Perdant / Break-even ») pour voir apparaître les statistiques et les recommandations.') + '</div>';
-  } else {
-    h += ids.map(id => { const x = _wPair(id), P = R[id]; P.dot = x ? x.pair.dot : ''; return _wPairStat(P, x ? x.pair.label : id); }).join('');
-  }
+    + '<span style="margin-left:auto;display:inline-flex;gap:6px;"><button type="button" class="j-vbtn" onclick="wExportJSON()">⬇ Export JSON</button><label class="j-vbtn" style="cursor:pointer;">⬆ Import JSON<input type="file" accept="application/json" style="display:none" onchange="wImportJSON(this)"></label></span></div>'
+    + '<div class="w-stats-sub">Trois combinaisons suivies, calculées sur tes trades surveillés dont le résultat est renseigné (Gagnant / Perdant / Break-even). Recommandation à partir de ' + W_MIN + ' trades gagnants ou perdants par combinaison.</div>';
+  if (!ids.length) h += '<div class="w-reco info">' + (Object.keys(R).length ? 'Aucun trade clôturé sur cette paire pour l\'instant.' : 'Renseigne le résultat de tes trades surveillés pour voir apparaître les statistiques.') + '</div>';
+  else h += ids.map(id => { const x = _wPair(id), P = R[id]; P.dot = x ? x.pair.dot : ''; return _wPairStat(P, x ? x.pair.label : id); }).join('');
   return h + '</div>';
 }
 let _wT = null;
@@ -2587,61 +1944,25 @@ function wRefresh() { clearTimeout(_wT); _wT = setTimeout(wRender, 80); }
 function jSetR(id, v) { jPut(id, {r_mult: v === '' ? '' : parseFloat(v)}); }
 function jSetEmo(id, v) { jPut(id, {emo: v || ''}); }
 function wExportJSON() {
-  const payload = {
-    exportedAt: new Date().toISOString(),
-    journal_images: _J,
-    bilan_strat: _stratCache,
-    bilan_bias: _biasCache,
-    bilan_notes: _noteCache,
-    corr_analyses: _corr,
-    corr_sessions: _corrSess,
-    corr_archives: _corrHist
-  };
+  const payload = { exportedAt: new Date().toISOString(), journal_images: _J, bilan_strat: _stratCache, bilan_bias: _biasCache, bilan_notes: _noteCache, corr_analyses: _corr, corr_sessions: _corrSess, corr_archives: _corrHist };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'codex-journal-backup-' + corrFmt(new Date()) + '.json';
-  a.click();
-  URL.revokeObjectURL(url);
-  corrToast('Export JSON téléchargé.', true);
+  const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'codex-journal-backup-' + corrFmt(new Date()) + '.json'; a.click(); URL.revokeObjectURL(url); corrToast('Export JSON téléchargé.', true);
 }
 async function wImportJSON(input) {
-  const file = input.files && input.files[0];
-  input.value = '';
-  if (!file) return;
+  const file = input.files && input.files[0]; input.value = ''; if (!file) return;
   try {
-    const data = JSON.parse(await file.text());
-    const writes = [];
-    if (data.journal_images && typeof data.journal_images === 'object') {
-      Object.entries(data.journal_images).forEach(([id, doc]) => {
-        _J[id] = doc;
-        writes.push(jCol().doc(id).set(doc, { merge: true }));
-      });
-    }
-    if (data.corr_analyses && typeof data.corr_analyses === 'object') {
-      Object.entries(data.corr_analyses).forEach(([id, doc]) => {
-        _corr[id] = doc;
-        writes.push(corrCol('corr_analyses').doc(id).set(doc, { merge: true }));
-      });
-    }
-    await Promise.all(writes);
-    wRefresh();
-    if (_corrMonth) corrRender();
-    corrToast('Import JSON terminé (' + writes.length + ' entrées synchronisées).', true);
-  } catch (err) {
-    console.error('wImportJSON error:', err);
-    corrToast('Fichier JSON invalide ou import refusé.');
-  }
+    const data = JSON.parse(await file.text()), writes = [];
+    if (data.journal_images && typeof data.journal_images === 'object') Object.entries(data.journal_images).forEach(([id, doc]) => { _J[id] = doc; writes.push(jCol().doc(id).set(doc, { merge: true })); });
+    if (data.corr_analyses && typeof data.corr_analyses === 'object') Object.entries(data.corr_analyses).forEach(([id, doc]) => { _corr[id] = doc; writes.push(corrCol('corr_analyses').doc(id).set(doc, { merge: true })); });
+    await Promise.all(writes); wRefresh(); if (_corrMonth) corrRender(); corrToast('Import JSON terminé (' + writes.length + ' entrées synchronisées).', true);
+  } catch (err) { console.error('wImportJSON error:', err); corrToast('Fichier JSON invalide ou import refusé.'); }
 }
 function wSetF(k, v) { _W[k] = v; wRender(); }
 function showWatch() {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.page-tab').forEach(t => t.classList.remove('active'));
   const pg = document.getElementById('page-watch'), tb = document.getElementById('watch-tab');
-  if (pg) pg.classList.add('active'); if (tb) tb.classList.add('active');
-  wRender();
-  window.scrollTo({top: 0, behavior: 'smooth'});
+  if (pg) pg.classList.add('active'); if (tb) tb.classList.add('active'); wRender(); window.scrollTo({top: 0, behavior: 'smooth'});
 }
 function jSetResult(id, v) { jPut(id, {result: (_J[id] && _J[id].result === v) ? '' : v}); }
 function jWatch(id) { jPut(id, {watch: !(_J[id] && _J[id].watch)}); }
@@ -2649,16 +1970,13 @@ function jSetTf(id, k, v) { const p = {}; p[k] = v; jPut(id, p); }
 function wUnwatch(id) { jPut(id, {watch: false}); }
 function wGoto(id) {
   const e = _J[id], pp = e && _wPair(e.pair); if (!pp) return;
-  const pid = e.m + '-' + pp.dev.id, tab = document.querySelector('.page-tab[data-pid="' + pid + '"]');
-  if (!tab) return;
+  const pid = e.m + '-' + pp.dev.id, tab = document.querySelector('.page-tab[data-pid="' + pid + '"]'); if (!tab) return;
   showPage(pid, tab);
   const pg = document.getElementById('page-' + pid);
   const btn = pg && Array.from(pg.querySelectorAll('.pair-btn')).find(b => (b.getAttribute('onclick') || '').indexOf("'" + e.pair + "'") > -1);
   showPair(pid, e.pair, btn);
   setTimeout(() => { const c = document.getElementById('jc-' + id); if (c) c.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 450);
 }
-
-// Ancien journal : construit seulement quand on ouvre le volet
 function jLegacy(det, mId, pId) {
   const box = det.querySelector('div'); if (!det.open || !box || box.dataset.built) return;
   box.dataset.built = '1';
@@ -2670,6 +1988,5 @@ function jLegacy(det, mId, pId) {
   Object.keys(_noteCache).forEach(k => noteApplyUI(k, _noteCache[k]));
 }
 </script>
-
 </body>
 </html>
