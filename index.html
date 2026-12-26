@@ -248,6 +248,38 @@ body{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;min-
 .nct-rem-box{display:none;margin-top:8px;}
 .nct-rem-box.open{display:block;}
 
+
+/* ── TABLEAU DE COTATION (XTB vs FundedNext) ── */
+.cot-tab{padding:4px 12px;border-radius:2px;border:1px solid rgba(14,165,233,0.35);background:rgba(14,165,233,0.08);color:var(--teal2);font-family:'Inter',sans-serif;font-size:0.72rem;font-weight:600;cursor:pointer;transition:all 0.2s;white-space:nowrap;flex-shrink:0;display:flex;align-items:center;gap:6px;}
+.cot-tab:hover,.cot-tab.active{background:rgba(14,165,233,0.2);border-color:rgba(14,165,233,0.75);color:var(--white);box-shadow:0 0 14px rgba(14,165,233,0.2);}
+.cot-status{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:5px 12px;border-radius:4px;border:1px solid rgba(14,165,233,0.3);background:rgba(14,165,233,0.08);color:var(--teal2);font-size:0.7rem;}
+.cot-status.ok{border-color:rgba(52,211,153,0.4);background:rgba(52,211,153,0.1);color:var(--green2);}
+.cot-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:18px;}
+.cot-search{flex:1;min-width:220px;max-width:340px;background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:9px 13px;color:var(--white);font-family:'Inter',sans-serif;font-size:0.8rem;outline:none;transition:border-color 0.2s;}
+.cot-search:focus{border-color:var(--teal2);}
+.cot-filters{display:flex;flex-wrap:wrap;gap:6px;}
+.cot-fbtn{padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-family:'Syne',sans-serif;font-size:0.64rem;font-weight:700;letter-spacing:0.06em;cursor:pointer;transition:all 0.2s;white-space:nowrap;}
+.cot-fbtn:hover{color:var(--white2);border-color:rgba(14,165,233,0.45);}
+.cot-fbtn.on{background:rgba(124,58,237,0.28);border-color:var(--violet2);color:var(--white);box-shadow:0 0 12px rgba(124,58,237,0.25);}
+.cot-wrap{border:1px solid var(--border);border-radius:6px;background:var(--bg2);overflow:hidden;}
+.cot-scroll{overflow-x:auto;}
+.cot-table{width:100%;border-collapse:collapse;font-size:0.8rem;}
+.cot-table th{font-family:'Syne',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 14px;border-bottom:1px solid var(--border);background:rgba(124,58,237,0.08);white-space:nowrap;}
+.cot-table td{padding:10px 14px;border-bottom:1px solid rgba(124,58,237,0.1);vertical-align:middle;}
+.cot-table tbody tr:last-child td{border-bottom:none;}
+.cot-table tbody tr:hover td{background:rgba(14,165,233,0.05);}
+.cot-pair-cell{display:flex;align-items:center;gap:9px;font-family:'Syne',sans-serif;font-weight:700;font-size:0.84rem;color:var(--white);white-space:nowrap;}
+.cot-input-wrap{display:flex;align-items:center;gap:8px;white-space:nowrap;}
+.cot-num{width:84px;background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:6px 8px;color:var(--white);font-family:'Inter',sans-serif;font-size:0.8rem;outline:none;transition:border-color 0.2s;}
+.cot-num:focus{border-color:var(--teal2);}
+.cot-badge{display:inline-block;min-width:56px;text-align:center;padding:3px 8px;border-radius:4px;font-size:0.68rem;font-weight:700;border:1px solid var(--border);background:rgba(255,255,255,0.04);color:var(--muted);}
+.cot-badge.low{background:rgba(52,211,153,0.16);border-color:rgba(52,211,153,0.5);color:#6ee7b7;}
+.cot-badge.mid{background:rgba(56,189,248,0.16);border-color:rgba(56,189,248,0.5);color:#7dd3fc;}
+.cot-badge.high{background:rgba(168,85,247,0.2);border-color:rgba(168,85,247,0.55);color:#e9d5ff;}
+.cot-badge.vhigh{background:rgba(248,113,113,0.18);border-color:rgba(248,113,113,0.55);color:#fca5a5;}
+.cot-note{width:100%;min-width:190px;background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:6px 10px;color:var(--white2);font-family:'Inter',sans-serif;font-size:0.76rem;outline:none;transition:border-color 0.2s;}
+.cot-note:focus{border-color:var(--violet2);color:var(--white);}
+
 /* ── TRACKER PANEL ── */
 #tracker-fab{position:fixed;bottom:28px;right:28px;z-index:500;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--violet2));border:none;color:#fff;font-size:1.3rem;cursor:pointer;box-shadow:0 4px 24px rgba(124,58,237,0.5);transition:all 0.3s;display:none;}
 #tracker-fab:hover{transform:scale(1.1);box-shadow:0 6px 32px rgba(124,58,237,0.7);}
@@ -884,7 +916,8 @@ const _pageRegistry = {};
 function buildAll() {
   const nav = document.getElementById('top-nav'), app = document.getElementById('app');
   let navH = '<div class="nav-logo"><div class="nav-dot"></div>CODEX</div>';
-  navH += '<button class="watch-tab" id="watch-tab" onclick="showWatch()">★ Trades à surveiller <span class="watch-count" id="watch-count" style="display:none">0</span></button><div class="nav-sep"></div>';
+  navH += '<button class="watch-tab" id="watch-tab" onclick="showWatch()">★ Trades à surveiller <span class="watch-count" id="watch-count" style="display:none">0</span></button>'
+    + '<button class="cot-tab" id="cot-tab" onclick="showCotations()">📊 Cotations</button><div class="nav-sep"></div>';
   const _yrs = Array.from(new Set(MOIS.map(m => m.year))), _nowY = new Date().getFullYear();
   const defaultYear = _yrs.includes(_nowY) ? _nowY : _yrs[0], defaultMois = MOIS.find(m => m.year === defaultYear);
   let firstPage = false;
@@ -905,6 +938,7 @@ function buildAll() {
     });
   });
   app.insertAdjacentHTML('beforeend', '<div class="page" id="page-watch"><div class="page-header"><div class="ph-eyebrow">Vue d\'ensemble</div><div class="ph-title">Trades à surveiller</div><div class="ph-sub">Toutes les analyses marquées « Trade à surveiller », sessions AUD · NZD · EUR · GBP réunies</div></div><div class="page-main" id="watch-body"></div><footer>Journal Trading · <span>Trades à surveiller</span></footer></div>');
+  app.insertAdjacentHTML('beforeend', '<div class="page" id="page-cotations"><div class="page-header"><div class="ph-eyebrow">Référentiel des spreads</div><div class="ph-title">Tableau de Cotation</div><div class="ph-sub">Comparatif des spreads (en points) par paire — XTB vs FundedNext</div><div class="cot-status" id="cot-status">◎ Sauvegardé automatiquement dans Firebase</div></div><div class="page-main" id="cot-body"></div><footer>Journal Trading · <span>Tableau de Cotation</span> · XTB / FundedNext</footer></div>');
   nav.innerHTML = navH;
   wRefresh();
   syncNav(nav.querySelector('.page-tab.active'));
@@ -953,7 +987,7 @@ async function resetJournalConfirm() {
   const btn = document.getElementById('reset-confirm-btn'), statusEl = document.getElementById('reset-status');
   btn.disabled = true; statusEl.textContent = 'Suppression en cours...';
   try {
-    const collections = ['bilan_images', 'bilan_strat', 'bilan_bias', 'bilan_notes', 'corr_entries', 'corr_history', 'corr_analyses', 'corr_archives', 'corr_sessions', 'journal_images'];
+    const collections = ['bilan_images', 'bilan_strat', 'bilan_bias', 'bilan_notes', 'corr_entries', 'corr_history', 'corr_analyses', 'corr_archives', 'corr_sessions', 'journal_images', 'cotations'];
     for (const name of collections) await _deleteCollectionAll(fbDB.collection('users').doc(fbUID).collection(name));
     statusEl.textContent = 'Journal réinitialisé — rechargement...';
     setTimeout(() => location.reload(), 900);
@@ -986,6 +1020,7 @@ function showPage(id, el) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.page-tab').forEach(t => t.classList.remove('active'));
   const _wt = document.getElementById('watch-tab'); if (_wt) _wt.classList.remove('active');
+  const _ct = document.getElementById('cot-tab'); if (_ct) _ct.classList.remove('active');
   const page = document.getElementById('page-' + id); if (page) page.classList.add('active');
   if (el) el.classList.add('active');
   const tabEl = document.querySelector('.page-tab[data-pid="' + id + '"]');
@@ -1944,7 +1979,7 @@ function wRefresh() { clearTimeout(_wT); _wT = setTimeout(wRender, 80); }
 function jSetR(id, v) { jPut(id, {r_mult: v === '' ? '' : parseFloat(v)}); }
 function jSetEmo(id, v) { jPut(id, {emo: v || ''}); }
 function wExportJSON() {
-  const payload = { exportedAt: new Date().toISOString(), journal_images: _J, bilan_strat: _stratCache, bilan_bias: _biasCache, bilan_notes: _noteCache, corr_analyses: _corr, corr_sessions: _corrSess, corr_archives: _corrHist };
+  const payload = { exportedAt: new Date().toISOString(), journal_images: _J, bilan_strat: _stratCache, bilan_bias: _biasCache, bilan_notes: _noteCache, corr_analyses: _corr, corr_sessions: _corrSess, corr_archives: _corrHist, cotations: _COT };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'codex-journal-backup-' + corrFmt(new Date()) + '.json'; a.click(); URL.revokeObjectURL(url); corrToast('Export JSON téléchargé.', true);
 }
@@ -1954,6 +1989,7 @@ async function wImportJSON(input) {
     const data = JSON.parse(await file.text()), writes = [];
     if (data.journal_images && typeof data.journal_images === 'object') Object.entries(data.journal_images).forEach(([id, doc]) => { _J[id] = doc; writes.push(jCol().doc(id).set(doc, { merge: true })); });
     if (data.corr_analyses && typeof data.corr_analyses === 'object') Object.entries(data.corr_analyses).forEach(([id, doc]) => { _corr[id] = doc; writes.push(corrCol('corr_analyses').doc(id).set(doc, { merge: true })); });
+    if (data.cotations && typeof data.cotations === 'object') Object.entries(data.cotations).forEach(([id, doc]) => { _COT[id] = doc; writes.push(cotCol().doc(id).set(doc, { merge: true })); });
     await Promise.all(writes); wRefresh(); if (_corrMonth) corrRender(); corrToast('Import JSON terminé (' + writes.length + ' entrées synchronisées).', true);
   } catch (err) { console.error('wImportJSON error:', err); corrToast('Fichier JSON invalide ou import refusé.'); }
 }
@@ -1962,6 +1998,7 @@ function showWatch() {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.page-tab').forEach(t => t.classList.remove('active'));
   const pg = document.getElementById('page-watch'), tb = document.getElementById('watch-tab');
+  const _ct = document.getElementById('cot-tab'); if (_ct) _ct.classList.remove('active');
   if (pg) pg.classList.add('active'); if (tb) tb.classList.add('active'); wRender(); window.scrollTo({top: 0, behavior: 'smooth'});
 }
 function jSetResult(id, v) { jPut(id, {result: (_J[id] && _J[id].result === v) ? '' : v}); }
@@ -1987,6 +2024,145 @@ function jLegacy(det, mId, pId) {
   Object.keys(_biasCache).forEach(k => biasApplyUI(k, _biasCache[k]));
   Object.keys(_noteCache).forEach(k => noteApplyUI(k, _noteCache[k]));
 }
+
+// ══════════════════════════════════════════
+//  TABLEAU DE COTATION (XTB vs FundedNext)
+// ══════════════════════════════════════════
+let _COT = {}, _cotFilter = 'all', _cotSearch = '', _cotStarted = false;
+const _cotTimers = {};
+
+function cotCol() { return fbDB.collection('users').doc(fbUID).collection('cotations'); }
+
+function cotAllPairs() {
+  const list = [];
+  DEVISES.forEach(d => d.pairs.forEach(p => list.push({ id: p.id, label: p.label, dot: p.dot, devId: d.id, devLabel: d.label })));
+  return list;
+}
+
+function cotSpreadCls(val) {
+  const n = parseFloat(val);
+  if (isNaN(n) || val === '' || val == null) return '';
+  if (n <= 10) return 'low';
+  if (n <= 14) return 'mid';
+  if (n <= 24) return 'high';
+  return 'vhigh';
+}
+
+function cotBadgeText(val) {
+  if (val === '' || val == null || isNaN(parseFloat(val))) return '—';
+  return val + ' pts';
+}
+
+function cotStatusSet(msg, ok) {
+  const el = document.getElementById('cot-status');
+  if (!el) return;
+  el.textContent = msg;
+  el.className = 'cot-status' + (ok ? ' ok' : '');
+}
+
+function cotSave(pairId, patch) {
+  _COT[pairId] = Object.assign({}, _COT[pairId] || {}, patch);
+  cotStatusSet('⏳ Enregistrement...', false);
+  cotCol().doc(pairId).set(Object.assign({}, patch, { updatedAt: firebase.firestore.FieldValue.serverTimestamp() }), { merge: true })
+    .then(() => cotStatusSet('◎ Sauvegardé automatiquement dans Firebase', true))
+    .catch(err => {
+      console.error('cotSave error:', err);
+      cotStatusSet('⚠ Erreur de sauvegarde Firebase', false);
+      if (typeof corrToast === 'function') corrToast('⚠ Cotation non enregistrée : ' + (err && err.message ? err.message : err));
+    });
+}
+
+function cotSpreadChange(pairId, field, val) {
+  const badge = document.getElementById('cotb-' + pairId + '-' + field);
+  if (badge) {
+    badge.textContent = cotBadgeText(val);
+    badge.className = 'cot-badge ' + cotSpreadCls(val);
+  }
+  const key = pairId + '-' + field;
+  clearTimeout(_cotTimers[key]);
+  _cotTimers[key] = setTimeout(() => {
+    const p = {}; p[field] = val === '' ? '' : parseFloat(val);
+    cotSave(pairId, p);
+  }, 300);
+}
+
+function cotNoteChange(pairId, val) {
+  const key = pairId + '-note';
+  clearTimeout(_cotTimers[key]);
+  _cotTimers[key] = setTimeout(() => cotSave(pairId, { note: val }), 450);
+}
+
+function cotSetFilter(f) { _cotFilter = f; cotRenderRows(); }
+function cotSetSearch(v) { _cotSearch = (v || '').trim().toLowerCase(); cotRenderRows(); }
+
+function cotRenderRows() {
+  const tbody = document.getElementById('cot-tbody');
+  if (!tbody) return;
+  const q = _cotSearch.replace('/', '');
+  const pairs = cotAllPairs().filter(p => {
+    if (_cotFilter !== 'all' && p.devId !== _cotFilter) return false;
+    if (q && p.label.toLowerCase().replace('/', '').indexOf(q) < 0 && p.label.toLowerCase().indexOf(_cotSearch) < 0) return false;
+    return true;
+  });
+  document.querySelectorAll('.cot-fbtn').forEach(b => b.classList.toggle('on', b.dataset.cf === _cotFilter));
+  if (!pairs.length) {
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:28px;">Aucune paire ne correspond à votre recherche.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = pairs.map(p => {
+    const d = _COT[p.id] || {};
+    const xtb = d.xtb != null ? d.xtb : '';
+    const fn = d.fundednext != null ? d.fundednext : '';
+    const note = d.note || '';
+    return '<tr>'
+      + '<td><div class="cot-pair-cell"><span class="pdot ' + p.dot + '"></span>' + _wEsc(p.label) + '</div></td>'
+      + '<td><div class="cot-input-wrap"><input type="number" step="0.1" min="0" class="cot-num" placeholder="ex: 12" value="' + _wEsc(xtb) + '" oninput="cotSpreadChange('' + p.id + '','xtb',this.value)"><span class="cot-badge ' + cotSpreadCls(xtb) + '" id="cotb-' + p.id + '-xtb">' + cotBadgeText(xtb) + '</span></div></td>'
+      + '<td><div class="cot-input-wrap"><input type="number" step="0.1" min="0" class="cot-num" placeholder="ex: 10" value="' + _wEsc(fn) + '" oninput="cotSpreadChange('' + p.id + '','fundednext',this.value)"><span class="cot-badge ' + cotSpreadCls(fn) + '" id="cotb-' + p.id + '-fundednext">' + cotBadgeText(fn) + '</span></div></td>'
+      + '<td><input type="text" class="cot-note" placeholder="Rappel (session, horaire, volatilité...)" value="' + _wEsc(note) + '" oninput="cotNoteChange('' + p.id + '',this.value)"></td>'
+      + '</tr>';
+  }).join('');
+}
+
+function cotRender() {
+  const box = document.getElementById('cot-body');
+  if (!box) return;
+  const fBtns = [['all', 'Toutes']].concat(DEVISES.map(d => [d.id, d.label]));
+  box.innerHTML = '<div class="cot-toolbar">'
+    + '<input type="text" class="cot-search" placeholder="🔍 Rechercher une paire (ex: AUDUSD)..." value="' + _wEsc(_cotSearch) + '" oninput="cotSetSearch(this.value)">'
+    + '<div class="cot-filters">' + fBtns.map(b => '<button type="button" class="cot-fbtn' + (_cotFilter === b[0] ? ' on' : '') + '" data-cf="' + b[0] + '" onclick="cotSetFilter('' + b[0] + '')">' + b[1] + '</button>').join('') + '</div>'
+    + '</div>'
+    + '<div class="cot-wrap"><div class="cot-scroll"><table class="cot-table">'
+    + '<thead><tr><th>Paire</th><th>XTB (Spread pts)</th><th>FundedNext (Spread pts)</th><th>Note / Rappel</th></tr></thead>'
+    + '<tbody id="cot-tbody"></tbody>'
+    + '</table></div></div>';
+  cotRenderRows();
+}
+
+function cotListen() {
+  if (_cotStarted) return;
+  _cotStarted = true;
+  cotCol().onSnapshot(sn => {
+    sn.docChanges().forEach(c => {
+      if (c.type === 'removed') delete _COT[c.doc.id];
+      else _COT[c.doc.id] = c.doc.data();
+    });
+    const pg = document.getElementById('page-cotations');
+    if (pg && pg.classList.contains('active') && !document.activeElement.closest('#cot-tbody')) cotRenderRows();
+  }, err => console.error('cotListen error:', err));
+}
+
+function showCotations() {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.page-tab').forEach(t => t.classList.remove('active'));
+  const wt = document.getElementById('watch-tab'); if (wt) wt.classList.remove('active');
+  const pg = document.getElementById('page-cotations'), tb = document.getElementById('cot-tab');
+  if (pg) pg.classList.add('active');
+  if (tb) tb.classList.add('active');
+  cotListen();
+  cotRender();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 </script>
 </body>
 </html>
