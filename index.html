@@ -239,6 +239,11 @@ body{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;min-
 .corr-btn.range.on{background:rgba(251,146,60,0.18);border-color:#fb923c;color:#fb923c;}
 .corr-btn.achat.on{background:rgba(52,211,153,0.2);border-color:var(--green2);color:var(--green2);}
 .corr-btn.vente.on{background:rgba(248,113,113,0.2);border-color:#f87171;color:#f87171;}
+.corr-btn.premium.on{background:rgba(245,158,11,0.22);border-color:#f59e0b;color:#fcd34d;}
+.corr-btn.discount.on{background:rgba(59,130,246,0.24);border-color:#3b82f6;color:#93c5fd;}
+.corr-btn.oui.on{background:rgba(52,211,153,0.2);border-color:var(--green2);color:var(--green2);}
+.corr-btn.non.on{background:rgba(248,113,113,0.2);border-color:#f87171;color:#f87171;}
+.corr-btn.on{background:rgba(168,85,247,0.22);border-color:var(--violet3);color:var(--white);}
 .j-sec{width:100%;display:flex;flex-direction:column;gap:6px;}
 .j-sec-t{font-family:'Syne',sans-serif;font-size:0.6rem;font-weight:700;color:var(--violet3);}
 .j-slot .corr-ctl{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:12px 14px;}
@@ -255,16 +260,28 @@ body{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;min-
 .watch-tab{padding:4px 12px;border-radius:2px;border:1px solid rgba(250,204,21,0.35);background:rgba(250,204,21,0.07);color:#facc15;font-size:0.72rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:7px;}
 .watch-count{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#facc15;color:#1a1400;font-size:0.62rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;}
 .w-list{display:grid;grid-template-columns:1fr;gap:20px;}
-.w-head{display:flex;align-items:center;gap:8px 16px;padding:12px 14px;border-bottom:1px solid var(--border);}
+.w-head{display:flex;align-items:center;gap:8px 16px;padding:12px 14px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
 .w-pair{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:var(--white);}
 .w-date{font-size:0.74rem;color:var(--muted);}
+.w-badge{font-family:'Syne',sans-serif;font-size:0.64rem;font-weight:700;padding:3px 9px;border-radius:3px;border:1px solid var(--border);}
+.w-badge.win{background:rgba(52,211,153,0.18);border-color:var(--green2);color:var(--green2);}
+.w-badge.loss{background:rgba(248,113,113,0.18);border-color:#f87171;color:#f87171;}
+.w-badge.be{background:rgba(56,189,248,0.18);border-color:var(--teal2);color:var(--teal2);}
+.w-ratio{font-family:'Syne',sans-serif;font-size:0.72rem;font-weight:700;color:#facc15;background:rgba(250,204,21,0.12);border:1px solid rgba(250,204,21,0.35);padding:3px 9px;border-radius:3px;}
 .w-noimg{display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:0.72rem;}
 .w-note{padding:12px 14px 14px;border-top:1px solid var(--border);background:rgba(8,8,16,0.35);}
 .w-note-text{font-size:0.85rem;line-height:1.7;color:var(--white2);white-space:pre-wrap;}
 .w-foot{display:flex;gap:10px;justify-content:flex-end;padding:10px 14px;border-top:1px solid var(--border);}
 .w-act{background:none;border:1px solid var(--border);color:var(--muted);font-size:0.66rem;padding:6px 12px;border-radius:3px;cursor:pointer;}
-.j-res{display:none;align-items:center;gap:6px;}.j-resbtn{background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:0.66rem;padding:5px 11px;border-radius:3px;cursor:pointer;}
-.j-resbtn.win.on{background:rgba(52,211,153,0.2);border-color:var(--green2);color:var(--green2);}.j-resbtn.loss.on{background:rgba(248,113,113,0.2);border-color:#f87171;color:#f87171;}.j-resbtn.be.on{background:rgba(56,189,248,0.18);border-color:var(--teal2);color:var(--teal2);}
+.j-res{display:none;align-items:center;gap:6px;flex-wrap:wrap;}
+.j-resbtn{background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:0.66rem;padding:5px 11px;border-radius:3px;cursor:pointer;}
+.j-resbtn.win.on{background:rgba(52,211,153,0.2);border-color:var(--green2);color:var(--green2);}
+.j-resbtn.loss.on{background:rgba(248,113,113,0.2);border-color:#f87171;color:#f87171;}
+.j-resbtn.be.on{background:rgba(56,189,248,0.18);border-color:var(--teal2);color:var(--teal2);}
+.j-ratio-wrap{display:inline-flex;align-items:center;gap:5px;margin-left:4px;}
+.j-ratio-lbl{font-family:'Syne',sans-serif;font-size:0.62rem;font-weight:700;color:#facc15;text-transform:uppercase;}
+.j-ratio-inp{width:92px;background:var(--surface);border:1px solid rgba(250,204,21,0.35);color:var(--white);border-radius:3px;padding:5px 8px;font-size:0.72rem;outline:none;}
+.j-ratio-inp:focus{border-color:#facc15;}
 .j-notes-title{font-family:'Syne',sans-serif;font-size:0.62rem;font-weight:700;color:var(--violet3);margin-bottom:8px;}
 .note-saved.ok{color:var(--green2);}.note-saved.saving{color:#fbbf24;}
 #img-pill{position:fixed;left:16px;bottom:60px;z-index:9997;display:none;background:#78350f;color:#fff;padding:9px 14px;border-radius:4px;font-size:0.74rem;}
@@ -535,7 +552,14 @@ function jChkPanel(id, si) {
     + sec(5, 'Confirmation', J_CHK_CONF.map(x => btn('conf', x[0], x[1], 'corr-btn achat')).join(''))
     + sec(6, 'Réalignement', J_CHK_REAL.map(x => btn('real', x[0], x[1], 'corr-btn ' + x[0])).join('')) + '</div>';
 }
-function jChkSet(id, si, field, val) { const xk = J_SLOTS[si].xk, cur = (_J[id] && _J[id][xk]) || {}, c = {}, p = {}; c[field] = cur[field] === val ? '' : val; p[xk] = c; jPut(id, p); }
+function jChkSet(id, si, field, val) {
+  const xk = J_SLOTS[si].xk;
+  const cur = Object.assign({}, (_J[id] && _J[id][xk]) || {});
+  cur[field] = cur[field] === val ? '' : val;
+  const p = {};
+  p[xk] = cur;
+  jPut(id, p);
+}
 function jChkBtn(id, si) { const b = id + J_SLOTS[si].suf, px = document.getElementById('jchk-' + b); if (_jChkOpen.has(b)) _jChkOpen.delete(b); else _jChkOpen.add(b); if (px) px.classList.toggle('open', _jChkOpen.has(b)); }
 function jViewOf(id) { const e = _J[id] || {}; if (e.view === 'act' || e.view === 'htf') return e.view; const c = 'jimg-' + id; if (_imgUrlCache[c + '-act']) return 'act'; if (_imgUrlCache[c]) return 'htf'; return 'act'; }
 function jShownSlot(id) { return J_SLOTS.find(s => s.v === jViewOf(id)) || J_SLOTS[1]; }
@@ -645,7 +669,8 @@ function jCard(id) {
   const e = _J[id], r = jRange(e.m);
   return '<div class="corr-slot j-slot" id="jc-' + id + '"><div class="j-pair">' + J_SLOTS.map((s, si) => jSlot(id, si)).join('') + '</div>' + nctPanelHtml(id)
     + '<div class="corr-ctl"><button class="j-watch" id="jw-' + id + '" onclick="jWatch(\'' + id + '\')">☆ Trade à surveiller</button>'
-    + '<span class="j-res" id="jr-' + id + '">' + J_RES.map(r => '<button class="j-resbtn ' + r[0] + '" id="jrb-' + id + '-' + r[0] + '" onclick="jSetResult(\'' + id + '\',\'' + r[0] + '\')">' + r[1] + '</button>').join('') + '</span>'
+    + '<span class="j-res" id="jr-' + id + '">' + J_RES.map(res => '<button class="j-resbtn ' + res[0] + '" id="jrb-' + id + '-' + res[0] + '" onclick="jSetResult(\'' + id + '\',\'' + res[0] + '\')">' + res[1] + '</button>').join('')
+    + '<label class="j-ratio-wrap"><span class="j-ratio-lbl">Ratio</span><input type="text" class="j-ratio-inp" id="jratio-' + id + '" placeholder="ex: 1:3 / 3R" oninput="jRatioInput(\'' + id + '\',this.value)" onchange="jSetRatio(\'' + id + '\',this.value)"></label></span>'
     + '<div class="corr-foot"><input class="corr-date" type="date" id="jdt-' + id + '" min="' + r.min + '" max="' + r.max + '" onchange="jSetDate(\'' + id + '\',this.value)"><button class="corr-rm" onclick="jDel(\'' + id + '\')">Supprimer</button></div></div></div>';
 }
 function jApply(id) {
@@ -659,7 +684,8 @@ function jApply(id) {
   const genEl = document.getElementById('nctgen-' + id); if (genEl) genEl.textContent = 'Note générée : ' + nctSummaryText(sel);
   jSyncShow(id);
   const wb = document.getElementById('jw-' + id); if (wb) { wb.classList.toggle('on', !!e.watch); wb.textContent = (e.watch ? '★' : '☆') + ' Trade à surveiller'; }
-  const rs = document.getElementById('jr-' + id); if (rs) { rs.style.display = e.watch ? 'inline-flex' : 'none'; J_RES.forEach(r => document.getElementById('jrb-' + id + '-' + r[0]).classList.toggle('on', e.result === r[0])); }
+  const rs = document.getElementById('jr-' + id); if (rs) { rs.style.display = e.watch ? 'inline-flex' : 'none'; J_RES.forEach(res => document.getElementById('jrb-' + id + '-' + res[0]).classList.toggle('on', e.result === res[0])); }
+  const ri = document.getElementById('jratio-' + id); if (ri && document.activeElement !== ri) ri.value = e.ratio || '';
   J_SLOTS.forEach(sl => {
     const selTf = document.getElementById('jtf-' + id + sl.suf); if (selTf) selTf.value = e[sl.tf] || '';
     J_SCEN.forEach(x => document.getElementById('jb-' + id + sl.suf + '-' + x[0]).classList.toggle('on', e[sl.dk] === x[0]));
@@ -669,11 +695,24 @@ function jApply(id) {
   });
 }
 function jRenderPair(mId, pId) { const el = document.getElementById('jl-' + mId + '-' + pId); if (!el) return; Object.keys(_jNoteTimers).forEach(jNoteFlush); el.innerHTML = jListHtml(mId, pId); jIds(mId, pId).forEach(jApply); applyImgCacheToBlock(el); }
-function jPut(id, patch) { const cur = _J[id] || {}, next = Object.assign({}, cur, patch); if (patch.nct_sel) next.nct_sel = Object.assign({}, cur.nct_sel || {}, patch.nct_sel); _J[id] = next; jApply(id); wRefresh(); return jCol().doc(id).set(patch, {merge: true}).catch(corrErr('image')); }
-const _jNoteTimers = {}, _jSt = {}, _jSeq = {};
+function jPut(id, patch) {
+  const cur = _J[id] || {}, next = Object.assign({}, cur, patch);
+  if (patch.nct_sel) next.nct_sel = Object.assign({}, cur.nct_sel || {}, patch.nct_sel);
+  J_SLOTS.forEach(sl => { if (patch[sl.xk]) next[sl.xk] = Object.assign({}, cur[sl.xk] || {}, patch[sl.xk]); });
+  _J[id] = next;
+  jApply(id);
+  wRefresh();
+  const payload = Object.assign({}, patch);
+  if (patch.nct_sel) payload.nct_sel = next.nct_sel;
+  J_SLOTS.forEach(sl => { if (patch[sl.xk]) payload[sl.xk] = next[sl.xk]; });
+  return jCol().doc(id).set(payload, {merge: true}).catch(corrErr('image'));
+}
+const _jNoteTimers = {}, _jSt = {}, _jSeq = {}, _jRatioTimers = {};
 function jSyncShow(id) { const el = document.getElementById('jnsaved-' + id); if (!el) return; const x = _jSt[id]; if (!x) { el.textContent = ''; el.className = 'note-saved'; return; } el.textContent = x.st === 'ok' ? '✓ Enregistré' : 'Envoi…'; el.className = 'note-saved show ' + x.st; }
 function jNoteFlush(id) { clearTimeout(_jNoteTimers[id]); delete _jNoteTimers[id]; const ta = document.getElementById('jnote-' + id); if (!ta || !_J[id]) return; const n = (_jSeq[id] = (_jSeq[id] || 0) + 1); _jSt[id] = {st: 'saving'}; jSyncShow(id); jPut(id, {note: ta.value}).then(() => { if (_jSeq[id] === n) { _jSt[id] = {st: 'ok'}; jSyncShow(id); } }); }
 function jNoteInput(id) { clearTimeout(_jNoteTimers[id]); _jNoteTimers[id] = setTimeout(() => jNoteFlush(id), 800); }
+function jRatioInput(id, v) { clearTimeout(_jRatioTimers[id]); _jRatioTimers[id] = setTimeout(() => jSetRatio(id, v), 600); }
+function jSetRatio(id, v) { clearTimeout(_jRatioTimers[id]); delete _jRatioTimers[id]; jPut(id, {ratio: String(v || '').trim()}); }
 function jSetStruct(id, si, v) { const k = J_SLOTS[si].sk, p = {}; p[k] = (_J[id] && _J[id][k] === v) ? '' : v; jPut(id, p); }
 function jSetDir(id, si, dir) { const k = J_SLOTS[si].dk, p = {}; p[k] = (_J[id] && _J[id][k] === dir) ? '' : dir; jPut(id, p); }
 function jSetDate(id, v) { if (!v) return; jPut(id, {date: v}); jRenderPair(_J[id].m, _J[id].pair); }
@@ -691,7 +730,7 @@ function jDel(id) {
 function jAdd(mId, pId) {
   const dEl = document.getElementById('jd-' + mId + '-' + pId), date = dEl && dEl.value;
   if (!date) return;
-  const ref = jCol().doc(), data = {m: mId, pair: pId, date, view: 'act', nct_sel: {}, note: '', ts: Date.now()};
+  const ref = jCol().doc(), data = {m: mId, pair: pId, date, view: 'act', nct_sel: {}, note: '', ratio: '', ts: Date.now()};
   _J[ref.id] = data;
   ref.set(data).catch(corrErr('image'));
   jRenderPair(mId, pId);
@@ -709,7 +748,10 @@ function _wPair(pId) { for (const d of DEVISES) { const p = d.pairs.find(x => x.
 function _wItems() { return Object.keys(_J).filter(id => _J[id] && _J[id].watch).map(id => Object.assign({id}, _J[id])); }
 function wCard(e) {
   const pp = _wPair(e.pair), lab = pp ? pp.pair.label : e.pair, sum = nctSummaryText(e.nct_sel), note = (e.note || '').trim(), s = jShownSlot(e.id), key = 'jimg-' + e.id + s.suf;
-  return '<div class="corr-slot w-card"><div class="w-head"><span class="w-pair">' + _wEsc(lab) + '</span><span class="w-date">' + _wEsc(e.date || '') + '</span></div>'
+  const resObj = J_RES.find(x => x[0] === e.result);
+  const resBadge = resObj ? '<span class="w-badge ' + _wEsc(resObj[0]) + '">' + _wEsc(resObj[1]) + '</span>' : '';
+  const ratioBadge = (e.ratio || '').trim() ? '<span class="w-ratio">Ratio ' + _wEsc(e.ratio.trim()) + '</span>' : '';
+  return '<div class="corr-slot w-card"><div class="w-head"><span class="w-pair">' + _wEsc(lab) + '</span><span class="w-date">' + _wEsc(e.date || '') + '</span>' + resBadge + ratioBadge + '</div>'
     + '<div class="j-pair"><div class="j-img"><div class="img-wrap">' + (_imgUrlCache[key] ? '<img class="has-img" src="' + _imgUrlCache[key] + '" onclick="lbOpen(this.src,\'' + _wEsc(lab) + '\')">' : '<div class="w-noimg">Pas d\'image</div>') + '</div></div></div>'
     + '<div class="w-note"><div class="j-notes-title">Notes &amp; Contexte Technique</div><div class="w-note-text">' + _wEsc(sum) + (note ? '\nRemarques : ' + _wEsc(note) : '') + '</div></div>'
     + '<div class="w-foot"><button class="w-act rm" onclick="jPut(\'' + e.id + '\',{watch:false})">Retirer</button></div></div>';
